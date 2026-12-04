@@ -162,7 +162,7 @@
     {title:"Potential energy and energy conservation",read:"Young & Freedman, Ch. 7",notes:"notes/FIZ101_W6.pdf",quizzes:[["Quiz 2","Tuesday 10 Nov, 14:30","quizzes/quiz2.html"]],
       videos:[["Mechanical energy and its conservation (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/24-1-mechanical-energy-and-energy-conservation/"],["Block sliding down a circular slope (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/24-2/"],["Loop-the-loop (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/loop-loop"],["Bowling-ball pendulum (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-and-nose"],["Reading potential energy diagrams (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/25-3-reading-potential-energy-diagrams/"],["Conservation of energy in higher dimensions (Yale lecture, optional)","https://oyc.yale.edu/physics/phys-200/lecture-6"]],sims:[["PhET: Energy Skate Park","energy-skate-park"],["PhET: Energy Skate Park: Basics","energy-skate-park-basics"]]},
     {title:"Momentum, impulse and collisions",read:"Young & Freedman, Ch. 8",quizzes:[["Quiz 3","30 Nov–4 Dec"]],videos:[],sims:[]},
-    {title:"Rotation of rigid bodies",read:"Young & Freedman, Ch. 9",quizzes:[["Quiz 4","7–11 Dec"]],videos:[],sims:[]},
+    {title:"Rotation of rigid bodies",read:"Young & Freedman, Ch. 9",docs:[["Worked examples: integrals for mass and moment of inertia (PDF)","practice/FIZ101_integrals.pdf"]],quizzes:[["Quiz 4","7–11 Dec"]],videos:[],sims:[]},
     {title:"Dynamics of rotational motion",read:"Young & Freedman, Ch. 10",quizzes:[["Quiz 5","14–18 Dec"],["Quiz 6","21–25 Dec"]],videos:[],sims:[]},
     {title:"Gravitation",read:"Young & Freedman, Ch. 13",quizzes:[["Make-up quiz","28 Dec–1 Jan"]],videos:[],sims:[]},
     {title:"Periodic motion",read:"Young & Freedman, Ch. 14",videos:[],sims:[]}
@@ -172,6 +172,8 @@
     phEl.innerHTML=PHYS.map(function(p,i){
       p.label='Topic '+(i+1);
       var r=p.notes?[{t:'notes',label:'Lecture notes (PDF)',url:p.notes,ext:1}]:[];
+      // other documents for the topic: [label, url]
+      (p.docs||[]).forEach(function(d){r.push({t:'notes',label:d[0],url:d[1],ext:1});});
       r.push({t:'reading',label:p.read});
       p.videos.forEach(function(v){r.push({t:'video',label:v[0],url:v[1],ext:1});});
       p.sims.forEach(function(v){r.push({t:'simulation',label:v[0],url:PHET+v[1],ext:1});});
