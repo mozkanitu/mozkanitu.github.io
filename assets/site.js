@@ -1,9 +1,11 @@
 (function(){
   /* ---------- papers (single source for home, research and publications) ---------- */
   var PAPERS=[
+    {"y": 2026, "t": "Spectra and Central Charges of Gauged Curvature Squared Supergravities in Five Dimensions", "a": "E. Aksoy, C. Okyay, M. Ozkan and C. B. Senisik", "j": "", "x": "2611.15444", "k": "sugra", "s": 1},
     {"y": 2026, "t": "A Common Type II Origin of Galilean and Carroll Superstrings", "a": "M. Ozkan and U. Zorba", "j": "", "x": "2610.41582", "k": "carroll", "s": 1},
     {"y": 2026, "t": "A Twisted Origin for Magnetic Carroll Supersymmetry", "a": "I. Bulunur, O. Ergec, O. Kasikci, M. Ozkan and M. S. Zog", "j": "", "x": "2603.28269", "k": "carroll", "s": 1},
     {"y": 2026, "t": "Chern–Simons-Like Formulation of 3D MMG-Like Massive Gravity Models", "a": "B. Dedeoğlu, M. Ozkan and Ö. Sarıoğlu", "j": "Eur. Phys. J. C 86 (2026) 600", "x": "2601.03936", "k": "3d", "s": 1},
+    {"y": 2026, "t": "On Five-Dimensional Curvature Squared Supergravity and Holography", "a": "G. Gold, P.-J. Hu, J. Hutomo, S. Khandelwal, M. Ozkan, Y. Pang and G. Tartaglino-Mazzucchelli", "j": "MATRIX Book Ser. 7 (2026) 457–481", "x": "2504.10856", "k": "sugra", "s": 0},
     {"y": 2025, "t": "Supersymmetric Carroll Galileons in Three Dimensions", "a": "U. Zorba, I. Bulunur, O. Kasikci, M. Ozkan, Y. Pang and M. S. Zog", "j": "Phys. Rev. D 111 (2025) 085008", "x": "2409.15428", "k": "carroll", "s": 1},
     {"y": 2024, "t": "Chern–Simons-Like Formulation of Exotic Massive 3D Gravity Models", "a": "B. Dedeoğlu, M. Ozkan and Ö. Sarıoğlu", "j": "Eur. Phys. J. C 84 (2024) 1225", "x": "2407.16799", "k": "3d", "s": 1},
     {"y": 2024, "t": "Higher Derivative Supergravities in Diverse Dimensions", "a": "M. Ozkan, Y. Pang and E. Sezgin", "j": "Phys. Rept. 1086 (2024) 1–95", "x": "2401.08945", "k": "sugra", "s": 1},
@@ -92,11 +94,11 @@
     {n:1,title:"Symmetry and groups",lec:"Symmetry as the motivation. Group axioms, order, Abelian and non-Abelian groups. Zₙ, Dₙ, S₃.",read:"Zee I.1, Bünemann Ch. 2",notes:"notes/GT_W1.pdf",sims:[["Symmetry explorer","symmetry-explorer.html"],["Multiplication-table builder","table-builder.html"],["Same group, different clothes","same-group.html"]]},
     {n:2,title:"Subgroups, homomorphisms and cosets",lec:"Subgroups, cyclic groups, generators. Homomorphisms, isomorphisms, kernels. Direct products. Cosets and Lagrange's theorem.",read:"Zee I.1–I.2, Bünemann Ch. 2",notes:"notes/GT_W2.pdf",hw:"problem-sets/ps1.html",hwDue:"due Wednesday 14 Oct"},
     {n:3,title:"Normal subgroups and the symmetric group",lec:"Normal subgroups, quotient groups. Conjugacy classes. Sₙ: cycle notation, parity, Aₙ.",read:"Zee I.2, Bünemann Ch. 2",notes:"notes/GT_W3.pdf",quiz:1,quizUrl:"quizzes/quiz1.html",solUrl:"quizzes/quiz1-solutions.html",quizWhen:"Monday 12 Oct, 14:30"},
-    {n:4,title:"The linear algebra bridge",notes:"notes/GT_W4.pdf",hw:"problem-sets/ps2.html",hwDue:"due Wednesday 4 Nov",lec:"Matrices as linear maps, eigenvectors, diagonalization, trace and determinant under change of basis, unitary and orthogonal matrices, O(n), U(n) and SU(n) as groups, invariant subspaces.",read:"Zee II.1, Bünemann Ch. 4"},
-    {n:5,title:"Schur's lemmas and characters",notes:"notes/GT_W5.pdf",lec:"Unitarity of finite-group representations. Schur's lemmas. The great orthogonality theorem. Characters as class functions.",read:"Zee II.2–II.3, Bünemann Ch. 4–5"},
+    {n:4,title:"The linear algebra bridge",notes:"notes/GT_W4.pdf",hw:"problem-sets/ps2.html",hwDue:"due Wednesday 4 Nov",solUrl:"problem-sets/ps2-solutions.html",lec:"Matrices as linear maps, eigenvectors, diagonalization, trace and determinant under change of basis, unitary and orthogonal matrices, O(n), U(n) and SU(n) as groups, invariant subspaces.",read:"Zee II.1, Bünemann Ch. 4"},
+    {n:5,title:"Schur's lemmas and characters",notes:"notes/GT_W5.pdf",hw:"problem-sets/ps3.html",hwDue:"due Wednesday 25 Nov",lec:"Unitarity of finite-group representations. Schur's lemmas. The great orthogonality theorem. Characters as class functions.",read:"Zee II.2–II.3, Bünemann Ch. 4–5"},
     {n:6,title:"Character tables in practice",notes:"notes/GT_W6.pdf",lec:"Character tables of D₄ and Z₂ × Z₂. Decomposing reducible representations with characters. Product representations.",read:"Zee IV.i1, III.2 (molecule example), Bünemann Ch. 5",quiz:2,quizUrl:"quizzes/quiz2.html",quizWhen:"Wednesday 4 Nov, 13:30"},
     {n:7,title:"Point groups",lec:"Schoenflies notation and the 32 point groups. Subgroup restriction and crystal-field splitting.",read:"Zee II.i1, IV.i2, Bünemann Ch. 3, 7"},
-    {n:8,title:"Continuous groups: SO(3) and its Lie algebra",lec:"SO(2) and SO(3) as matrices; one-parameter subgroups, generators, the exponential map. The Lie algebra so(3) and its commutators.",read:"Zee I.3, IV.1"},
+    {n:8,title:"Continuous groups: SO(3) and its Lie algebra",notes:"notes/GT_W8.pdf",lec:"SO(2) and SO(3) as matrices; one-parameter subgroups, generators, the exponential map. The Lie algebra so(3) and its commutators.",read:"Zee I.3, IV.1"},
     {n:9,title:"SU(2) and the double cover",lec:"Pauli matrices, su(2) ≅ so(3) as algebras. The two-to-one map SU(2) → SO(3). SU(2) as a 3-sphere.",read:"Zee IV.5, IV.4"},
     {n:10,title:"Irreducible representations of su(2)",lec:"Finite-dimensional irreps from the algebra: Casimir, J₃, ladder operators, highest weight, dimension 2j + 1. Integer and half-integer j and the double cover.",read:"Zee IV.2"},
     {n:11,title:"Tensor products and Clebsch–Gordan",lec:"Tensor products of su(2) irreps. The Clebsch–Gordan decomposition j₁ ⊗ j₂ via characters and weights; ½ ⊗ ½ = 0 ⊕ 1 in detail.",read:"Zee IV.3, ★ Bünemann Ch. 10"},
@@ -126,7 +128,7 @@
       w.label='Week '+w.n;
       if(w.n===8){
         var bs=addDays(TERM_START,49), cur=isNow(bs);
-        h+='<div class="brk'+(cur?' current':'')+'"'+(cur?' id="this-week"':'')+'><div><span class="wk-n">Fall break</span><span class="wk-d">'+fmt(bs,addDays(bs,4))+'</span></div><p class="lec">No classes. The midterm will be held just before or just after the break; the date will be announced.</p></div>';
+        h+='<div class="brk'+(cur?' current':'')+'"'+(cur?' id="this-week"':'')+'><div><span class="wk-n">Fall break</span><span class="wk-d">'+fmt(bs,addDays(bs,4))+'</span></div><p class="lec">No classes. The midterm is on Saturday 5 December, 10:00–13:00.</p></div>';
         h+='<p class="part-h">Part II. Continuous groups</p>';
       }
       h+=wkRow(w,weekStart(w.n));
