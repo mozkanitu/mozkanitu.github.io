@@ -1,0 +1,1590 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fiz101notes}
+\usepackage{needspace}
+\noteweek{7}{Momentum, impulse and collisions}
+
+\newcommand{\on}[2]{#1\,\mathrm{on}\,#2}   % force exerted by body #1 on body #2: \vec{F}_{\on{1}{2}}
+\newcommand{\ext}{^{\,\mathrm{ext}}}       % external force on body i: \vec{F}_i\ext
+
+% Figure styles used in this week.
+\tikzset{
+  force/.style={->,very thick,fzcomp},
+  inner/.style={->,very thick,fzaux},
+  velo/.style={->,very thick,fzvec},
+  posv/.style={->,thick},
+  dim/.style={<->,fzgray!90!black},
+}
+% The usual mark of a center of mass: a circle with two filled quarters. \cmmark{(x,y)}
+\newcommand{\cmmark}[1]{%
+  \fill[white] #1 circle (0.13);
+  \fill[black] #1 -- ++(0.13,0) arc[start angle=0,end angle=90,radius=0.13] -- cycle;
+  \fill[black] #1 -- ++(-0.13,0) arc[start angle=180,end angle=270,radius=0.13] -- cycle;
+  \draw[thick] #1 circle (0.13);}
+
+\begin{document}
+\makenotetitle
+
+%======================================================================
+\setcounter{section}{8}
+\section{Momentum, impulse and collisions}\label{sec:momentum}
+
+In the previous two chapters we studied energy in detail, and in Section~7.1 we saw that its
+conservation is a consequence of the fact that the laws of physics do not change with time. In this
+chapter our aim is to study the conservation of \emph{momentum}, which is a consequence of the fact
+that the laws of physics are the same at every point of space. Before we define anything new, let
+us see with a simple example how the requirement that physics must not depend on a moving observer,
+together with the conservation of energy, leads to the conservation of momentum.
+
+Consider two bodies, of masses $m_1$ and $m_2$, that move with velocities $\vec{v}_1$ and
+$\vec{v}_2$, collide, and fly apart with velocities $\vec{v}_1'$ and $\vec{v}_2'$. (Throughout this
+chapter a prime marks a velocity just after a collision.) Suppose that the collision is
+\emph{elastic}: the bodies bounce off each other like two hard steel balls, and their total kinetic
+energy after the collision is the same as before. (We study collisions that change the kinetic
+energy in Section~\ref{sec:collisions}.) Then
+\begin{equation}\label{eq:intro-K}
+  \tfrac12 m_1 v_1^2 + \tfrac12 m_2 v_2^2 = \tfrac12 m_1 v_1'^2 + \tfrac12 m_2 v_2'^2 .
+\end{equation}
+Physics must not depend on the inertial frame from which we watch it (Section~5.2.1). Suppose that
+the same collision is watched by an observer who moves past us with a constant velocity $\vec{V}$,
+for example from a train. By the Galilean velocity transformation \textup{(5.8)}, she measures every
+velocity minus $\vec{V}$: $\vec{v}_1 - \vec{V}$ instead of $\vec{v}_1$, and so on. For her, too, the
+collision is elastic, since the laws of physics are the same in her frame, so
+\begin{equation}\label{eq:intro-KV}
+  \tfrac12 m_1 |\vec{v}_1 - \vec{V}|^2 + \tfrac12 m_2 |\vec{v}_2 - \vec{V}|^2
+  = \tfrac12 m_1 |\vec{v}_1' - \vec{V}|^2 + \tfrac12 m_2 |\vec{v}_2' - \vec{V}|^2 .
+\end{equation}
+With the scalar product of Section~2.3.1,
+$|\vec{v} - \vec{V}|^2 = (\vec{v} - \vec{V})\cdot(\vec{v} - \vec{V}) = v^2 - 2\vec{v}\cdot\vec{V} + V^2$,
+so \eqref{eq:intro-KV} reads
+\begin{multline}\label{eq:intro-expand}
+  \tfrac12 m_1 (v_1^2 - 2\vec{v}_1\cdot\vec{V} + V^2) + \tfrac12 m_2 (v_2^2 - 2\vec{v}_2\cdot\vec{V} + V^2) \\
+  = \tfrac12 m_1 (v_1'^2 - 2\vec{v}_1'\cdot\vec{V} + V^2)
+  + \tfrac12 m_2 (v_2'^2 - 2\vec{v}_2'\cdot\vec{V} + V^2) .
+\end{multline}
+The terms that do not contain $\vec{V}$ are the two sides of \eqref{eq:intro-K}, which are equal, so
+they cancel. The terms in $V^2$ add up to $\frac12(m_1 + m_2)V^2$ on both sides, so they cancel too
+(here we use the fact that the masses of the bodies do not change in the collision). What is left,
+after dividing by $-1$, is
+\begin{equation}\label{eq:intro-PV}
+  (m_1\vec{v}_1 + m_2\vec{v}_2)\cdot\vec{V} = (m_1\vec{v}_1' + m_2\vec{v}_2')\cdot\vec{V} .
+\end{equation}
+This must hold for every velocity $\vec{V}$ of the observer. Taking $\vec{V}$ along the $x$ axis,
+then along $y$, then along $z$, we find that each component of the vector
+$m_1\vec{v}_1 + m_2\vec{v}_2$ is the same before and after the collision:
+\begin{equation}\label{eq:intro-P}
+  m_1\vec{v}_1 + m_2\vec{v}_2 = m_1\vec{v}_1' + m_2\vec{v}_2' .
+\end{equation}
+The total momentum of the two bodies, the sum of mass times velocity, is the same after the
+collision as before. This is the \textbf{law of conservation of linear momentum}, the subject of this
+chapter.
+
+Notice what we did \emph{not} need: anything about the forces between the bodies during the
+collision. We used only the conservation of energy, and the fact that it holds in every inertial
+frame. Nor does the collision really have to be elastic. If some of the kinetic energy turns into
+internal energy (Section~8.5.1), so that the bodies get slightly warmer, both observers find the
+same increase of internal energy, since they agree on the temperatures. The energy balance then
+reads $K = K' + \Delta U\sub{int}$ in both frames, with the same $\Delta U\sub{int}$, and
+subtracting one balance from the other leads to \eqref{eq:intro-PV} again. So the conservation of
+energy and Galilean relativity (the boost symmetry of Section~5.2.1) together \emph{require} the
+conservation of momentum. Noether's theorem (Section~7.1) gives a more direct reason, translation
+symmetry: there is no special point in space. We will see in Section~\ref{sec:conservation} how this
+symmetry acts on the forces themselves.
+
+\begin{aside}
+\textbf{Huygens on the canal.} The Dutch physicist Christiaan Huygens found the laws of elastic
+collisions in the 1650s with an argument of this kind, a change of observer. He imagined two balls colliding in
+the hands of a man who stands in a boat moving steadily along a canal, and the same collision seen
+by a man on the bank: whatever is true for one of them must be true for the other. When the Royal
+Society of London asked for the laws of collisions in 1668, John Wallis, Christopher Wren and
+Huygens sent their answers. Huygens's rules contain the conservation of the total ``quantity of
+motion'' in our sense, with the directions taken into account, and, for elastic collisions, of the
+sum of $mv^2$. Descartes had claimed in 1644 that the total of size times \emph{speed} is conserved;
+without the directions the law is wrong.
+\end{aside}
+
+In this chapter we first define the impulse of a force, which is what changes the momentum of a
+body (Section~\ref{sec:impulse}). Then we turn to systems of many bodies
+(Section~\ref{sec:systems}): their center of mass, the conservation of their total momentum, their
+energy, and the special case of two bodies, which reduces to a problem of one body. With these tools
+we study collisions (Section~\ref{sec:collisions}) and, finally, systems whose mass changes, such
+as a rocket (Section~\ref{sec:rocket}). Throughout the chapter we work in an inertial frame and take
+$g = \qty{9.8}{m/s^2}$; unless we say otherwise, we neglect air resistance.
+
+%----------------------------------------------------------------------
+\subsection{Momentum and impulse}\label{sec:impulse}
+
+In Section~5.3 we defined the \textbf{momentum} of a particle of mass $m$ that moves with velocity
+$\vec{v}$,
+\begin{equation}\label{eq:p}
+  \vec{p} = m\vec{v} ,
+\end{equation}
+and wrote Newton's second law \textup{(5.9)} as
+\begin{equation}\label{eq:newton2}
+  \sum\vec{F} = \dv{\vec{p}}{t} :
+\end{equation}
+the net force on a particle is equal to the rate of change of its momentum. Momentum is a vector
+with the direction of the velocity; its components are $p_x = mv_x$, $p_y = mv_y$ and $p_z = mv_z$,
+and its SI unit is \unit{kg.m/s}. For a body whose mass does not change,
+$\dd\vec{p}/\dd t = m\,\dd\vec{v}/\dd t = m\vec{a}$, and \eqref{eq:newton2} is the familiar
+$\sum\vec{F} = m\vec{a}$. Momentum combines the mass and the velocity of a body: a loaded truck and a
+bicycle that move at the same speed have very different momenta, and to stop the truck we need either
+a much larger force or the same force for a much longer time.
+
+To change the momentum of a body, a force must act on it for some time. The \textbf{impulse} of a
+force $\vec{F}$ during the time interval from $t_1$ to $t_2$ is defined as
+\begin{equation}\label{eq:J}
+  \vec{J} = \int_{t_1}^{t_2} \vec{F}\,\dd t .
+\end{equation}
+(We call it $\vec{J}$, as our textbook does; we keep the letter $I$ for the moment of inertia of
+the Week~8 notes.) Impulse is a vector. Its SI unit is the newton-second, \unit{N.s}, which is the
+same as \unit{kg.m/s}. If the force is constant, the integral is simply
+$\vec{J} = \vec{F}(t_2 - t_1) = \vec{F}\,\Delta t$. If $\vec{F}$ is the net force on a particle,
+Newton's second law \eqref{eq:newton2} lets us do the integral for any force, however it changes with
+time:
+\begin{equation}\label{eq:J-p}
+  \vec{J} = \int_{t_1}^{t_2} \sum\vec{F}\,\dd t = \int_{t_1}^{t_2} \dv{\vec{p}}{t}\,\dd t
+  = \int_{\vec{p}_1}^{\vec{p}_2} \dd\vec{p} = \vec{p}_2 - \vec{p}_1 ,
+\end{equation}
+where $\vec{p}_1$ and $\vec{p}_2$ are the momenta at $t_1$ and $t_2$. This is the
+\textbf{impulse--momentum theorem}:
+\begin{keyresult}
+The impulse of the net force on a particle during a time interval is equal to the change in its
+momentum during that interval:
+\begin{equation}\label{eq:impulse-theorem}
+  \vec{J} = \vec{p}_2 - \vec{p}_1 = \Delta\vec{p} .
+\end{equation}
+\end{keyresult}
+So to change the momentum of a body, we must give it an impulse. Like the second law, the theorem is
+a vector equation, one equation for each component. It is an integrated form of the second law, as
+the work--energy theorem \textup{(7.7)} is; we compare the two at the end of this section.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{axis}[width=6.3cm,height=4.1cm,axis lines=left,xmin=0,xmax=5,ymin=0,ymax=2.45,
+    xlabel={$t$},ylabel={$F$},xtick={1,4},xticklabels={$t_1$,$t_2$},
+    ytick={1,2},yticklabels={$\avg{F}$,$F\sub{max}$},
+    every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+    every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},clip=false]
+  \addplot[fill=fzvec!15,draw=none,domain=1:4,samples=60] {2*sin(deg(pi*(x-1)/3))^2} \closedcycle;
+  \addplot[thick,dashed,fzcomp] coordinates {(1,0) (1,1) (4,1) (4,0)};
+  \addplot[very thick,fzvec,domain=1:4,samples=60] {2*sin(deg(pi*(x-1)/3))^2};
+  \addplot[densely dotted,fzgray] coordinates {(0,2) (2.5,2)};
+  \node at (axis cs:2.5,0.5) {area $= J$};
+  \node[font=\small\bfseries] at (axis cs:0.4,-0.7) {(a)};
+\end{axis}
+\begin{axis}[xshift=7.0cm,width=6.3cm,height=4.1cm,axis lines=left,xmin=0,xmax=5,ymin=0,ymax=4.4,
+    xlabel={$t$},ylabel={$F$},xtick=\empty,ytick=\empty,
+    every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+    every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},clip=false]
+  \addplot[fill=fzcomp!12,draw=none,domain=1:1.75,samples=40] {4*sin(deg(pi*(x-1)/0.75))^2} \closedcycle;
+  \addplot[fill=fzaux!12,draw=none,domain=1:4,samples=60] {sin(deg(pi*(x-1)/3))^2} \closedcycle;
+  \addplot[very thick,fzcomp,domain=1:1.75,samples=40] {4*sin(deg(pi*(x-1)/0.75))^2};
+  \addplot[very thick,fzaux,domain=1:4,samples=60] {sin(deg(pi*(x-1)/3))^2};
+  \node[fzcomp,anchor=west] at (axis cs:1.6,3.4) {short and strong};
+  \node[fzaux,anchor=south] at (axis cs:3.2,1.0) {long and gentle};
+  \node[font=\small\bfseries] at (axis cs:0.4,-0.7*4.4/2.45) {(b)};
+\end{axis}
+\end{tikzpicture}
+\caption{(a) The force on a ball during a collision, which lasts from $t_1$ to $t_2$. The impulse is
+the area under the curve. The rectangle of height $\avg{F}$, the average force, has the same area;
+for this curve $\avg{F} = F\sub{max}/2$. (b) Two forces with the same impulse, the same area under
+the curve: a large force acting for a short time and a small force acting for a long time change the
+momentum by the same amount.}\label{fig:Ft}
+\end{figure}
+
+In a collision the force usually rises and falls within a very short time, in a complicated way that
+we rarely know in detail (Figure~\ref{fig:Ft}(a)). The impulse, however, is easy to find from the
+momenta. For a force along a line, say the $x$ axis, the impulse $J_x = \int F_x\,\dd t$ is the area
+under the graph of $F_x$ against $t$. The \textbf{average force} during the interval is the constant
+force that would give the same impulse in the same time:
+\begin{equation}\label{eq:Fav}
+  \avg{\vec{F}} = \frac{\vec{J}}{\Delta t} .
+\end{equation}
+On the graph, the rectangle of height $\avg{F}$ and width $\Delta t = t_2 - t_1$ has the same area as
+the region under the curve. If $\vec{F}$ is the net force, then by \eqref{eq:J-p} its average is
+$(\vec{p}_2 - \vec{p}_1)/(t_2 - t_1)$, the change in momentum divided by the time. When several forces
+act, this is the average of their sum, not of any one of them, as the tennis-ball example below shows.
+
+The same impulse, and so the same change in momentum, can come from a large force acting for a short
+time or from a small force acting for a long time (Figure~\ref{fig:Ft}(b)). To stop a body of
+momentum $\vec{p}$ we must give it the impulse $-\vec{p}$, whatever we do; but the longer the stop
+takes, the smaller the average force. This is why you bend your knees when you land after a jump,
+why a car has crumple zones and airbags, and why a goalkeeper pulls the hands back while catching the
+ball: each of these makes the stop last longer, and so lowers the force.
+
+If you throw a tennis ball of mass $m$ at the floor, and it hits the floor with speed $v$ and comes
+back up with the same speed, its momentum changes from $-mv$ to $+mv$ (we take $+y$ upward): during
+the short time it touches the floor, it receives the impulse $2mv$, upward. This is twice the impulse
+needed just to stop it; a lump of soft clay that hits the floor with the same speed and stays there
+receives only $mv$. A body that bounces back receives a larger impulse than one that is stopped.
+
+\begin{example}[A bouncing tennis ball]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A tennis ball of mass \qty{0.060}{kg} hits the floor at \qty{8.0}{m/s} and leaves it straight up at
+\qty{6.0}{m/s}; it is in contact with the floor for \qty{5.0}{ms}. What is the average force of the
+floor on the ball?
+
+We take $+y$ upward. Just before and just after the contact, the momentum of the ball is
+\begin{align*}
+  p_1 &= (\qty{0.060}{kg})(\qty{-8.0}{m/s}) = \qty{-0.48}{kg.m/s} , \\
+  p_2 &= (\qty{0.060}{kg})(\qty{6.0}{m/s}) = \qty{0.36}{kg.m/s} ,
+\end{align*}
+so the impulse of the net force is $J = p_2 - p_1 = \qty{0.84}{N.s}$, upward. Two forces act on the
+ball during the contact: the push of the floor and the weight. The weight gives the impulse
+$-mg\,\Delta t = -(\qty{0.060}{kg})(\qty{9.8}{m/s^2})(\qty{5.0e-3}{s}) = \qty{-0.0029}{N.s}$, so the
+impulse of the floor is $J\sub{floor} = \qty{0.84}{N.s} + \qty{0.0029}{N.s} = \qty{0.843}{N.s}$, and
+by \eqref{eq:Fav} its average force is
+\[
+  \avg{F} = \frac{J\sub{floor}}{\Delta t} = \frac{\qty{0.843}{N.s}}{\qty{5.0e-3}{s}} \approx \qty{170}{N} .
+\]
+This is nearly 300 times the weight of the ball, \qty{0.59}{N}, which is why the weight hardly
+matters during the contact; we will neglect such forces in collisions (Section~\ref{sec:collisions}).
+The peak force is larger still: if the force has the shape of Figure~\ref{fig:Ft}(a), it is twice the
+average, about \qty{340}{N}. Notice also that the ball leaves more slowly than it arrived. Since a
+ball thrown up at speed $v$ rises to the height $v^2/2g$, a ball that falls from rest onto this floor
+comes back up to only $(6.0/8.0)^2 = 56\%$ of the height from which it fell.
+\end{example}
+
+\begin{aside}
+\textbf{Video:}
+\href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-3-worked-example-bouncing-ball/}{\emph{15.3
+Worked Example -- Bouncing
+Ball}}\footnote{\raggedright\url{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-3-worked-example-bouncing-ball/}}
+(MIT OpenCourseWare, 8.01SC \emph{Classical Mechanics}, 2016, short). The example above done the
+other way round. After defining the time average of a force, as in~\eqref{eq:Fav}, the video drops a
+ball onto a table; it bounces back to a lower height, and the video finds the average force of the
+table on the ball during the contact. Here the heights give the speeds just before and just after
+the bounce, by $v = \sqrt{2gh}$; then the impulse is the change in momentum, and the average force
+is the impulse divided by the contact time. As you follow it, compare with the end of the example
+above: the ratio of the two heights is the square of the ratio of the two speeds.
+\end{aside}
+
+Impulse is a vector, and when a ball does not hit a wall head-on, its direction matters. Suppose a
+ball of mass \qty{0.15}{kg} hits a smooth wall at \qty{10}{m/s}, its velocity at \ang{60} to the
+normal of the wall (the line perpendicular to the wall), and leaves at the same speed, at \ang{60} on
+the other side of the normal. A smooth wall can push only along the normal, so the component of the
+velocity along the wall does not change, while the normal component, $v\cos\ang{60}$, reverses. With
+$\cos\ang{60} = \frac12$, the impulse of the wall is
+$J = 2mv\cos\ang{60} = 2(\qty{0.15}{kg})(\qty{10}{m/s})(\tfrac12) = \qty{1.5}{N.s}$, perpendicular to
+the wall and away from it: half of the \qty{3.0}{N.s} that the ball would receive if it hit the wall
+head-on at the same speed and bounced straight back.
+
+%......................................................................
+\subsubsection{Momentum and kinetic energy}\label{sec:p-K}
+
+The impulse--momentum theorem \eqref{eq:impulse-theorem} looks much like the work--energy theorem
+\textup{(7.7)}, and both follow from Newton's second law, but they answer different questions. The
+change in momentum is the force added up over \emph{time}, the impulse; the change in kinetic energy
+is the force added up over \emph{distance}, the work. The two quantities are related: since $p = mv$
+and $K = \frac12 mv^2$,
+\begin{equation}\label{eq:K-p}
+  K = \frac{p^2}{2m} , \qquad p = \sqrt{2mK} .
+\end{equation}
+Suppose that two bodies of different masses start from rest and are pushed by equal forces. If the
+forces act for the same \emph{time}, the two bodies get the same momentum, and by \eqref{eq:K-p} the
+lighter one has more kinetic energy. If the forces act over the same \emph{distance}, the two bodies
+get the same kinetic energy, and the heavier one has more momentum. Momentum tells us how long a
+given force needs to stop a body; kinetic energy tells us how far the body moves while the force
+stops it.
+
+\begin{example}[Same momentum, different energy]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A bullet of mass \qty{10}{g} that flies at \qty{400}{m/s} and a ball of mass \qty{0.40}{kg} that
+moves at \qty{10}{m/s} have the same momentum, \qty{4.0}{kg.m/s}. Both hit a thick block of wood.
+Suppose that the wood exerts the same constant force $F$ on each while stopping it. Which one stops
+sooner, and which one goes deeper?
+
+To stop either body the wood must give it the impulse $-p$, the same for both, so both stop in the
+same time, $t = p/F$. But the work needed to stop a body is minus its kinetic energy, and by
+\eqref{eq:K-p} the kinetic energies are very different: \qty{800}{J} for the bullet and only
+\qty{20}{J} for the ball. Since the work of a constant force is $-Fd$, the stopping distance is
+$d = K/F$, and the bullet goes 40 times deeper into the wood than the ball (40 is the ratio of the
+masses, because $p$ is the same). This agrees with the times: in the same stopping time the bullet
+moves with an average speed of \qty{200}{m/s}, the ball with \qty{5}{m/s}. A ball that bounces off a
+door and a bullet that goes through it may well carry the same momentum.
+\end{example}
+
+%----------------------------------------------------------------------
+\subsection{Internal forces and the conservation of momentum}\label{sec:systems}
+
+So far we have mostly studied systems that contain a single body. But, as we have said before, the
+aim of Newtonian mechanics is not to describe the motion of one particle; it is to explain how the
+world works, and the world is made of many bodies that act on each other. So we now take a small step
+from one particle to many, and study the dynamics of $N$ bodies that interact with each other.
+
+The first thing to do is to label the bodies: $i = 1, 2, \ldots, N$. Body $i$ has the mass $m_i$, the
+position $\vec{r}_i$, the velocity $\vec{v}_i = \dd\vec{r}_i/\dd t$ and the momentum
+$\vec{p}_i = m_i\vec{v}_i$. Newton's second law for body $i$ reads
+\begin{equation}\label{eq:n2-i}
+  \dv{\vec{p}_i}{t} = \vec{F}_i ,
+\end{equation}
+where $\vec{F}_i$ is the net force on body $i$. We split this force into two parts:
+\begin{equation}\label{eq:Fi-split}
+  \vec{F}_i = \vec{F}_i\ext + \sum_{j \neq i} \vec{F}_{\on{j}{i}} .
+\end{equation}
+Here $\vec{F}_{\on{j}{i}}$ is the force that body $j$ of the system exerts on body $i$ (in the
+notation of Section~5.4), and the sum runs over all the other bodies of the system: these are the
+\textbf{internal forces}. $\vec{F}_i\ext$ is the net \textbf{external force} on body $i$, the sum of
+the forces exerted on it by bodies that are not part of the system: its weight, for example, or the
+push of a hand or of the floor (Figure~\ref{fig:system}). Which forces are internal depends on what we
+choose to call the system. For a ball that falls toward the Earth, the weight of the ball is an
+external force if the system is the ball alone, but an internal force if the system is the ball
+and the Earth.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.88]
+  \draw[densely dashed,fzgray,thick] plot[smooth cycle,tension=0.8] coordinates
+    {(-0.9,-0.5) (1.5,-0.75) (3.8,-0.1) (3.6,1.5) (1.7,3.0) (-0.5,2.0)};
+  \node[fzgray!80!black,anchor=west] at (3.75,1.9) {system};
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0.5);
+  \coordinate (C) at (1.4,2.2);
+  % internal forces: equal and opposite pairs
+  \draw[inner] (A) -- ($(A)!0.27!(B)$) node[below,pos=0.75]{$\vec{F}_{\on{2}{1}}$};
+  \draw[inner] (B) -- ($(B)!0.27!(A)$) node[below,pos=0.75]{$\vec{F}_{\on{1}{2}}$};
+  \draw[inner] (A) -- ($(A)!0.27!(C)$);
+  \draw[inner] (C) -- ($(C)!0.27!(A)$);
+  \draw[inner] (B) -- ($(B)!0.27!(C)$);
+  \draw[inner] (C) -- ($(C)!0.27!(B)$);
+  % external forces
+  \draw[force] (A) -- ++(-1.5,-0.55) node[left]{$\vec{F}_1\ext$};
+  \draw[force] (B) -- ++(1.45,-0.75) node[right]{$\vec{F}_2\ext$};
+  \draw[force] (C) -- ++(0,1.25) node[above]{$\vec{F}_3\ext$};
+  \fill (A) circle (3pt) node[above left=1pt]{$1$};
+  \fill (B) circle (3pt) node[above right=1pt]{$2$};
+  \fill (C) circle (3pt) node[left=3pt]{$3$};
+\end{tikzpicture}
+\caption{A system of three bodies, inside the dashed line. Every pair of bodies exerts equal and
+opposite internal forces on each other (blue), such as $\vec{F}_{\on{2}{1}}$ and
+$\vec{F}_{\on{1}{2}} = -\vec{F}_{\on{2}{1}}$. The external forces (red) are exerted by bodies outside
+the system.}\label{fig:system}
+\end{figure}
+
+%......................................................................
+\subsubsection{The center of mass}\label{sec:cm}
+
+The total mass of a system of $N$ bodies is
+\begin{equation}\label{eq:M}
+  M = \sum_{i=1}^{N} m_i .
+\end{equation}
+Its \textbf{center of mass}, measured from an origin $O$, is the point with the position vector
+\begin{keyresult}
+\begin{equation}\label{eq:rcm}
+  \vec{r}\sub{cm} = \frac{1}{M}\sum_{i=1}^{N} m_i\vec{r}_i
+  = \frac{m_1\vec{r}_1 + m_2\vec{r}_2 + \cdots + m_N\vec{r}_N}{m_1 + m_2 + \cdots + m_N} ,
+\end{equation}
+\end{keyresult}
+or, in components, $x\sub{cm} = \sum m_i x_i/M$, $y\sub{cm} = \sum m_i y_i/M$ and
+$z\sub{cm} = \sum m_i z_i/M$. It is an average of the positions of the bodies in which each position
+is weighted by the mass of the body that is there. (From now on, a sum over $i$ without limits runs
+over all the bodies of the system.)
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[->,fzgray] (-0.4,0) -- (7.4,0) node[right,black]{$x$};
+  \draw[fzgray] (0,0.1) -- (0,-0.1) node[below,black]{$0$};
+  \shade[ball color=fzaux!45] (1.2,0) circle (0.3);
+  \shade[ball color=fzvec!55] (5.7,0) circle (0.48);
+  \node[above=9pt] at (1.2,0) {$m_1$};
+  \node[above=14pt] at (5.7,0) {$m_2$};
+  \cmmark{(4.2,0)}
+  \draw[densely dotted,fzgray] (1.2,-0.32) -- (1.2,-0.55);
+  \draw[densely dotted,fzgray] (5.7,-0.5) -- (5.7,-0.55);
+  \draw[densely dotted,fzgray] (4.2,-0.15) -- (4.2,-0.55);
+  \node[below] at (1.2,-0.5) {$x_1$};
+  \node[below] at (4.2,-0.5) {$x\sub{cm}$};
+  \node[below] at (5.7,-0.5) {$x_2$};
+  \draw[dim] (1.2,0.95) -- node[above]{$d_1$} (4.2,0.95);
+  \draw[dim] (4.2,0.95) -- node[above]{$d_2$} (5.7,0.95);
+  \draw[densely dotted,fzgray] (4.2,0.2) -- (4.2,1.05);
+\end{tikzpicture}
+\caption{The center of mass of two bodies lies on the segment between them, closer to the heavier
+one: $m_1 d_1 = m_2 d_2$. Here $m_2 = 2m_1$, so $d_1 = 2d_2$.}\label{fig:cm2}
+\end{figure}
+
+For two bodies on the $x$ axis (Figure~\ref{fig:cm2}), \eqref{eq:rcm} gives
+$x\sub{cm} = (m_1x_1 + m_2x_2)/(m_1 + m_2)$. If $x_1 < x_2$, the center of mass lies between the
+bodies, at the distances
+\[
+  d_1 = x\sub{cm} - x_1 = \frac{m_2}{M}\,(x_2 - x_1) , \qquad
+  d_2 = x_2 - x\sub{cm} = \frac{m_1}{M}\,(x_2 - x_1)
+\]
+from them, so $m_1 d_1 = m_2 d_2$: it is closer to the heavier body, and it is the point where a
+seesaw with the two bodies on it would balance. The center of mass is a point of the system, not of
+our coordinates. If we move the origin by a constant vector $\vec{b}$, every position vector changes
+from $\vec{r}_i$ to $\vec{r}_i - \vec{b}$, and by \eqref{eq:rcm} $\vec{r}\sub{cm}$ changes to
+$\vec{r}\sub{cm} - \sum m_i\vec{b}/M = \vec{r}\sub{cm} - \vec{b}$: it is the same point of space.
+
+\begin{example}[The center of mass of the Earth and the Moon]
+\setlength{\parskip}{0.5em plus 0.1em}%
+The mass of the Earth is \qty{5.97e24}{kg}, that of the Moon \qty{7.35e22}{kg}, and the distance
+between their centers is \qty{3.84e8}{m}. We put the origin at the center of the Earth and the
+$x$ axis toward the Moon, and treat both bodies as particles at their centers (for the center of
+mass this is exact, as we see below, since the density of each body depends, very nearly, only on the
+distance from its center). Then
+\[
+  x\sub{cm} = \frac{(\qty{5.97e24}{kg})(0) + (\qty{7.35e22}{kg})(\qty{3.84e8}{m})}
+  {\qty{5.97e24}{kg} + \qty{7.35e22}{kg}} = \qty{4.67e6}{m} .
+\]
+The radius of the Earth is \qty{6.37e6}{m}, so the center of mass of the Earth--Moon system lies
+\emph{inside} the Earth, about \qty{1700}{km} below its surface. It is this point, not the center
+of the Earth, that follows, very nearly, a smooth orbit around the Sun, as \eqref{eq:Macm} below will
+show (the Sun pulls on the Earth and the Moon almost as it would on a single particle at their center
+of mass); the center of the Earth goes around it once a month.
+\end{example}
+
+For an extended body, such as a rod, a plate or a sphere, we divide the body into small pieces of
+mass $\dd m$, and the sum in \eqref{eq:rcm} becomes an integral:
+\begin{equation}\label{eq:rcm-int}
+  \vec{r}\sub{cm} = \frac{1}{M}\int \vec{r}\,\dd m .
+\end{equation}
+Symmetry often gives the answer without any integral. If the body is uniform and has a center of
+symmetry, like a sphere, a cube or a ring, its center of mass is at that center: each piece at
+$\vec{r}$ is matched by an equal piece at $-\vec{r}$, and the two cancel in the integral. The same
+holds if the density depends only on the distance from the center, as it does, very nearly, for the
+Earth and the Moon. If the body has an axis or a plane of symmetry, the center of mass lies on it. If the density changes from point to
+point, the center of mass moves toward the heavier part: for a rod of length $L$ whose linear density
+grows from one end as $\lambda = kx$, it is at $x\sub{cm} = \frac23 L$ (Example~B1 of the handout
+\emph{Integrals for mass and moment of inertia}, which shows how to set up such integrals). Notice
+that the center of mass need not be inside the material of the body: the center of mass of a ring or
+of a horseshoe is in empty space.
+
+If a body is made of parts whose masses and centers of mass we know, we may replace each part by a
+particle of its mass at its own center of mass, and use \eqref{eq:rcm} for these particles. To see
+why, group the terms of the sum in \eqref{eq:rcm} part by part: by \eqref{eq:rcm} applied to one part
+alone, the terms of a part of mass $M_A$ add up to $M_A\vec{r}_{\mathrm{cm},A}$. This is what we did for the
+Earth and the Moon. For example, a hammer with a uniform handle of mass \qty{0.20}{kg} and length
+\qty{30}{cm}, and a head of mass \qty{0.60}{kg} centered at the end of the handle, has its center of
+mass at
+\[
+  x\sub{cm} = \frac{(\qty{0.20}{kg})(\qty{15}{cm}) + (\qty{0.60}{kg})(\qty{30}{cm})}{\qty{0.80}{kg}}
+  \approx \qty{26}{cm}
+\]
+from the free end of the handle, close to the head.
+
+When the bodies move, their center of mass moves too. Differentiating \eqref{eq:rcm} with respect to
+time (the masses are constant), we find the \textbf{velocity of the center of mass},
+\begin{equation}\label{eq:vcm}
+  \vec{v}\sub{cm} = \dv{\vec{r}\sub{cm}}{t} = \frac{1}{M}\sum_i m_i\vec{v}_i .
+\end{equation}
+Multiplying by $M$, we see that the \textbf{total momentum} $\vec{P}$ of the system is
+\begin{equation}\label{eq:P}
+  \vec{P} = \sum_i \vec{p}_i = \sum_i m_i\vec{v}_i = M\vec{v}\sub{cm} .
+\end{equation}
+The total momentum of a system is its total mass times the velocity of its center of mass: as far as
+its momentum is concerned, the system behaves like a single particle of mass $M$ at its center of
+mass.
+
+How does the total momentum change? Summing \eqref{eq:n2-i} over all the bodies, with
+\eqref{eq:Fi-split},
+\begin{equation}\label{eq:dPdt-sum}
+  \dv{\vec{P}}{t} = \sum_i \dv{\vec{p}_i}{t}
+  = \sum_i \vec{F}_i\ext + \sum_i \sum_{j \neq i} \vec{F}_{\on{j}{i}} .
+\end{equation}
+The double sum contains every pair of bodies twice: for bodies 1 and 2, it contains both
+$\vec{F}_{\on{2}{1}}$ and $\vec{F}_{\on{1}{2}}$. By Newton's third law (Section~5.4) these two forces
+are equal and opposite, $\vec{F}_{\on{1}{2}} = -\vec{F}_{\on{2}{1}}$, so they cancel, and the same
+happens for every pair: the whole double sum is zero. What is left is
+\begin{equation}\label{eq:dPdt}
+  \dv{\vec{P}}{t} = \vec{F}\sub{ext} , \qquad \vec{F}\sub{ext} \equiv \sum_i \vec{F}_i\ext ,
+\end{equation}
+where $\vec{F}\sub{ext}$ is the total external force on the system. With \eqref{eq:P}, and with the
+acceleration of the center of mass $\vec{a}\sub{cm} = \dd\vec{v}\sub{cm}/\dd t$, this becomes
+\begin{keyresult}
+\begin{equation}\label{eq:Macm}
+  \vec{F}\sub{ext} = M\vec{a}\sub{cm} .
+\end{equation}
+The center of mass of a system moves like a single particle that has the total mass $M$ of the
+system and is acted on by the total external force $\vec{F}\sub{ext}$.
+\end{keyresult}
+This equation is very important.
+\begin{itemize}
+\item If we want to know how the center of mass of a system moves, only the external forces matter.
+  The internal forces, however strong and complicated, cannot move it. When you throw a basketball,
+  a spinning wrench or even a tank into the air, its parts may turn and move in complicated ways,
+  but, as long as air resistance is negligible, its center of mass follows the same parabola as a
+  small stone thrown with the same velocity, since the only external force is gravity, $M\vec{g}$.
+\item So far we have treated every body as a point particle and applied Newton's laws to it as such.
+  Of course nothing is a point particle, cats and planets included. Equation \eqref{eq:Macm} shows why
+  this has worked so well: whatever the details of a body, its center of mass moves exactly like a
+  particle of mass $M$ under the total external force, so ``the position of the body'' in all our
+  earlier problems was the position of its center of mass. What \eqref{eq:Macm} does not tell us is
+  how the body turns about its center of mass, or how its parts move relative to each other; for
+  rigid bodies, we study this in the Week~8 and Week~9 notes.
+\end{itemize}
+
+\begin{aside}
+\textbf{Video:}
+\href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/17-6-velocity-and-acceleration-of-the-center-of-mass/}{\emph{17.6
+Velocity and Acceleration of the Center of
+Mass}}\footnote{\raggedright\url{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/17-6-velocity-and-acceleration-of-the-center-of-mass/}}
+(MIT OpenCourseWare, 8.01SC, 2016, short). Three points of this section in one short segment: the
+center of mass of a system moves like a single particle, as in~\eqref{eq:Macm}; an external impulse
+changes its velocity, since by~\eqref{eq:dPdt} the impulse of the external forces is equal to
+$\Delta\vec{P}$, which by~\eqref{eq:P} is $M\,\Delta\vec{v}\sub{cm}$; and with no external force its velocity stays
+constant, which is the conservation of momentum of the next subsection, \eqref{eq:Pcons}.
+\end{aside}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[->,fzgray] (-0.4,0) -- (8.4,0) node[right,black]{$x$};
+  \fill[pattern=north east lines,pattern color=fzgray] (-0.4,-0.18) rectangle (8.1,0);
+  % path of the shell before the explosion, and of the center of mass after it
+  \draw[very thick,fzvec,domain=0:3,samples=40] plot (\x,{2.2*\x*(6-\x)/9});
+  \draw[thick,densely dashed,fzgray!80!black,domain=3:6,samples=40] plot (\x,{2.2*\x*(6-\x)/9});
+  % the two pieces
+  \draw[very thick,fzaux] (3,2.2) -- (3,0);
+  \draw[very thick,fzcomp,domain=3:7.5,samples=40] plot (\x,{2.2*(1-((\x-3)/4.5)^2)});
+  % the explosion
+  \foreach \a in {0,45,...,315} \draw[thick,fzyellow!80!black] (3,2.2) ++(\a:0.13) -- ++(\a:0.17);
+  \fill (3,2.2) circle (2pt);
+  \draw[velo] (0,0) -- (0.55,0.8) node[left=2pt]{$\vec{v}_0$};
+  \node[fzaux,anchor=east] at (2.95,1.05) {$m/3$};
+  \node[fzcomp,anchor=south west] at (5.0,1.75) {$2m/3$};
+  \node[fzgray!80!black,align=center,font=\footnotesize] (cmlab) at (4.25,0.8) {center\\ of mass};
+  \draw[fzgray!80!black,thin] (4.62,1.02) -- (4.88,1.3);
+  \cmmark{(6,0)}
+  \fill[fzaux] (3,0) circle (2pt);
+  \fill[fzcomp] (7.5,0) circle (2pt);
+  \node[below=3pt] at (0,-0.15) {$0$};
+  \node[below=3pt] at (3,-0.15) {$R/2$};
+  \node[below=3pt] at (6,-0.15) {$R$};
+  \node[below=3pt] at (7.5,-0.15) {$5R/4$};
+\end{tikzpicture}
+\caption{A shell explodes at the top of its path into two pieces. The light piece (blue) is at rest
+just after the explosion and falls straight down; the heavy piece (red) flies on. Until the pieces
+land, their center of mass follows the parabola that the shell would have followed (dashed), and it
+lands at $R$.}\label{fig:shell}
+\end{figure}
+
+\begin{example}[An exploding shell]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A firework shell of mass $m$ is fired from level ground, and if nothing happened to it, it would
+land at the distance $R$. At the top of its path it explodes into two pieces
+(Figure~\ref{fig:shell}). One of them, of mass $m/3$, is at rest just after the explosion and falls
+straight down; the other, of mass $2m/3$, flies on. Where does the heavy piece land?
+
+The forces of the explosion are internal, and the only external force is gravity, so by
+\eqref{eq:Macm} the center of mass of the two pieces keeps following the original parabola. It would
+land at $x = R$. The light piece falls straight down from the top of the path, at $x = R/2$. Both
+pieces start from the top with no vertical velocity: the light one is at rest, and for the heavy one,
+the explosion is very brief and the vertical momentum of the shell at the top is zero, so the heavy
+piece has none either. So the two pieces land at the same time, the time at which the center of mass
+reaches the ground at $x = R$, and then
+\[
+  \frac{(m/3)(R/2) + (2m/3)\,x_2}{m} = R , \qquad\Rightarrow\qquad x_2 = \frac54 R .
+\]
+We can check this with momentum. If $v_x$ is the horizontal velocity of the shell, which stays
+constant up to the explosion, its horizontal momentum just before the explosion is $mv_x$; just after
+it, only the heavy piece moves, so $(2m/3)v_2 = mv_x$ and $v_2 = \frac32 v_x$. The shell needs half of
+its total flight time $T$ to reach the top, and $R = v_xT$; in the other half the heavy piece moves
+$\frac32 v_x(T/2) = \frac34 R$, from $R/2$ to $\frac54 R$. Notice that the explosion has increased the
+kinetic energy by $\frac12(\frac23 m)(\frac32 v_x)^2 - \frac12 mv_x^2 = \frac14 mv_x^2$, energy that
+came from the chemical energy of the explosive. Internal forces can change the kinetic energy of a
+system, though not its momentum (Section~\ref{sec:energy}). The argument with the center of mass works
+only while both pieces are in the air: once one of them lands, the ground pushes on it, and that is an
+external force.
+\end{example}
+
+%......................................................................
+\needspace{9\baselineskip}
+\subsubsection{The conservation of momentum}\label{sec:conservation}
+
+The simplest and most important consequence of \eqref{eq:dPdt} is that if no external force acts on a
+system, its total momentum does not change:
+\begin{keyresult}
+\begin{equation}\label{eq:Pcons}
+  \vec{F}\sub{ext} = \vec{0} \qquad\Rightarrow\qquad \dv{\vec{P}}{t} = \vec{0} , \qquad
+  \vec{P} = \sum_i m_i\vec{v}_i = \text{constant} .
+\end{equation}
+If the vector sum of the external forces on a system is zero, the total momentum of the system is
+conserved.
+\end{keyresult}
+A system on which no external force acts is called \textbf{isolated} (Section~7.1), and its total
+momentum is conserved. By \eqref{eq:Pcons}, the total momentum is also conserved when external forces
+act but add up to zero, as for pucks on a level air table, where the weight of each puck and the push
+of the table cancel. Such a system is not isolated, and its energy need not be conserved: if two
+people pull two carts on a level track apart with equal and opposite forces, the total momentum of the
+carts stays the same, but their kinetic energy grows. In either case the internal forces still change
+the momenta of the individual bodies, but by the third law they only pass momentum from one body to
+another: whatever momentum one body gains, another loses. By \eqref{eq:P}, the same law says that the
+center of mass moves with constant velocity; for an isolated system, this is the conservation law of
+boosts that we mentioned in Section~7.1. A few remarks:
+\begin{itemize}
+\item Momentum is a vector, and \eqref{eq:Pcons} holds for each component separately. If the external
+  forces have no $x$ component, $P_x$ is conserved, even if $P_y$ is not. Near the surface of the Earth
+  gravity has no horizontal component, so in the exploding shell above the horizontal momentum was
+  conserved, while the vertical momentum was changed by gravity.
+\item Often the external forces are not zero but are small compared with the internal ones, and act
+  only for a short time, as in a collision or an explosion. Then the total momentum just after the
+  event is very nearly the same as just before it (Section~\ref{sec:collisions}).
+\item The value of $\vec{P}$ depends on the frame: in a frame that moves with the center of mass, it
+  is zero. But if $\vec{P}$ is conserved in one inertial frame, it is conserved in all of them: by
+  \textup{(5.8)}, going to a frame that moves with the constant velocity $\vec{V}$ changes $\vec{P}$ by
+  the constant vector $-M\vec{V}$.
+\end{itemize}
+
+Why should the internal forces come in equal and opposite pairs at all? Here translation symmetry
+enters. Consider two bodies on a line that interact through a conservative force, with a potential
+energy $U$, and suppose that no point of space is special. Then $U$ cannot depend on the positions
+$x_1$ and $x_2$ of the bodies separately; moving both bodies by the same distance changes nothing, so
+$U$ depends only on their separation $s = x_1 - x_2$: $U = U(s)$. As in Section~8.4, the force on each
+body is minus the rate at which $U$ changes when that body alone is moved. Moving body~1 by $\dd x_1$
+changes $s$ by $\dd x_1$, and moving body~2 by $\dd x_2$ changes it by $-\dd x_2$, so by the chain rule
+\begin{equation}\label{eq:third-law}
+  F_{\on{2}{1}} = -\frac{\partial U}{\partial x_1} = -\dv{U}{s} , \qquad
+  F_{\on{1}{2}} = -\frac{\partial U}{\partial x_2} = +\dv{U}{s} = -F_{\on{2}{1}} .
+\end{equation}
+Translation symmetry gives the third law, and with it the conservation of momentum. (In three
+dimensions the same holds for a potential energy $U(\vec{r}_1 - \vec{r}_2)$.) A body pulled toward a
+fixed point, on the other hand, has a $U$ that depends on its own position, and its momentum is not
+conserved: the fixed point is really another body, outside our system, that holds it.
+
+\begin{example}[Recoil]
+\setlength{\parskip}{0.5em plus 0.1em}%
+An astronaut of mass \qty{75}{kg} (with her suit) floats at rest next to the space station. She
+throws a tool of mass \qty{1.5}{kg} away from her at \qty{4.0}{m/s}. With what velocity does she move
+afterward?
+
+Take the astronaut and the tool as the system. While she throws, the forces between her hand and the
+tool are internal. Gravity does act on both of them, since all three bodies are in orbit around the
+Earth, but it gives the astronaut, the tool and the station the same acceleration. In the frame of the
+freely falling station its effect disappears, as for the apparently weightless bodies of
+Section~6.1, so in that frame the astronaut and the tool behave as an isolated system during the
+throw, and their total momentum stays zero. With the $x$ axis along the throw,
+\[
+  0 = (\qty{1.5}{kg})(\qty{4.0}{m/s}) + (\qty{75}{kg})\,v_x , \qquad\Rightarrow\qquad
+  v_x = \qty{-0.080}{m/s} .
+\]
+She recoils at \qty{8}{cm/s}, opposite to the tool. The two momenta are equal and opposite, but by
+\eqref{eq:K-p} the kinetic energies are not: the tool gets $\frac12(\qty{1.5}{kg})(\qty{4.0}{m/s})^2
+= \qty{12}{J}$, and the astronaut only $\frac12(\qty{75}{kg})(\qty{0.080}{m/s})^2 = \qty{0.24}{J}$,
+50 times less (the ratio of the masses). The kinetic energy came from her muscles, an internal source
+of energy. A gun and its bullet share momentum and energy in the same way: the light bullet gets
+almost all the kinetic energy, and the heavy gun recoils slowly.
+\end{example}
+
+\begin{example}[Walking on a raft]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A person of mass \qty{60}{kg} stands at one end of a raft of mass \qty{120}{kg} that floats at rest on
+still water. She walks \qty{4.0}{m} along the raft, to its other end. How far does the raft move? We
+neglect the horizontal force of the water on the raft.
+
+There is then no horizontal external force on the person and the raft, and they start at rest, so
+their horizontal momentum stays zero, and by \eqref{eq:P} their center of mass stays where it is. If
+the raft moves by $\Delta x\sub{r}$ (relative to the water), the person moves by
+$\Delta x\sub{r} + \qty{4.0}{m}$, since she moves \qty{4.0}{m} relative to the raft. The center of
+mass does not move, so $\sum m_i\,\Delta x_i = 0$:
+\[
+  (\qty{60}{kg})(\Delta x\sub{r} + \qty{4.0}{m}) + (\qty{120}{kg})\,\Delta x\sub{r} = 0 ,
+  \qquad\Rightarrow\qquad \Delta x\sub{r} = \qty{-1.33}{m} .
+\]
+The raft moves \qty{1.33}{m} backward, and the person moves \qty{2.67}{m} forward relative to the
+water. Her feet push the raft backward by friction, and the raft pushes her forward; when she stops,
+the raft stops too. We did not need to know how she walked, fast or slowly, smoothly or in jerks.
+\end{example}
+
+%......................................................................
+\subsubsection{The energy of a system}\label{sec:energy}
+
+The total kinetic energy of a system of bodies is
+\begin{equation}\label{eq:K-sys}
+  K = \frac12\sum_i m_i\,\vec{v}_i\cdot\vec{v}_i = \frac12\sum_i m_i v_i^2 .
+\end{equation}
+It is useful to measure the positions of the bodies from their center of mass. We write
+\begin{equation}\label{eq:r-star}
+  \vec{r}_i = \vec{r}\sub{cm} + \vec{r}_i^{\,*} ,
+\end{equation}
+where $\vec{r}_i^{\,*}$ is the position of body $i$ relative to the center of mass (we mark such
+quantities with a star). If we multiply this equation by $m_i$ and sum over $i$, we find
+$\sum m_i\vec{r}_i = M\vec{r}\sub{cm} + \sum m_i\vec{r}_i^{\,*}$, and by the definition
+\eqref{eq:rcm} the first two terms are equal, so
+\begin{equation}\label{eq:sum-star}
+  \sum_i m_i\vec{r}_i^{\,*} = \vec{0} , \qquad\text{and so}\qquad \sum_i m_i\vec{v}_i^{\,*} = \vec{0} ,
+\end{equation}
+where $\vec{v}_i^{\,*} = \dd\vec{r}_i^{\,*}/\dd t$ is the velocity of body $i$ relative to the center
+of mass. Measured from the center of mass, the center of mass is at the origin, and the total momentum
+is zero. Now, with $\vec{v}_i = \vec{v}\sub{cm} + \vec{v}_i^{\,*}$, the kinetic energy becomes
+\begin{align}
+  K &= \frac12\sum_i m_i\,(\vec{v}\sub{cm} + \vec{v}_i^{\,*})\cdot(\vec{v}\sub{cm} + \vec{v}_i^{\,*})
+     \notag\\
+    &= \frac12\Bigl(\sum_i m_i\Bigr)v\sub{cm}^2 + \vec{v}\sub{cm}\cdot\sum_i m_i\vec{v}_i^{\,*}
+     + \frac12\sum_i m_i\,(v_i^{*})^2 . \label{eq:K-expand}
+\end{align}
+The middle term is zero by \eqref{eq:sum-star}, and we are left with
+\begin{keyresult}
+\begin{equation}\label{eq:K-split}
+  K = \frac12 Mv\sub{cm}^2 + \frac12\sum_i m_i\,(v_i^{*})^2 .
+\end{equation}
+The kinetic energy of a system is the kinetic energy of its center of mass, as if all the mass were
+there, plus the kinetic energy of the motion of its bodies relative to the center of mass.
+\end{keyresult}
+For a wheel that rolls along the road, for example, the first term is the energy of its forward
+motion, and the second the energy of its rotation about its center (the Week~9 notes). The split is
+especially useful when momentum is conserved. Then $\vec{v}\sub{cm}$ is constant, and so is the first
+term: in a collision or an explosion only the second term, the kinetic energy of the motion
+\emph{relative to the center of mass}, can be turned into other forms of energy or produced from
+them. We will use this in Section~\ref{sec:collisions}.
+
+The same analysis can be done for potential energy. By the work--energy theorem \textup{(7.25)},
+applied to each body and summed, when the bodies move from one configuration to another, the change
+in the total kinetic energy is the total work of all the forces:
+\begin{equation}\label{eq:dK-sys}
+  \Delta K = \sum_i \int \vec{F}_i\cdot\dd\vec{r}_i
+  = \sum_i \int \vec{F}_i\ext\cdot\dd\vec{r}_i + \sum_i\sum_{j\neq i} \int \vec{F}_{\on{j}{i}}\cdot\dd\vec{r}_i ,
+\end{equation}
+where each integral is taken along the path of body $i$. Unlike in \eqref{eq:dPdt-sum}, the internal
+forces do \emph{not} drop out here. The two forces of a pair are equal and opposite, but the two
+bodies can move by different amounts. During a short time, the work done by the two forces of the
+pair $i$, $j$ is
+\begin{equation}\label{eq:pair-work}
+  \vec{F}_{\on{j}{i}}\cdot\dd\vec{r}_i + \vec{F}_{\on{i}{j}}\cdot\dd\vec{r}_j
+  = \vec{F}_{\on{j}{i}}\cdot(\dd\vec{r}_i - \dd\vec{r}_j) = \vec{F}_{\on{j}{i}}\cdot\dd(\vec{r}_i - \vec{r}_j) .
+\end{equation}
+The internal forces of a pair do work only if the position of one body relative to the other changes.
+In the exploding-shell example above, the forces of the explosion push the two pieces apart
+while the pieces move apart, so they do positive work, and the kinetic energy grows. In the
+astronaut's throw (the recoil example above), on the other hand, her hand and the tool move together
+while they touch, so the forces between them do no work in total; the work is done inside her body, by
+her muscles, which shorten while they pull on her bones. If the force of a pair acts along the line that joins the two
+bodies, as gravity does, and the distance between them stays constant, as in a rigid body, the vector
+$\vec{r}_i - \vec{r}_j$ can only turn; its change $\dd(\vec{r}_i - \vec{r}_j)$ is then perpendicular to
+it, and so to the force, and the pair does no work.
+
+To define a potential energy for the system, both the external and the internal forces must be
+conservative:
+\begin{itemize}
+\item conservative external forces, $\vec{F}_i\ext = -\vec{\nabla}_i U_i(\vec{r}_i)$;
+\item conservative internal forces,
+  $\vec{F}_{\on{j}{i}} = -\vec{\nabla}_i U_{ij}(|\vec{r}_i - \vec{r}_j|)$,
+\end{itemize}
+where $\vec{\nabla}_i$ is the gradient \textup{(8.23)} with respect to the position $\vec{r}_i$ of body
+$i$. There is one potential energy $U_{ij} = U_{ji}$ for each pair of bodies: the potential energy of
+the spring that joins two carts, for example, belongs to the pair, not to each cart. By the chain rule,
+$\vec{\nabla}_j U_{ij} = -\vec{\nabla}_i U_{ij}$, so the two forces of the pair are equal and opposite,
+as the third law requires, and by \eqref{eq:pair-work} their work is $-\dd U_{ij}$. Then
+\eqref{eq:dK-sys} becomes $\Delta K = -\Delta\bigl(\sum_i U_i + \sum_{\text{pairs}} U_{ij}\bigr)$, and
+the conserved energy is
+\begin{keyresult}
+\begin{equation}\label{eq:E-sys}
+  E = K + \sum_i U_i(\vec{r}_i) + \sum_{i<j} U_{ij}(|\vec{r}_i - \vec{r}_j|) .
+\end{equation}
+\end{keyresult}
+The last sum runs over pairs, and counts each pair once: for three bodies it is $U_{12} + U_{13} +
+U_{23}$. If some of the forces are not conservative, as in the astronaut's throw, the mechanical energy
+changes by the work they do, just as for one body (Section~8.5.1).
+
+%......................................................................
+\subsubsection{From two bodies to one}\label{sec:twobody}
+
+The motion of $N$ bodies that interact with each other is hard to describe. By ``hard'' we mean that,
+unless the forces between the bodies are of a very special kind, such as the forces of springs
+(harmonic oscillators), nobody knows how to solve the equations of motion in general. Even three bodies
+that attract each other by gravity, like the Sun, the Earth and the Moon, have no general solution in
+closed form: this is the famous \emph{three-body problem}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.85]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0.6,3.6);   % body 1, mass m1 = 2 m2
+  \coordinate (B) at (4.2,3.0);   % body 2
+  \coordinate (C) at (1.8,3.4);   % center of mass (2A + B)/3
+  \draw[posv,fzvec] (O) -- (A) node[pos=0.55,left]{$\vec{r}_1$};
+  \draw[posv,fzaux] (O) -- (B) node[pos=0.55,below right]{$\vec{r}_2$};
+  \draw[posv] (O) -- (C) node[pos=0.6,right=1pt]{$\vec{r}\sub{cm}$};
+  \draw[->,very thick,fzcomp] (B) -- (A) node[pos=0.45,above=2pt]{$\vec{r}$};
+  \shade[ball color=fzvec!50] (A) circle (0.2);
+  \shade[ball color=fzaux!50] (B) circle (0.15);
+  \cmmark{(C)}
+  \node[above left] at ($(A)+(-0.1,0.1)$) {$m_1$};
+  \node[above right] at ($(B)+(0.08,0.08)$) {$m_2$};
+  \fill (O) circle (1.5pt) node[below]{$O$};
+\end{tikzpicture}
+\caption{Two bodies, at $\vec{r}_1$ and $\vec{r}_2$, with their center of mass at $\vec{r}\sub{cm}$ on
+the segment between them (here $m_1 = 2m_2$). The relative position $\vec{r} = \vec{r}_1 - \vec{r}_2$
+points from body~2 to body~1.}\label{fig:twobody}
+\end{figure}
+
+If there is no external force, however, the problem of two bodies reduces to a problem of one body.
+To see this, we describe the two bodies by the position of their center of mass,
+\begin{equation}\label{eq:rcm2}
+  M\vec{r}\sub{cm} = m_1\vec{r}_1 + m_2\vec{r}_2 , \qquad M = m_1 + m_2 ,
+\end{equation}
+and by their \textbf{relative position}
+\begin{equation}\label{eq:rrel}
+  \vec{r} = \vec{r}_1 - \vec{r}_2 ,
+\end{equation}
+the position of body~1 as seen from body~2, whose length is the distance between the bodies
+(Figure~\ref{fig:twobody}). Solving these two equations for $\vec{r}_1$ and $\vec{r}_2$ gives
+\begin{equation}\label{eq:r1r2}
+  \vec{r}_1 = \vec{r}\sub{cm} + \frac{m_2}{M}\,\vec{r} , \qquad
+  \vec{r}_2 = \vec{r}\sub{cm} - \frac{m_1}{M}\,\vec{r} .
+\end{equation}
+(Check: these satisfy both \eqref{eq:rcm2} and \eqref{eq:rrel}.) Since there is no external force,
+by \eqref{eq:Macm} the center of mass has no acceleration, $\dd^2\vec{r}\sub{cm}/\dd t^2 = \vec{0}$: it
+moves with constant velocity. The motion of the bodies relative to each other is described by
+$\vec{r}$. Using Newton's second law for each body and the third law,
+$\vec{F}_{\on{1}{2}} = -\vec{F}_{\on{2}{1}}$,
+\begin{equation}\label{eq:rddot}
+  \frac{\dd^2\vec{r}}{\dd t^2} = \frac{\dd^2\vec{r}_1}{\dd t^2} - \frac{\dd^2\vec{r}_2}{\dd t^2}
+  = \frac{\vec{F}_{\on{2}{1}}}{m_1} - \frac{\vec{F}_{\on{1}{2}}}{m_2}
+  = \Bigl(\frac{1}{m_1} + \frac{1}{m_2}\Bigr)\vec{F}_{\on{2}{1}}
+  = \frac{m_1 + m_2}{m_1 m_2}\,\vec{F}_{\on{2}{1}} .
+\end{equation}
+So the problem becomes simply
+\begin{equation}\label{eq:mu-eq}
+  \vec{F}_{\on{2}{1}} = \mu\,\frac{\dd^2\vec{r}}{\dd t^2} ,
+\end{equation}
+where $\mu$ is called the \textbf{reduced mass}:
+\begin{keyresult}
+\begin{equation}\label{eq:mu}
+  \mu = \frac{m_1 m_2}{m_1 + m_2} , \qquad\text{or}\qquad \frac{1}{\mu} = \frac{1}{m_1} + \frac{1}{m_2} .
+\end{equation}
+\end{keyresult}
+Equation \eqref{eq:mu-eq} is Newton's second law for a single body of mass $\mu$ at the position
+$\vec{r}$, acted on by the force that body~2 exerts on body~1. If this force depends only on the
+relative position $\vec{r}$, as gravity and the force of a spring do, \eqref{eq:mu-eq} is a problem of
+one body: we solve it for $\vec{r}(t)$, and \eqref{eq:r1r2} then gives the motion of each body.
+
+The reduced mass is smaller than either mass. If $m_2 \gg m_1$, then $\mu \approx m_1$: the heavy body
+hardly moves, and the light body moves around it. This is what we assume when we let a satellite go
+around a fixed Earth, or the Earth around a fixed Sun (for the Earth and the Sun, $\mu$ and the mass
+of the Earth differ by only three parts in a million). If $m_1 = m_2 = m$, then $\mu = m/2$, and the
+two bodies move symmetrically about their center of mass.
+
+The kinetic energy splits in the same way. Comparing \eqref{eq:r1r2} with \eqref{eq:r-star}, the
+positions relative to the center of mass are $\vec{r}_1^{\,*} = (m_2/M)\vec{r}$ and
+$\vec{r}_2^{\,*} = -(m_1/M)\vec{r}$, so with the relative velocity $\vec{v} = \dd\vec{r}/\dd t$,
+\eqref{eq:K-split} gives
+\begin{equation}\label{eq:K-two}
+  K = \frac12 Mv\sub{cm}^2 + \frac12 m_1\frac{m_2^2}{M^2}\,v^2 + \frac12 m_2\frac{m_1^2}{M^2}\,v^2
+    = \frac12 Mv\sub{cm}^2 + \frac12\mu v^2 ,
+\end{equation}
+since $m_1m_2^2 + m_2m_1^2 = m_1m_2M$. The energy of the relative motion is that of a single body of
+mass $\mu$ moving with the relative velocity.
+
+\begin{example}[Two carts and a spring]
+\setlength{\parskip}{0.5em plus 0.1em}%
+Two carts, of masses $m_1$ and $m_2$, stand on a level, frictionless track, joined by a spring of
+spring constant $k$ and relaxed length $\ell_0$. We pull them apart and let go. How do they move?
+
+Let cart~1 be on the right, so that the length of the spring is $x = x_1 - x_2$, the relative
+coordinate. When the spring is stretched, $x > \ell_0$, it pulls cart~1 to the left:
+$F_{\on{2}{1}} = -k(x - \ell_0)$. By \eqref{eq:mu-eq},
+\[
+  \mu\,\frac{\dd^2 x}{\dd t^2} = -k(x - \ell_0) ,
+\]
+the equation of a single body of mass $\mu$ on a spring (Section~8.2), so the length of the spring
+oscillates about $\ell_0$ in simple harmonic motion with $\omega = \sqrt{k/\mu}$, while the center of
+mass stays at rest. For two equal masses, $\mu = m/2$ and $\omega = \sqrt{2k/m}$, faster than for one
+cart on a spring tied to a wall, $\sqrt{k/m}$. This makes sense: the middle of the spring stays at
+rest, so each cart is effectively on half of the spring, and half a spring is twice as stiff (it
+stretches half as much under the same force). If $m_2 \gg m_1$, $\omega \approx \sqrt{k/m_1}$: the heavy
+cart acts like a wall. A molecule of hydrogen chloride, HCl, vibrates in the same way; since chlorine is
+35 times heavier than hydrogen, $\mu = \frac{35}{36}m\sub{H} \approx 0.97\,m\sub{H}$, and it is almost
+only the hydrogen atom that moves.
+\end{example}
+
+\begin{aside}
+\textbf{Video:}
+\href{https://oyc.yale.edu/physics/phys-200/lecture-8}{\emph{Lecture~8 -- Dynamics of a Multiple-Body System and Law
+of Conservation of Momentum}}\footnote{\url{https://oyc.yale.edu/physics/phys-200/lecture-8}} (Open Yale Courses,
+PHYS~200 \emph{Fundamentals of Physics~I}, Ramamurti Shankar, recorded 2006, about 70~min; an
+optional full lecture). Shankar starts, as we did, from two bodies and their center of mass, then
+derives the conservation of momentum and works through examples, and goes on to the rocket
+equation. The lecture ends with collisions in one dimension, the totally elastic and the totally
+inelastic cases. So it covers Sections~\ref{sec:systems} to~\ref{sec:rocket} in one sitting, with
+the rocket before the collisions.
+\end{aside}
+
+%----------------------------------------------------------------------
+\subsection{Collisions}\label{sec:collisions}
+
+At the beginning of this chapter we used a collision between two bodies to see why momentum is
+conserved. Now we study collisions in their own right. In physics, a \textbf{collision} is any strong
+interaction between bodies that lasts a short time: two billiard balls, a bat and a ball, two cars,
+but also bodies that never touch, such as a space probe that swings past a planet, or an alpha
+particle that is deflected by a nucleus.
+
+When we solve a problem in which two bodies collide and scatter, we need two kinds of equations, and
+the first of them is the conservation of momentum. During a collision the forces between the bodies
+are very large, while the external forces, such as gravity and friction, have their ordinary sizes,
+and the collision lasts only a short time. So the impulse of the external forces during the collision
+is negligible compared with the momenta that the bodies exchange (in the tennis-ball example of
+Section~\ref{sec:impulse}, the floor pushed nearly 300 times harder than gravity pulled). So the
+total momentum just after the collision is very nearly equal to the total momentum just before it,
+even if external forces act, and in collisions we take the two as equal.
+
+The second equation is about kinetic energy. But we must remember that energy is conserved, while
+kinetic energy by itself is not: it can turn into other forms of energy, and back. If the total
+kinetic energy of the bodies is $K$ before the collision and $K'$ after it, the two are related by
+\begin{equation}\label{eq:Q}
+  K + Q = K' ,
+\end{equation}
+where $Q$ is the kinetic energy gained in the collision. Using the change in kinetic energy as the
+criterion, we classify collisions as follows:
+\begin{itemize}
+\item \textbf{Inelastic collision}, $Q < 0$: the bodies lose kinetic energy, which becomes internal
+  energy (the bodies are deformed and get warmer) or sound. Most collisions of everyday life are
+  inelastic. In the extreme case, a \textbf{completely inelastic collision}, the bodies stick together.
+\item \textbf{Superelastic collision}, $Q > 0$: the bodies gain kinetic energy.
+\item \textbf{Elastic collision}, $Q = 0$: the kinetic energy of the system does not change. Collisions
+  of hard steel or glass balls, or of billiard balls, are nearly elastic.
+\end{itemize}
+We will not study superelastic collisions in detail, but to convince yourself that they exist, think
+of a block of wood with an explosive inside it, or of the exploding shell of Section~\ref{sec:cm}.
+Before the explosion the kinetic energy (relative to the center of mass) is zero; after it, the pieces
+fly apart. The kinetic energy comes from the chemical energy of the explosive.
+
+The split \eqref{eq:K-split} tells us how much kinetic energy a collision can lose. Since momentum is
+conserved, $\vec{v}\sub{cm}$ and with it the kinetic energy of the center of mass, $\frac12 Mv\sub{cm}^2$,
+are the same before and after the collision; only the kinetic energy of the motion relative to the
+center of mass can change. So the loss $-Q$ can be at most the kinetic energy of the motion relative
+to the center of mass, and this largest loss happens when nothing moves relative to the center of mass
+afterward, that is, when the bodies stick together.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://www.youtube.com/watch?v=Y-QOfc2XqOk}{\emph{Collisions: Crash Course Physics
+\#10}}\footnote{\url{https://www.youtube.com/watch?v=Y-QOfc2XqOk}} (CrashCourse, \emph{Crash Course
+Physics}, Shini Somara, 2016, about 10~min). The episode after the one on work, energy and power of
+Weeks~5 and~6, and a fast animated overview of this chapter: momentum, impulse and the
+impulse--momentum theorem (Section~\ref{sec:impulse}), the conservation of momentum
+(Section~\ref{sec:conservation}), and elastic and inelastic collisions. Watch it now, as a quick
+review before the detailed cases in one and two dimensions below.
+\end{aside}
+
+%......................................................................
+\subsubsection{Completely inelastic collisions}\label{sec:inelastic}
+
+Consider two bodies, of masses $m_1$ and $m_2$, that move along a line with velocities $v_1$ and $v_2$
+(these are components along the line: their signs give the directions), collide and stick together.
+Before the collision the momentum of the system is
+\begin{equation}\label{eq:p-before}
+  p = m_1v_1 + m_2v_2 .
+\end{equation}
+If the body formed by $m_1$ and $m_2$ stuck together moves with the velocity $v'$ after the
+collision, the momentum of the system after the collision is
+\begin{equation}\label{eq:p-after}
+  p' = (m_1 + m_2)\,v' .
+\end{equation}
+By the conservation of momentum, $p' = p$, so after the collision the system moves with the velocity
+\begin{equation}\label{eq:v-stick}
+  v' = \frac{m_1v_1 + m_2v_2}{m_1 + m_2} ,
+\end{equation}
+which by \eqref{eq:vcm} is the velocity of the center of mass, as it must be. For example, if
+$m_1 = \qty{1.0}{kg}$, $m_2 = \qty{2.0}{kg}$, $v_1 = \qty{5.0}{m/s}$ and $v_2 = \qty{3.0}{m/s}$ (body~1
+catches up with body~2 from behind), then after the collision the system moves with
+$v' = \frac{11}{3}\,\unit{m/s} = \qty{3.7}{m/s}$.
+
+The kinetic energy of the system is
+\begin{equation}\label{eq:K-before}
+  K = \frac12 m_1v_1^2 + \frac12 m_2v_2^2
+\end{equation}
+before the collision, and
+\begin{equation}\label{eq:K-after}
+  K' = \frac12 (m_1 + m_2)\,v'^2 = \frac12\,\frac{(m_1v_1 + m_2v_2)^2}{m_1 + m_2}
+\end{equation}
+after it. In our example,
+\begin{equation}\label{eq:K-num}
+  K = \qty{21.5}{J} , \qquad K' = \qty{20.2}{J} .
+\end{equation}
+As we expected, the system has lost kinetic energy. Judging from this example, the loss may look very
+small, and we might be tempted to conclude, wrongly, that it can always be neglected. But kinetic
+energy is a scalar that depends only on the speeds, while momentum is a vector that depends on the
+directions. If the bodies move toward each other, $v_2 = \qty{-3.0}{m/s}$, then the system moves after
+the collision with $v' = -\frac13\,\unit{m/s}$, and its final kinetic energy is only
+$K' = \qty{0.17}{J}$; the initial kinetic energy is still \qty{21.5}{J}, so almost all of it is lost.
+
+The reason is that what is lost depends on the \emph{relative} velocity. By \eqref{eq:K-two}, before the
+collision $K = \frac12 Mv\sub{cm}^2 + \frac12\mu(v_1 - v_2)^2$, and after it the bodies move together,
+with no relative velocity, so $K' = \frac12 Mv\sub{cm}^2$. The loss is the whole kinetic energy of the
+relative motion:
+\begin{keyresult}
+\begin{equation}\label{eq:K-loss}
+  K - K' = \frac12\,\mu\,(v_1 - v_2)^2 = \frac12\,\frac{m_1m_2}{m_1 + m_2}\,(v_1 - v_2)^2 .
+\end{equation}
+\end{keyresult}
+In our example $\mu = \frac23\,\unit{kg}$. When body~1 catches up with body~2, $v_1 - v_2 =
+\qty{2.0}{m/s}$ and the loss is $\frac12(\frac23\,\unit{kg})(\qty{2.0}{m/s})^2 = \qty{1.3}{J}$; in the
+head-on collision, $v_1 - v_2 = \qty{8.0}{m/s}$ and the loss is \qty{21.3}{J}. Similarly, when two
+equal cars crash and stay together, a car that hits a parked car loses half of the kinetic energy,
+while two cars that meet head-on at the same speed lose all of it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % support
+  \fill[pattern=north east lines,pattern color=fzgray] (-1.6,4) rectangle (3.4,4.25);
+  \draw[thick] (-1.6,4) -- (3.4,4);
+  % block at rest: strings of length 3
+  \draw[thick] (-0.4,4) -- (-0.4,1.0);
+  \draw[thick] (0.4,4) -- (0.4,1.0);
+  \filldraw[thick,fill=fzyellow!45!white] (-0.6,0.4) rectangle (0.6,1.0);
+  \node at (0,0.7) {$M$};
+  % swung block: angle 35 degrees
+  \begin{scope}[shift={({3*sin(35)},{3-3*cos(35)})}]
+    \draw[thick,densely dashed,fzgray!90!black] ({-0.4-3*sin(35)},{1.0+3*cos(35)}) -- (-0.4,1.0);
+    \draw[thick,densely dashed,fzgray!90!black] ({0.4-3*sin(35)},{1.0+3*cos(35)}) -- (0.4,1.0);
+    \filldraw[thick,densely dashed,fill=fzyellow!20!white] (-0.6,0.4) rectangle (0.6,1.0);
+    \node[font=\footnotesize] at (0,0.7) {$m+M$};
+  \end{scope}
+  % height
+  \draw[densely dotted,fzgray] (0.6,0.4) -- (2.95,0.4);
+  \draw[densely dotted,fzgray] ({0.6+3*sin(35)},{0.4+3-3*cos(35)}) -- (2.95,{0.4+3-3*cos(35)});
+  \draw[dim] (2.8,0.4) -- node[right]{$h$} (2.8,{0.4+3-3*cos(35)});
+  % bullet
+  \fill[fzcomp] (-2.35,0.62) rectangle (-2.05,0.78);
+  \fill[fzcomp] (-2.05,0.62) -- (-1.95,0.7) -- (-2.05,0.78) -- cycle;
+  \node[below,fzcomp] at (-2.2,0.6) {$m$};
+  \draw[velo] (-1.85,0.7) -- (-0.85,0.7) node[midway,above]{$v$};
+  % velocity just after
+  \draw[velo] (0.0,0.15) -- (0.95,0.15) node[right]{$v'$};
+\end{tikzpicture}
+\caption{A ballistic pendulum. A bullet of mass $m$ and speed $v$ hits a block of mass $M$ that hangs
+from two strings, and stays in it. Just after the collision the block and the bullet move together
+with the speed $v'$; then they swing up to the height $h$.}\label{fig:ballistic}
+\end{figure}
+
+\begin{example}[The ballistic pendulum]
+\setlength{\parskip}{0.5em plus 0.1em}%
+How can we measure the speed of a bullet without electronic timers? We fire it horizontally into a
+block of wood that hangs from strings, as in Figure~\ref{fig:ballistic}. The bullet, of mass
+$m = \qty{8.0}{g}$, stays in the block, of mass $M = \qty{1.60}{kg}$ (here $M$ is the mass of the
+block, not the total mass), and the block swings up until it is $h = \qty{12}{cm}$ higher than at the
+start. What was the speed $v$ of the bullet?
+
+The process has two stages, and we must treat them differently. During the collision, which lasts a
+very short time, the bullet sinks into the block: a completely inelastic collision. Momentum is
+conserved, since the external forces (gravity and the tension of the strings) are vertical and the
+block has no time to move noticeably, but kinetic energy is not. By \eqref{eq:v-stick}, just after the
+collision the block and the bullet move with $v' = mv/(m + M)$. During the swing, which lasts much
+longer, the tension and gravity change the momentum, but the tension does no work, since it is
+perpendicular to the motion, so mechanical energy is conserved (Section~8.2):
+$\frac12(m + M)v'^2 = (m + M)gh$, and $v' = \sqrt{2gh}$. Putting the two stages together,
+\begin{align*}
+  v &= \frac{m + M}{m}\,v' = \frac{m + M}{m}\sqrt{2gh}
+     = \frac{\qty{1.608}{kg}}{\qty{0.0080}{kg}}\sqrt{2(\qty{9.8}{m/s^2})(\qty{0.12}{m})} \\
+    &= (201)(\qty{1.53}{m/s}) \approx \qty{310}{m/s} .
+\end{align*}
+How much of the bullet's kinetic energy is left after the collision? By \eqref{eq:K-p}, with the same
+momentum before and after, $K'/K = m/(m + M) = 0.0050$: only half a percent. The other 99.5\% of the
+\qty{380}{J} went into tearing the wood and heating the bullet and the block. Using the conservation of
+energy for the collision itself would be a serious mistake.
+\end{example}
+
+%......................................................................
+\subsubsection{Elastic collisions in one dimension}\label{sec:elastic}
+
+In an elastic collision the kinetic energy is conserved. So if two bodies, of masses $m_1$ and $m_2$,
+move along a line with velocities $v_1$ and $v_2$ and collide elastically, the conservation of kinetic
+energy,
+\begin{equation}\label{eq:el-K}
+  \frac12 m_1v_1^2 + \frac12 m_2v_2^2 = \frac12 m_1v_1'^2 + \frac12 m_2v_2'^2 ,
+\end{equation}
+together with the conservation of momentum,
+\begin{equation}\label{eq:el-p}
+  m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2' ,
+\end{equation}
+gives two equations for the two unknown final velocities $v_1'$ and $v_2'$. The first equation is
+quadratic, but there is a neat way around it. We collect the terms of each body on one side:
+\begin{gather}
+  m_1(v_1 - v_1') = m_2(v_2' - v_2) , \label{eq:el-p2}\\
+  m_1(v_1 - v_1')(v_1 + v_1') = m_2(v_2' - v_2)(v_2' + v_2) , \label{eq:el-K2}
+\end{gather}
+where in the second we used $a^2 - b^2 = (a - b)(a + b)$. If the bodies really collide, $v_1' \neq v_1$,
+and we may divide \eqref{eq:el-K2} by \eqref{eq:el-p2}: $v_1 + v_1' = v_2' + v_2$, that is,
+\begin{keyresult}
+\begin{equation}\label{eq:el-rel}
+  v_2' - v_1' = -(v_2 - v_1) .
+\end{equation}
+In an elastic collision in one dimension, the relative velocity reverses: the bodies move apart after
+the collision with the same relative speed with which they approached each other.
+\end{keyresult}
+This equation is linear, and together with \eqref{eq:el-p} it gives the final velocities:
+\begin{equation}\label{eq:el-v}
+  v_1' = \frac{(m_1 - m_2)\,v_1 + 2m_2v_2}{m_1 + m_2} , \qquad
+  v_2' = \frac{2m_1v_1 + (m_2 - m_1)\,v_2}{m_1 + m_2} .
+\end{equation}
+These results take a simple form in terms of the velocity of the center of mass, which does not
+change in the collision, $v\sub{cm} = (m_1v_1 + m_2v_2)/(m_1 + m_2)$. You can check that
+\eqref{eq:el-v} is the same as
+\begin{equation}\label{eq:el-cm}
+  v_1' = 2v\sub{cm} - v_1 , \qquad v_2' = 2v\sub{cm} - v_2 ,
+\end{equation}
+or $v_1' - v\sub{cm} = -(v_1 - v\sub{cm})$: in the frame of the center of mass, an elastic collision
+simply reverses the velocity of each body.
+
+For example, let a body of mass \qty{2.0}{kg} that moves at $v_1 = \qty{3.0}{m/s}$ collide elastically
+head-on with a body of mass \qty{1.0}{kg} that moves toward it at $v_2 = \qty{-3.0}{m/s}$. The total
+momentum is $(\qty{2.0}{kg})(\qty{3.0}{m/s}) + (\qty{1.0}{kg})(\qty{-3.0}{m/s}) = \qty{3.0}{kg.m/s}$, so
+$v\sub{cm} = \qty{1.0}{m/s}$, and \eqref{eq:el-cm} gives $v_1' = \qty{-1.0}{m/s}$ and
+$v_2' = \qty{5.0}{m/s}$ (as \eqref{eq:el-v} does): the heavy body is turned back, and the light one
+leaves at \qty{5.0}{m/s}. Check: the relative velocity changes from $v_2 - v_1 = \qty{-6.0}{m/s}$ to
+$v_2' - v_1' = \qty{+6.0}{m/s}$, as \eqref{eq:el-rel} requires; the momentum after the collision is
+again \qty{3.0}{kg.m/s}, and the kinetic energy is \qty{13.5}{J} before and after.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/dd-2-4-worked-example-1d-elastic-collision-in-cm/}{\emph{DD.2.4
+Worked Example -- 1D Elastic Collision in
+CM}}\footnote{\raggedright\url{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/dd-2-4-worked-example-1d-elastic-collision-in-cm/}}
+(MIT OpenCourseWare, 8.01SC, 2016, short; from MIT's unit on collision theory). A one-dimensional
+elastic collision solved in the frame of the center of mass, where the velocity of each body simply
+reverses. This is the shortcut~\eqref{eq:el-cm}, which spares us the quadratic
+equation~\eqref{eq:el-K}: subtract $v\sub{cm}$ from each velocity, reverse it, and add $v\sub{cm}$
+back, as in the example above.
+\end{aside}
+
+An important special case is a collision in which body~2 is at rest at the start, $v_2 = 0$. Then
+\eqref{eq:el-v} gives
+\begin{equation}\label{eq:el-v2zero}
+  v_1' = \Bigl(\frac{m_1 - m_2}{m_1 + m_2}\Bigr)v_1 , \qquad
+  v_2' = \Bigl(\frac{2m_1}{m_1 + m_2}\Bigr)v_1 .
+\end{equation}
+How well does this agree with what we expect? Body~2 is at rest at the start and is pushed by body~1,
+so after the collision it must move in the direction of $v_1$, whatever the masses; the result agrees
+with this. The direction of body~1 after the collision, on the other hand, depends on which mass is
+larger, which is also what we expect: if you throw a ping-pong ball at a billiard ball, it comes back
+to you, while a billiard ball thrown at a ping-pong ball keeps going forward. Looking at the limiting
+cases, we can classify the results of this scattering problem as follows:
+\begin{itemize}
+\item $m_1 \gg m_2$: $v_1' \approx v_1$, $v_2' \approx 2v_1$. The heavy body goes on almost undisturbed,
+  and the light one flies off at twice its speed.
+\item $m_1 \ll m_2$: $v_1' \approx -v_1$, $v_2' \approx 0$. The light body bounces back with its speed
+  unchanged, as from a wall, and the heavy one hardly moves.
+\item $m_1 = m_2$: $v_1' = 0$, $v_2' = v_1$. The moving body stops, and the other one takes over its
+  velocity.
+\end{itemize}
+In fact, for equal masses \eqref{eq:el-v} gives $v_1' = v_2$ and $v_2' = v_1$ whatever the initial
+velocities: two equal bodies in a one-dimensional elastic collision simply exchange their velocities.
+This is why a billiard ball that hits another one head-on, without spin, stops dead.
+
+\begin{aside}
+\textbf{Newton's cradle.} In this desk toy, five equal steel balls hang in a row, touching each other.
+Pull one ball aside and release it: it hits the row and stops, and the ball at the other end flies
+off with the same speed. Why one ball, and not, say, two balls with half the speed? Two balls at $v/2$
+would carry the right momentum, $2m(v/2) = mv$, but only half of the kinetic energy,
+$2\cdot\frac12 m(v/2)^2 = \frac14 mv^2$, and the steel balls collide almost elastically. One ball at
+$v$ satisfies both conservation laws. (The full explanation is more subtle, since balls that touch do
+not collide one pair at a time.)
+\end{aside}
+
+Real collisions are neither perfectly elastic nor completely inelastic, but somewhere in between. A
+simple way to describe them is the \textbf{coefficient of restitution},
+\[
+  e = -\frac{v_2' - v_1'}{v_2 - v_1} ,
+\]
+the ratio of the relative speeds after and before the collision: $e = 1$ for an elastic collision, by
+\eqref{eq:el-rel}, and $e = 0$ for a completely inelastic one.
+Since the relative velocity is multiplied by $-e$, the kinetic energy of the relative motion is
+multiplied by $e^2$, and the energy lost is $(1 - e^2)\,\frac12\mu(v_1 - v_2)^2$, which reduces to
+\eqref{eq:K-loss} for $e = 0$. For the tennis ball of Section~\ref{sec:impulse}, which hit a floor that
+did not move, $e = 6.0/8.0 = 0.75$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \foreach \dx/\lab in {0/(a),4.2/(b),8.4/(c)} {
+    \fill[pattern=north east lines,pattern color=fzgray] (\dx-1.3,-0.2) rectangle (\dx+1.3,0);
+    \draw[thick] (\dx-1.3,0) -- (\dx+1.3,0);
+    \node[font=\small\bfseries] at (\dx,-0.55) {\lab};
+  }
+  % (a) both fall at speed v
+  \shade[ball color=fzcomp!45] (0,0.95) circle (0.55);
+  \shade[ball color=fzyellow!70] (0,1.72) circle (0.22);
+  \draw[velo] (0.75,1.1) -- (0.75,0.6) node[right,midway]{$v$};
+  \draw[velo] (0.35,2.1) -- (0.35,1.6) node[right,midway]{$v$};
+  % (b) the basketball has bounced
+  \shade[ball color=fzcomp!45] (4.2,0.56) circle (0.55);
+  \shade[ball color=fzyellow!70] (4.2,1.33) circle (0.22);
+  \draw[velo] (4.95,0.4) -- (4.95,0.9) node[right,midway]{$v$};
+  \draw[velo] (4.55,1.95) -- (4.55,1.45) node[right,midway]{$v$};
+  % (c) after the second collision
+  \shade[ball color=fzcomp!45] (8.4,0.8) circle (0.55);
+  \shade[ball color=fzyellow!70] (8.4,2.0) circle (0.22);
+  \draw[velo] (9.15,0.6) -- (9.15,1.1) node[right,midway]{$v$};
+  \draw[velo] (8.4,2.3) -- (8.4,3.8) node[right,midway]{$3v$};
+\end{tikzpicture}
+\caption{A tennis ball on a basketball, the masses $m_1 \ll m_2$. (a) Both fall and reach the floor
+with speed $v$. (b) The basketball bounces back elastically and meets the tennis ball, which is still
+moving down at $v$. (c) After the second elastic collision, the tennis ball flies up at $3v$, and the
+basketball, much heavier, goes on at about $v$.}\label{fig:stacked}
+\end{figure}
+
+\begin{example}[A ball that bounces off a moving wall, and two stacked balls]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A light ball, of mass $m_1$, collides elastically head-on with a much heavier body, $m_2 \gg m_1$.
+Letting $m_1/m_2 \to 0$ in \eqref{eq:el-v} gives $v_1' = -v_1 + 2v_2$, and $v_2' = v_2$: the heavy body is
+not disturbed. If the heavy body is at rest, the ball just bounces back. But if it moves toward the
+ball, say $v_1 = +v$ and $v_2 = -w$, then $v_1' = -(v + 2w)$: the ball comes back \emph{faster} than it
+came, by twice the speed $w$ of the ``wall''. (Check with \eqref{eq:el-rel}: the relative speed is
+$v + w$ before and after.) A tennis racket that swings toward the ball works in this way, and so does the
+gravitational slingshot, in which a space probe gains speed by swinging past a moving planet; the
+Voyager probes used it at Jupiter and Saturn.
+
+A striking demonstration of this is to hold a tennis ball on top of a basketball and drop them
+together from a height $h$ (Figure~\ref{fig:stacked}). Both reach the floor with the speed
+$v = \sqrt{2gh}$. The basketball bounces back up at $v$ and immediately meets the tennis ball, which is
+still coming down at $v$. For the tennis ball the basketball is a heavy wall moving toward it at $v$, so
+it leaves upward at $v + 2v = 3v$ and rises to the height $(3v)^2/2g = 9h$. With real masses, a
+basketball about ten times heavier than the tennis ball, \eqref{eq:el-v} gives $v_1' = \frac{29}{11}v
+\approx 2.6v$, and the tennis ball still rises to about $7h$. (Real balls are not perfectly elastic,
+so they rise less; try it outdoors.)
+\end{example}
+
+\begin{aside}
+\textbf{Demonstration:}
+\href{https://sciencedemonstrations.fas.harvard.edu/presentations/bouncing-collision}{\emph{Bouncing
+Collision}}\footnote{\url{https://sciencedemonstrations.fas.harvard.edu/presentations/bouncing-collision}}
+(Harvard Natural Sciences Lecture Demonstrations, a demonstration page). A tennis ball held on top
+of a basketball is dropped with it, as in Figure~\ref{fig:stacked}. The page says that ideally the
+tennis ball rebounds to about nine times the drop height, our $9h$; real balls rise less. Its
+companion page,
+\href{https://sciencedemonstrations.fas.harvard.edu/presentations/special-bouncing-collisions}{\emph{Special
+Bouncing
+Collisions}},\footnote{\url{https://sciencedemonstrations.fas.harvard.edu/presentations/special-bouncing-collisions}}
+drops a softball on a basketball three times heavier. Check its result with~\eqref{eq:el-cm}, taking
+up as positive: when the basketball, moving up at $v$, meets the softball coming down at $v$, their
+center of mass moves up at $v\sub{cm} = (3m\,v - m\,v)/4m = \frac12 v$. So the softball leaves at
+$2v\sub{cm} - (-v) = 2v$ and rises to $4h$, while the basketball is left at rest,
+$2v\sub{cm} - v = 0$: it goes ``dead''.
+\end{aside}
+
+%......................................................................
+\subsubsection{Collisions in two dimensions}\label{sec:2d}
+
+When a collision is not head-on, the bodies fly off in different directions, and we must use the
+conservation of momentum as a vector equation. For motion in a plane it gives two equations, one for
+each component:
+\begin{equation}\label{eq:2d-p}
+  m_1v_{1x} + m_2v_{2x} = m_1v_{1x}' + m_2v_{2x}' , \qquad
+  m_1v_{1y} + m_2v_{2y} = m_1v_{1y}' + m_2v_{2y}' .
+\end{equation}
+In a completely inelastic collision these two equations give the final velocity, which is again the
+velocity of the center of mass, and \eqref{eq:K-loss} holds with $(v_1 - v_2)^2$ replaced by
+$|\vec{v}_1 - \vec{v}_2|^2$. In an elastic collision there are four unknowns, the two components of each
+final velocity, but only three equations, the two above and the conservation of kinetic energy. The
+result depends on how the bodies hit each other (head-on or with a glancing blow), so we need one more
+piece of information, such as the direction in which one of the bodies leaves.
+
+\begin{example}[Two lumps of clay]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A lump of clay of mass $m$ slides east at speed $v$ on a frictionless table, and a lump of mass $2m$
+slides north at the same speed. They collide and stick together. With the $x$ axis to the east and the
+$y$ axis to the north, \eqref{eq:2d-p} gives
+\[
+  3m\,v_x' = mv , \qquad 3m\,v_y' = 2mv , \qquad\Rightarrow\qquad v_x' = \tfrac13 v , \quad v_y' = \tfrac23 v .
+\]
+The joined lump moves with the speed $\sqrt{(1/3)^2 + (2/3)^2}\,v = \frac{\sqrt5}{3}v \approx 0.75v$, at
+the angle $\arctan 2 \approx \ang{63}$ north of east, closer to the direction of the heavier lump. The
+kinetic energy was $\frac12 mv^2 + \frac12(2m)v^2 = \frac32 mv^2$ and is now
+$\frac12(3m)\frac59 v^2 = \frac56 mv^2$, so $\frac23 mv^2$, four ninths of it, is lost. Check with
+\eqref{eq:K-loss}: $\mu = \frac23 m$ and $|\vec{v}_1 - \vec{v}_2|^2 = 2v^2$, so the loss is
+$\frac12(\frac23 m)(2v^2) = \frac23 mv^2$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % (a) before
+  \filldraw[thick,fill=fzvec!25] (0,0.2) circle (0.3);
+  \node at (0,0.2) {1};
+  \draw[velo] (0.4,0.2) -- (2.7,0.2) node[above,midway]{$\vec{v}_1$};
+  \filldraw[thick,fill=fzaux!25] (3.3,-0.32) circle (0.3);
+  \node at (3.3,-0.32) {2};
+  \node[font=\small\bfseries] at (1.65,-2.0) {(a) before};
+  % (b) after: directions at +30 and -60 degrees from the point of the collision
+  \begin{scope}[xshift=5.6cm]
+    \coordinate (C) at (0,0);
+    \draw[densely dashed,fzgray] (-0.6,0) -- (2.9,0);
+    \draw[velo] (C) -- (30:2.0) node[pos=0.55,above left=-1pt]{$\vec{v}_1'$};
+    \draw[velo,fzaux] (C) -- (-60:1.15) node[pos=0.6,left=1pt]{$\vec{v}_2'$};
+    \filldraw[thick,fill=fzvec!25] (30:2.33) circle (0.3);
+    \node at (30:2.33) {1};
+    \filldraw[thick,fill=fzaux!25] (-60:1.48) circle (0.3);
+    \node at (-60:1.48) {2};
+    \draw[fzgray!90!black] (1.05,0) arc[start angle=0,end angle=30,radius=1.05];
+    \node[font=\footnotesize] at (15:1.4) {$\ang{30}$};
+    \draw[fzgray!90!black] (0.8,0) arc[start angle=0,end angle=-60,radius=0.8];
+    \node[font=\footnotesize] at (-30:1.15) {$\ang{60}$};
+    \draw[thin] (30:0.3) -- ($(30:0.3)+(-60:0.3)$) -- (-60:0.3);
+    \fill (C) circle (1.5pt);
+    \node[font=\small\bfseries] at (1.2,-2.0) {(b) after};
+  \end{scope}
+\end{tikzpicture}
+\caption{An elastic collision between two equal pucks. (a) Puck~2 is at rest, and puck~1 hits it
+off center. (b) After the collision the two pucks move at right angles to each other. Here puck~1 is
+deflected by \ang{30} from its original direction (dashed), and puck~2 moves off at \ang{60} on the
+other side.}\label{fig:pucks}
+\end{figure}
+
+There is a beautiful special case: an elastic collision between two equal masses, one of which is at
+rest at the start (Figure~\ref{fig:pucks}). With $m_1 = m_2$ and $\vec{v}_2 = \vec{0}$, the
+conservation of momentum and of kinetic energy read, after dividing by the mass,
+\begin{equation}\label{eq:equal-2d}
+  \vec{v}_1 = \vec{v}_1' + \vec{v}_2' , \qquad v_1^2 = v_1'^2 + v_2'^2 .
+\end{equation}
+Squaring the first equation (taking the scalar product of each side with itself) gives
+$v_1^2 = v_1'^2 + v_2'^2 + 2\,\vec{v}_1'\cdot\vec{v}_2'$, and comparing with the second,
+\begin{equation}\label{eq:right-angle}
+  \vec{v}_1'\cdot\vec{v}_2' = 0 .
+\end{equation}
+Unless one of the two final velocities is zero (a head-on collision, in which the bodies exchange
+velocities), the two bodies move off at right angles to each other. The three velocity vectors in
+\eqref{eq:equal-2d} form a right triangle with $\vec{v}_1$ as its hypotenuse: if puck~1 is deflected by
+\ang{30}, then, with $\cos\ang{30} = \frac{\sqrt3}{2}$ and $\sin\ang{30} = \frac12$, its speed is
+$v_1' = v_1\cos\ang{30} \approx 0.87v_1$, and puck~2 leaves at \ang{60} on the other side with
+$v_2' = v_1\sin\ang{30} = \frac12 v_1$. Billiard players know this rule (it holds as long as the spin
+and the rolling of the balls do not matter), and in photographs of the tracks of particles, a right angle between the two outgoing tracks
+marks a collision between two particles of equal mass, such as two protons (as long as they move much
+slower than light).
+
+\begin{aside}
+\textbf{Simulation:}
+\href{https://phet.colorado.edu/en/simulations/collision-lab}{\emph{Collision
+Lab}}\footnote{\url{https://phet.colorado.edu/en/simulations/collision-lab}} (PhET Interactive
+Simulations, University of Colorado Boulder). Balls collide on a frictionless table, along a line or
+in a plane, and the simulation can show their velocity and momentum vectors, the total kinetic
+energy and the center of mass. The elasticity slider sets the coefficient of restitution $e$, from
+0 to 100\%. Check \emph{More Data} to type in the masses (from 0.1 to \qty{3}{kg}) and the velocities
+(from $-3$ to \qty{3}{m/s}). On \emph{Explore 1D} at 0\% the balls stick together. Take our example
+of Section~\ref{sec:inelastic} with the velocities halved: \qty{1.0}{kg} at \qty{2.5}{m/s} catches
+up with \qty{2.0}{kg} at \qty{1.5}{m/s}. They go on at \qty{1.83}{m/s}, half of \qty{3.7}{m/s}, and
+the kinetic energy drops from \qty{5.38}{J} to \qty{5.04}{J}, a quarter of the values
+in~\eqref{eq:K-num}. With \qty{-1.5}{m/s} for the second ball, almost all of it is lost, as
+\eqref{eq:K-loss} predicts. At 100\% on the same screen, two equal balls exchange their velocities,
+and the example of
+Section~\ref{sec:elastic}, \qty{2.0}{kg} at \qty{3.0}{m/s} against \qty{1.0}{kg} at
+\qty{-3.0}{m/s}, gives \qty{-1.0}{m/s} and \qty{5.0}{m/s}. On \emph{Explore 2D} at 100\%, let a
+ball hit an equal ball at rest off center: they leave at right angles, as in~\eqref{eq:right-angle};
+at lower elasticities the angle between them is smaller. Turn on \emph{Center of Mass} as well: it
+moves on at constant velocity through every collision, elastic or not, until a ball hits the
+border, which exerts an external force.
+\end{aside}
+
+%----------------------------------------------------------------------
+\subsection{Variable-mass systems and rocket propulsion}\label{sec:rocket}
+
+Newton's second law has the form \eqref{eq:newton2}, $\vec{F} = \dd\vec{p}/\dd t$, and if the mass does
+not change with time it reduces to $\vec{F} = m\vec{a}$. Of course, there are situations in which the
+mass changes with time. In this section we study the most important example: the motion of a rocket.
+
+Consider a rocket that moves along a straight line with velocity $v(t)$. It moves forward by throwing
+burned fuel backward, so its mass $m(t)$ decreases with time: $\dd m/\dd t < 0$. If the fuel leaves the
+rocket with the speed $u$ \emph{relative to the rocket}, how does the velocity of the rocket change
+with time?
+
+You might first think of simply writing $F = \dd p/\dd t = \dd(mv)/\dd t$ for the rocket, but this is
+not right. The second law \eqref{eq:newton2} holds for a fixed set of particles, and the rocket keeps
+losing particles; the momentum that the burned fuel carries away must be counted too. To see that the
+naive equation fails, think of a rocket that coasts with its engine off and simply lets an empty fuel
+tank fall away. The tank leaves with the rocket's own velocity ($u = 0$), so nothing pushes on the rocket,
+and its velocity cannot change. But $\dd(mv)/\dd t = 0$ would make $mv$ constant, so $v$ would grow as
+$m$ decreases, which is absurd. (Also, the term $v\,\dd m/\dd t$ in $\dd(mv)/\dd t$ would change if we
+watched from another inertial frame, while the force and the acceleration would not.) So we must go back
+to first principles and follow a fixed set of particles: the rocket at time $t$ together with all the
+fuel that it carries at that moment.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \newcommand{\rocket}[1]{%
+    \begin{scope}[shift={#1}]
+      \filldraw[thick,fill=fzgray!15] (0,-0.3) rectangle (1.8,0.3);
+      \filldraw[thick,fill=fzcomp!35] (1.8,0.3) -- (2.4,0) -- (1.8,-0.3) -- cycle;
+      \filldraw[thick,fill=fzcomp!35] (0,0.3) -- (-0.3,0.62) -- (0.45,0.3) -- cycle;
+      \filldraw[thick,fill=fzcomp!35] (0,-0.3) -- (-0.3,-0.62) -- (0.45,-0.3) -- cycle;
+    \end{scope}}
+  % (a) time t
+  \rocket{(0,0)}
+  \node at (0.95,0) {$m$};
+  \draw[velo] (2.6,0) -- (3.6,0) node[right]{$v$};
+  \node[font=\small\bfseries] at (-0.9,0) {(a)};
+  \node[anchor=west] at (4.3,0) {at time $t$};
+  % (b) time t + dt
+  \rocket{(1.0,-1.65)}
+  \node[font=\footnotesize] at (1.95,-1.65) {$m - \delta m\sub{f}$};
+  \draw[velo] (3.6,-1.65) -- (4.75,-1.65) node[right]{$v + \delta v$};
+  \fill[fzyellow!75!black] (-0.05,-1.65) ellipse (0.28 and 0.17);
+  \node[below=4pt,font=\footnotesize] at (-0.05,-1.75) {$\delta m\sub{f}$};
+  \draw[->,thick,fzcomp] (-0.4,-1.65) -- (-1.35,-1.65) node[left]{$u$};
+  \node[font=\small\bfseries] at (-0.9,-1.08) {(b)};
+  \node[anchor=west] at (6.2,-1.65) {at time $t + \delta t$};
+\end{tikzpicture}
+\caption{A rocket (a) at time $t$, with mass $m$ and velocity $v$, and (b) a short time $\delta t$
+later. During $\delta t$ it has thrown out burned fuel of mass $\delta m\sub{f}$, which moves backward
+at the speed $u$ relative to the rocket, that is, with the velocity $v - u$ relative to the ground.
+The rocket, now of mass $m - \delta m\sub{f}$, has sped up to $v + \delta v$.}\label{fig:rocket}
+\end{figure}
+
+At time $t$ the momentum of this system is
+\begin{equation}\label{eq:rocket-p}
+  p(t) = m(t)\,v(t) .
+\end{equation}
+After a short time $\delta t$ the rocket has thrown out some fuel, and the momentum of the system is
+\begin{equation}\label{eq:rocket-p2}
+  p(t + \delta t) = p\sub{rocket}(t + \delta t) + p\sub{fuel}(t + \delta t) .
+\end{equation}
+The momentum of the rocket is
+\begin{align}
+  p\sub{rocket}(t + \delta t) &= m(t + \delta t)\,v(t + \delta t) \notag\\
+  &= \Bigl(m(t) + \dv{m}{t}\,\delta t + \cdots\Bigr)\Bigl(v(t) + \dv{v}{t}\,\delta t + \cdots\Bigr) \notag\\
+  &\approx m(t)\,v(t) + \Bigl(v\,\dv{m}{t} + m\,\dv{v}{t}\Bigr)\delta t . \label{eq:rocket-procket}
+\end{align}
+Since $\delta t$ is a short time, we have neglected the terms in $(\delta t)^2$ and in higher powers of
+$\delta t$. The fuel thrown out during $\delta t$ has the mass $\delta m\sub{f} = m(t) - m(t + \delta t)
+\approx -(\dd m/\dd t)\,\delta t$, which is positive, and by the Galilean velocity transformation \textup{(5.8)}
+it moves with the velocity $v - u$ relative to the ground. (Whether we use the velocity of the rocket
+at $t$ or at $t + \delta t$ here changes only the terms in $(\delta t)^2$.) So its momentum is
+\begin{equation}\label{eq:rocket-pfuel}
+  p\sub{fuel}(t + \delta t) = \bigl[m(t) - m(t + \delta t)\bigr]\bigl[v(t) - u\bigr]
+  \approx -\dv{m}{t}\,\bigl[v(t) - u\bigr]\,\delta t .
+\end{equation}
+Adding \eqref{eq:rocket-procket} and \eqref{eq:rocket-pfuel}, the terms $\pm v\,(\dd m/\dd t)\,\delta t$
+cancel, and we find
+\begin{equation}\label{eq:rocket-sum}
+  p(t + \delta t) = p(t) + \Bigl(m\,\dv{v}{t} + u\,\dv{m}{t}\Bigr)\delta t .
+\end{equation}
+For our fixed set of particles, Newton's second law holds: the rate of change of their total momentum is
+the net external force $F$ on them (for example gravity), so
+\begin{equation}\label{eq:rocket-F}
+  F = \lim_{\delta t\to 0} \frac{p(t + \delta t) - p(t)}{\delta t} = m\,\dv{v}{t} + u\,\dv{m}{t} .
+\end{equation}
+Moving the second term to the other side, we can write this as the equation of motion of the rocket:
+\begin{keyresult}
+\begin{equation}\label{eq:rocket-eq}
+  m\,\dv{v}{t} = F - u\,\dv{m}{t} = F + u\,\Bigl|\dv{m}{t}\Bigr| .
+\end{equation}
+\end{keyresult}
+This looks like Newton's second law for the rocket alone, with an extra force
+$-u\,\dd m/\dd t = u\,|\dd m/\dd t|$ that points forward. It is called the \textbf{thrust}: it is the push
+of the escaping fuel on the rocket, the reaction (by the third law) to the push with which the rocket
+throws the fuel backward. The rocket needs no air to push against: it works best in empty space.
+
+If no external force acts on the rocket, $F = 0$, and \eqref{eq:rocket-eq} becomes
+\begin{equation}\label{eq:rocket-free}
+  m\,\dv{v}{t} = -u\,\dv{m}{t} , \qquad\text{that is,}\qquad \dd v = -u\,\frac{\dd m}{m} .
+\end{equation}
+We integrate this from $t = 0$, when the rocket has the velocity $v_0$ and the mass $m_0$, to the time
+$t$, when it has $v(t)$ and $m(t)$. With $\int \dd m/m = \ln m$,
+\[
+  \int_{v_0}^{v(t)} \dd v = -u\int_{m_0}^{m(t)} \frac{\dd m}{m}
+  \qquad\Rightarrow\qquad
+  v(t) - v_0 = -u\bigl[\ln m(t) - \ln m_0\bigr] = u\ln\frac{m_0}{m(t)} ,
+\]
+so the velocity of the rocket at time $t$ is
+\begin{keyresult}
+\begin{equation}\label{eq:tsiolkovsky}
+  v(t) = v_0 + u\,\ln\frac{m_0}{m(t)} .
+\end{equation}
+\end{keyresult}
+This is the \textbf{Tsiolkovsky rocket equation}. The speed that a rocket gains depends only on the
+speed of its exhaust and on the ratio of its initial and final masses, not on how quickly the fuel is
+burned. If the rocket burns its fuel at a constant rate $b$, so that $\dd m/\dd t = -b$, its mass
+is $m(t) = m_0 - bt$, and its velocity is
+\begin{equation}\label{eq:rocket-b}
+  v(t) = v_0 + u\,\ln\Bigl(\frac{m_0}{m_0 - bt}\Bigr) .
+\end{equation}
+The thrust $ub$ is then constant, but the acceleration $ub/m(t)$ grows as the rocket gets
+lighter.
+
+The logarithm grows slowly, and this makes space travel hard. To reach a speed equal to the exhaust
+speed $u$, the rocket must burn $1 - 1/e = 63\%$ of its initial mass; to reach $2u$, $86\%$; to reach
+$3u$, $95\%$. A rocket that leaves the Earth also works against gravity. If it rises vertically, and we
+take $g$ as constant and neglect air resistance, then $F = -mg$, and \eqref{eq:rocket-eq} becomes
+$\dd v = -g\,\dd t - u\,\dd m/m$, which integrates to
+\begin{equation}\label{eq:rocket-g}
+  v(t) = v_0 + u\,\ln\frac{m_0}{m(t)} - gt .
+\end{equation}
+The term $-gt$ grows with the time the engine runs, so it pays to burn the fuel quickly.
+
+\begin{aside}
+\textbf{Tsiolkovsky and Goddard.} The Russian schoolteacher Konstantin Tsiolkovsky published
+equation \eqref{eq:tsiolkovsky} in 1903, in a paper on travel into space; William Moore had found it in
+England already in 1810. In 1920 an editorial in \emph{The New York Times} mocked the rocket pioneer
+Robert Goddard for believing that a rocket could work in a vacuum, with nothing to push against. On
+17 July 1969, with Apollo~11 on its way to the Moon, the newspaper published a correction.
+\par\smallskip
+\textbf{Video:}
+\href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/19-6-rocket-problem-6-solution-for-no-external-forces/}{\emph{19.6
+Rocket Problem 6 -- Solution for No External
+Forces}}\footnote{\raggedright\url{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/19-6-rocket-problem-6-solution-for-no-external-forces/}}
+(MIT OpenCourseWare, 8.01SC, 2016, short). The last part of a six-part series on the rocket, 19.1
+to 19.6, which follows the momentum of a fixed set of particles, the rocket together with the fuel
+that it throws out in a short time, as we did above. This part integrates the equation of motion
+with no external force and finds $v - v_0 = u\ln(m_0/m)$, our~\eqref{eq:tsiolkovsky}. The part
+before it, \emph{19.5 Rocket Problem 5 -- Thrust and External Forces}, adds the external force, as
+in~\eqref{eq:rocket-eq} and~\eqref{eq:rocket-g}. MIT's symbols and signs may differ from ours, so
+match them before you compare.
+\end{aside}
+
+\begin{example}[A rocket leaves the launch pad]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A rocket stands on its launch pad. Its exhaust leaves at $u = \qty{3.0}{km/s}$ relative to the rocket,
+and it burns fuel at a constant rate equal to 1.0\% of its initial mass $m_0$ per second, until it has
+burned 80\% of its initial mass. It rises vertically; we take $g$ as constant and neglect air
+resistance. (a) What is its acceleration at the start? (b) What is its speed when the fuel runs out?
+
+(a) The rocket burns fuel at the rate $b = (0.010\ \unit{s^{-1}})\,m_0$, so its thrust is
+\[
+  ub = (\qty{3000}{m/s})(0.010\ \unit{s^{-1}})\,m_0 = (\qty{30}{m/s^2})\,m_0 ,
+\]
+and at the start \eqref{eq:rocket-eq}, with $F = -m_0 g$, gives the acceleration
+$a_0 = ub/m_0 - g = \qty{30}{m/s^2} - \qty{9.8}{m/s^2} = \qty{20}{m/s^2}$. A rocket can leave
+the pad only if its thrust is larger than its weight.
+
+(b) The fuel runs out at $t = 0.80\,m_0/b = \qty{80}{s}$, when $m = 0.20\,m_0$ and $m_0/m = 5$. By
+\eqref{eq:rocket-g}, with $v_0 = 0$,
+\[
+  v = (\qty{3000}{m/s})\ln 5 - (\qty{9.8}{m/s^2})(\qty{80}{s})
+    = \qty{4830}{m/s} - \qty{780}{m/s} \approx \qty{4.0}{km/s} .
+\]
+Just before the fuel runs out, the thrust is still $(\qty{30}{m/s^2})\,m_0$ but the mass is only
+$0.20\,m_0$, so the acceleration is $\qty{150}{m/s^2} - g = \qty{140}{m/s^2}$, more than 14 times $g$;
+real rockets reduce their thrust near the end of the burn. To circle the Earth just above the
+atmosphere takes about \qty{7.9}{km/s}. Even without gravity and air, by \eqref{eq:tsiolkovsky} this
+needs $m_0/m = e^{7.9/3.0} \approx 14$: 93\% of the launch mass would be fuel, leaving 7\% for the
+engines, the tanks, the structure and the payload. This is why rockets are built in stages, which drop
+their empty tanks and engines on the way.
+\end{example}
+
+%======================================================================
+\section*{Videos and simulations for this week}
+\begin{itemize}[nosep]
+\item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-3-worked-example-bouncing-ball/}{\emph{15.3
+  Worked Example -- Bouncing Ball}} (MIT OpenCourseWare, 8.01SC): Section~\ref{sec:impulse}, impulse
+  and average force.
+\item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/17-6-velocity-and-acceleration-of-the-center-of-mass/}{\emph{17.6
+  Velocity and Acceleration of the Center of Mass}} (MIT OpenCourseWare, 8.01SC):
+  Section~\ref{sec:cm}, the motion of the center of mass.
+\item \href{https://oyc.yale.edu/physics/phys-200/lecture-8}{\emph{Lecture~8 -- Dynamics of a Multiple-Body System and
+  Law of Conservation of Momentum}} (Open Yale Courses, Ramamurti Shankar; optional full lecture):
+  Sections~\ref{sec:systems}--\ref{sec:rocket}, systems of bodies, momentum, collisions and rockets.
+\item \href{https://www.youtube.com/watch?v=Y-QOfc2XqOk}{\emph{Collisions: Crash Course Physics
+  \#10}} (CrashCourse): Section~\ref{sec:collisions}, a quick review.
+\item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/dd-2-4-worked-example-1d-elastic-collision-in-cm/}{\emph{DD.2.4
+  Worked Example -- 1D Elastic Collision in CM}} (MIT OpenCourseWare, 8.01SC):
+  Section~\ref{sec:elastic}, an elastic collision in the frame of the center of mass.
+\item \href{https://sciencedemonstrations.fas.harvard.edu/presentations/bouncing-collision}{\emph{Bouncing
+  Collision}} and
+  \href{https://sciencedemonstrations.fas.harvard.edu/presentations/special-bouncing-collisions}{\emph{Special
+  Bouncing Collisions}} (Harvard Natural Sciences Lecture Demonstrations, demonstration pages):
+  Section~\ref{sec:elastic}, a tennis ball and a softball dropped on a basketball.
+\item \href{https://phet.colorado.edu/en/simulations/collision-lab}{\emph{Collision Lab}} (PhET
+  simulation, University of Colorado): Sections~\ref{sec:inelastic}--\ref{sec:2d}, collisions in one
+  and two dimensions.
+\item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/19-6-rocket-problem-6-solution-for-no-external-forces/}{\emph{19.6
+  Rocket Problem 6 -- Solution for No External Forces}} (MIT OpenCourseWare, 8.01SC):
+  Section~\ref{sec:rocket}, the rocket equation.
+\end{itemize}
+
+\section*{About these notes}
+These notes are not original. They draw heavily on the books listed in the Week~1 notes, on Walter Lewin's 8.01x Classical Mechanics lectures at MIT, and on the Dynamics and Relativity courses taught at different times by Stephen Siklos and David Tong at the University of Cambridge. They are not official course notes of FIZ~101: they are written only to help the students of Mehmet \"Ozkan's section. Istanbul Technical University and its Department of Physics Engineering bear no responsibility for them.
+
+\end{document}
