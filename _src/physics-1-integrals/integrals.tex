@@ -181,7 +181,7 @@ $4\pi r^2$ with thickness $\dd r$.
   \node (b) at (0,-1.5) {(b)};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
-  \begin{scope}[yshift=-1.0cm]\cylshell\end{scope}
+  \begin{scope}[yshift=-0.9cm]\cylshell\end{scope}
   \node (b) at (0,-1.5) {(c)};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
@@ -224,7 +224,7 @@ the same pieces.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[14]{A1}{A uniform rod}
-\begin{minipage}[c]{0.55\linewidth}
+\begin{minipage}[c]{0.55\linewidth}\raggedright
 A thin rod of length $L$ has the same linear density $\lambda$ along its whole length. Find its mass
 $M$ by integration, and write $\lambda$ in terms of $M$ and $L$.
 \end{minipage}\hfill
@@ -262,7 +262,7 @@ from $x = -L/2$ to $x = L/2$ we get $\lambda\,[L/2 - (-L/2)] = \lambda L$ again.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[17]{A2}{Circumference and area of a circle}
-\begin{minipage}[c]{0.55\linewidth}
+\begin{minipage}[c]{0.55\linewidth}\raggedright
 (a) Find the circumference of a circle of radius $R$ by adding up short arcs.\par
 (b) Find the area of a disk of radius $R$ by adding up thin rings.\par
 (c) A thin uniform disk of radius $R$ has the surface density $\sigma$. Find its mass $M$, and
@@ -325,7 +325,7 @@ $\pi R^2$.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[18]{A3}{Volume of a cylinder and of a sphere}
-\begin{minipage}[c]{0.52\linewidth}
+\begin{minipage}[c]{0.52\linewidth}\raggedright
 (a) A solid cylinder has radius $R$ and length $L$. Find its volume by adding up thin cylindrical
 shells, and its mass $M$ when its density $\rho$ is uniform.\par
 (b) Do the same for a solid sphere of radius $R$, with thin spherical shells. (Take the area of a
@@ -333,7 +333,7 @@ sphere of radius $r$, $4\pi r^2$, as known.)
 \end{minipage}\hfill
 \begin{minipage}[c]{0.46\linewidth}\centering
 \begin{tikzpicture}[>=Stealth,font=\small]
-  \begin{scope}[yshift=-1.0cm]\cylshell\end{scope}
+  \begin{scope}[yshift=-0.9cm]\cylshell\end{scope}
   \node at (0,-1.5) {(a)};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[>=Stealth,font=\small]
@@ -386,7 +386,7 @@ is. The density goes inside the integral.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[19]{B1}{A rod whose density grows along it}
-\begin{minipage}[c]{0.55\linewidth}
+\begin{minipage}[c]{0.55\linewidth}\raggedright
 A thin rod lies on the $x$ axis from $x = 0$ to $x = L$. Its linear density grows from one end to
 the other as $\lambda = kx$, where $k$ is a positive constant.\par
 (a) Find its mass $M$.\par
@@ -438,7 +438,7 @@ is its value at the midpoint.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[16]{B2}{A disk that is heavier near its edge}
-\begin{minipage}[c]{0.6\linewidth}
+\begin{minipage}[c]{0.6\linewidth}\raggedright
 A thin disk of radius $R$ has a surface density that grows in proportion to the distance $r$ from
 its center, $\sigma = cr$, where $c$ is a positive constant: the disk is light near its center and
 heaviest at its edge. Find its mass $M$, and write $c$ in terms of $M$ and $R$.
@@ -475,7 +475,7 @@ at once, since $\sigma\,\dd r$ is in kg/m, not kg.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[20]{B3}{A sphere that is denser outside}
-\begin{minipage}[c]{0.6\linewidth}
+\begin{minipage}[c]{0.6\linewidth}\raggedright
 A solid sphere of radius $R$ has the density $\rho = Ar$, where $r$ is the distance from its center
 and $A$ is a positive constant.\par
 (a) Find its mass $M$, and write $A$ in terms of $M$ and $R$.\par
@@ -516,7 +516,7 @@ half the radius. Here the density is higher outside, so the fraction is smaller:
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[16]{B4}{A sphere that is denser inside}
-\begin{minipage}[c]{0.6\linewidth}
+\begin{minipage}[c]{0.6\linewidth}\raggedright
 The density of a solid sphere of radius $R$ decreases linearly from $\rho_0$ at its center to zero
 at its surface: $\rho = \rho_0\,(1 - r/R)$. Find its mass $M$ and its average density.
 \end{minipage}\hfill
@@ -565,13 +565,13 @@ the figures the axis is a blue dash-dotted line.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[18]{C1}{A uniform rod}
-\begin{minipage}[c]{0.4\linewidth}
+\begin{minipage}[c]{0.43\linewidth}\raggedright
 A thin uniform rod has mass $M$ and length $L$. Find its moment of inertia about an axis
 perpendicular to the rod\par
 (a) through one end;\par
 (b) through its center.
 \end{minipage}\hfill
-\begin{minipage}[c]{0.57\linewidth}\centering
+\begin{minipage}[c]{0.55\linewidth}\centering
 \begin{tikzpicture}[>=Stealth,font=\small]
   \node at (-0.7,0) {(a)};
   \draw[rotaxis] (0,-0.55) -- (0,0.8);
@@ -614,7 +614,7 @@ $r_\perp^2 = x^2$.
 \keep[6](b) \step{Limits} With the axis through the center, the rod runs from $x = -L/2$ to
 $x = L/2$.
 
-\step{Integral} Now
+\step{Integral} With these limits,
 \[
   I\sub{cm} = \int_{-L/2}^{L/2} x^2\,\frac ML\,\dd x = \frac ML\left[\frac{x^3}{3}\right]_{-L/2}^{L/2}
   = \frac ML\left(\frac{L^3}{24} + \frac{L^3}{24}\right) = \frac1{12} ML^2 .
@@ -630,7 +630,7 @@ $\frac1{12}ML^2 + M(L/2)^2 = \frac13 ML^2$.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[19]{C2}{A rod whose density grows along it}
-\begin{minipage}[c]{0.43\linewidth}
+\begin{minipage}[c]{0.43\linewidth}\raggedright
 The rod of \exref{B1} (density \mbox{$\lambda = kx$} from $x = 0$ to $x = L$, mass $M$) turns about
 an axis perpendicular to it. Find its moment of inertia, in terms of $M$ and $L$,\par
 (a) about the end $x = 0$;\par
@@ -692,7 +692,7 @@ $I_L = I\sub{cm} + M(\frac13 L)^2 = \frac1{18}ML^2 + \frac19 ML^2 = \frac16 ML^2
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[17]{C3}{A uniform disk and a thin ring}
-\begin{minipage}[c]{0.45\linewidth}
+\begin{minipage}[c]{0.45\linewidth}\raggedright
 (a) A thin uniform disk has mass $M$ and radius $R$. Find its moment of inertia about its axis
 (the line through its center perpendicular to it).\par
 (b) Do the same for a thin ring (a hoop) of mass $M$ and radius $R$.
@@ -743,7 +743,7 @@ its length.
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[15]{C4}{A disk that is heavier near its edge}
-\begin{minipage}[c]{0.56\linewidth}
+\begin{minipage}[c]{0.56\linewidth}\raggedright
 Find the moment of inertia of the disk of \exref{B2} ($\sigma = cr$, mass $M$, radius $R$) about its
 axis, in terms of $M$ and $R$.
 \end{minipage}\hfill
@@ -776,15 +776,15 @@ uniform disk ($\frac12 MR^2$), but not all of it at the edge, as the thin ring d
 
 %----------------------------------------------------------------------------------------------
 \begin{ex}[20]{C5}{Spheres about a diameter}
-\begin{minipage}[c]{0.58\linewidth}
+\begin{minipage}[c]{0.6\linewidth}\raggedright
 First show that, for a body whose density depends only on the distance $r$ from its center, the
 moment of inertia about any axis through the center (a diameter) is
 $I = \frac23 \int r^2\,\dd m$. Then use this to find the moment of inertia about a diameter of\par
-(a) a uniform solid sphere of mass $M$ and radius $R$;\par
+(a) a uniform solid sphere of mass $M$, radius $R$;\par
 (b) the sphere of \exref{B3}, with $\rho = Ar$;\par
-(c) a thin spherical shell of mass $M$ and radius $R$.
+(c) a thin spherical shell of mass $M$, radius $R$.
 \end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{minipage}[c]{0.38\linewidth}\centering
 \begin{tikzpicture}[>=Stealth,font=\small]
   \shade[ball color=fzvec!22] (0,0) circle (1.3);
   \draw[outline] (0,0) circle (1.3);
