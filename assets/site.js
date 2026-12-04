@@ -176,7 +176,8 @@
       (p.docs||[]).forEach(function(d){r.push({t:'notes',label:d[0],url:d[1],ext:1});});
       r.push({t:'reading',label:p.read});
       p.videos.forEach(function(v){r.push({t:'video',label:v[0],url:v[1],ext:1});});
-      p.sims.forEach(function(v){r.push({t:'simulation',label:v[0],url:PHET+v[1],ext:1});});
+      // a simulation is [label, PhET slug] or [label, full URL] for one from another site
+      p.sims.forEach(function(v){r.push({t:'simulation',label:v[0],url:/^https?:/.test(v[1])?v[1]:PHET+v[1],ext:1});});
       // quiz entry: [name, when, page url (once it exists), solutions url (once posted)]
       if(p.quizzes){ p.quizzes.forEach(function(q){
         r.push(q[2]?{t:'quiz',label:q[0]+', '+q[1],url:q[2]}:{t:'quiz',label:q[0]+', '+q[1],soon:1});
