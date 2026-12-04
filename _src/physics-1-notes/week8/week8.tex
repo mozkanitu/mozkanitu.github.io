@@ -26,6 +26,8 @@
 \makeatletter
 \newcommand{\exlabel}[1]{\protected@edef\@currentlabel{\thetcbcounter}\label{#1}}
 \makeatother
+% Notation of the Week 7 notes: the force of particle j on particle i, \vec{F}_{\on{j}{i}}.
+\newcommand{\on}[2]{#1\,\mathrm{on}\,#2}
 % An axis perpendicular to the page, pointing out of it, at the point #1.
 \newcommand{\outaxis}[1]{\draw[fzaux,thick,fill=white] #1 circle (0.13); \fill[fzaux] #1 circle (0.035);}
 
@@ -108,13 +110,14 @@ $g = \qty{9.8}{m/s^2}$.
 
 \begin{aside}
 \textbf{Video:}
-\href{https://oyc.yale.edu/node/1558}{\emph{Lecture~9 -- Rotations, Part~I: Dynamics of Rigid
-Bodies}}\footnote{\url{https://oyc.yale.edu/node/1558}} (Open Yale Courses, PHYS~200
+\href{https://oyc.yale.edu/physics/phys-200/lecture-9}{\emph{Lecture~9 -- Rotations, Part~I: Dynamics of Rigid
+Bodies}}\footnote{\url{https://oyc.yale.edu/physics/phys-200/lecture-9}} (Open Yale Courses, PHYS~200
 \emph{Fundamentals of Physics~I}, Ramamurti Shankar, recorded 2006, about 75~min; an optional full
 lecture). Shankar covers rigid bodies and why their motion is a translation plus a rotation,
 angular velocity and angular acceleration, the moment of inertia and the kinetic energy of rotation,
 and he ends with the parallel-axis theorem: a second, more conversational pass through
-the whole chapter. What he says about torque and angular momentum belongs to the Week~9 notes.
+the whole chapter. What he says about torque and angular momentum belongs to the Week~9 notes, and
+so does the next lecture of the series, Lecture~10.
 \end{aside}
 
 %----------------------------------------------------------------------
@@ -609,8 +612,8 @@ keeps growing while the tangential part stays the same.
 \textbf{Video:}
 \href{https://www.youtube.com/watch?v=fmXFWi-WfyU}{\emph{Rotational Motion: Crash Course Physics
 \#11}}\footnote{\url{https://www.youtube.com/watch?v=fmXFWi-WfyU}} (CrashCourse, \emph{Crash
-Course Physics}, Shini Somara, 2016, about 9~min). A short review of the first three sections of
-this chapter: the angle in radians, angular velocity and angular acceleration, the equations for
+Course Physics}, Shini Somara, 2016, about 9~min). The episode after the one on collisions of
+Week~7. A short review of the first three sections of this chapter: the angle in radians, angular velocity and angular acceleration, the equations for
 constant angular acceleration as the counterparts of the straight-line ones, as in
 Table~\ref{tab:compare}, and the motion of a point at the distance $r$ from the axis,
 $v = r\omega$, $a\sub{tan} = r\alpha_z$ and $a\sub{rad} = \omega^2 r$, as in~\eqref{eq:lin-ang}.
@@ -719,7 +722,8 @@ the axis.
 \item[(a)] The ball $m$ is on the axis: $I_a = m\cdot 0^2 + 2m\cdot L^2 = 2mL^2$.
 \item[(b)] Both balls are at $L/2$: $I_b = m(L/2)^2 + 2m(L/2)^2 = \frac34 mL^2$.
 \item[(c)] The center of mass is at $x\sub{cm} = (m\cdot 0 + 2m\cdot L)/(3m) = \frac23 L$ from the
-  ball $m$ (see the Week~7 notes), so the balls are at $\frac23 L$ and $\frac13 L$ from the axis:
+  ball $m$ (by \textup{(9.16)}; this is the pair of Figure~9.3 of the Week~7 notes), so the balls
+  are at $\frac23 L$ and $\frac13 L$ from the axis:
   $I_c = m(\frac23 L)^2 + 2m(\frac13 L)^2 = (\frac49 + \frac29)mL^2 = \frac23 mL^2$.
 \item[(d)] The ball $2m$ is on the axis: $I_d = m\cdot L^2 + 2m\cdot 0^2 = mL^2$.
 \item[(e)] Both balls are on the axis: $I_e = 0$. (Real balls are not points, and they have a small
@@ -781,15 +785,15 @@ neither point can move toward the other or away from it.
 \paragraph{The internal forces of a rigid body do no work.} We met this in the Week~7 notes
 (Section~9.2.3); for a rigid body the argument is short. The particles of a rigid body push and
 pull on each other: these internal forces are what hold the body together. Consider two of its
-particles, $i$ and $j$. The force $\vec{F}_{ij}$ that $j$ exerts on $i$ and the force
-$\vec{F}_{ji} = -\vec{F}_{ij}$ that $i$ exerts on $j$ (Newton's third law) act along the line that
-joins them, as the forces between the particles of ordinary bodies do. During a short time $\dd t$
-the two forces together do the work
+particles, $i$ and $j$. The force $\vec{F}_{\on{j}{i}}$ that $j$ exerts on $i$ and the force
+$\vec{F}_{\on{i}{j}} = -\vec{F}_{\on{j}{i}}$ that $i$ exerts on $j$ (Newton's third law) act along
+the line that joins them, as the forces between the atoms of a solid do to a very good
+approximation. During a short time $\dd t$ the two forces together do the work
 \[
-  \vec{F}_{ij}\cdot\vec{v}_i\,\dd t + \vec{F}_{ji}\cdot\vec{v}_j\,\dd t
-  = \vec{F}_{ij}\cdot(\vec{v}_i - \vec{v}_j)\,\dd t = 0 ,
+  \vec{F}_{\on{j}{i}}\cdot\vec{v}_i\,\dd t + \vec{F}_{\on{i}{j}}\cdot\vec{v}_j\,\dd t
+  = \vec{F}_{\on{j}{i}}\cdot(\vec{v}_i - \vec{v}_j)\,\dd t = 0 ,
 \]
-because $\vec{F}_{ij}$ is along $\vec{r}_i - \vec{r}_j$ and, by \eqref{eq:rigid-check}, the relative
+because $\vec{F}_{\on{j}{i}}$ is along $\vec{r}_i - \vec{r}_j$ and, by \eqref{eq:rigid-check}, the relative
 velocity $\vec{v}_i - \vec{v}_j$ is perpendicular to it. So the total work of the internal forces is
 zero, and only external forces change the kinetic energy of a rigid body: the work--energy theorem
 \textup{(7.7)} holds for the body, with $K = \frac12 I\omega^2$. (In a body that is not rigid this is
@@ -849,8 +853,8 @@ at the heights $y_i$ has the gravitational potential energy
 \end{equation}
 \end{keyresult}
 where $M$ is its total mass and $y\sub{cm} = \sum_i m_i y_i/M$ is the height of its center of mass
-(see the Week~7 notes). The potential energy of a body is the same as if all its mass were at its
-center of mass. For a uniform body with a center of symmetry, such as a rod, a disk or a sphere, the
+(\textup{(9.16)} of the Week~7 notes). The potential energy of a body is the same as if all its mass
+were at its center of mass. For a uniform body with a center of symmetry, such as a rod, a disk or a sphere, the
 center of mass is at that center.
 
 \needspace{10\baselineskip}
@@ -1415,16 +1419,17 @@ $I_b = \frac23 mL^2 + (3m)(\frac16 L)^2 = \frac34 mL^2$, as we found directly.
 The theorem also says something about the kinetic energy. Multiplying \eqref{eq:parallel} by
 $\frac12\omega^2$, the kinetic energy of a body that rotates about the axis through $P$ is
 \begin{equation}\label{eq:K-split}
-  K = \frac12 I_P\,\omega^2 = \frac12 I\sub{cm}\,\omega^2 + \frac12 Md^2\omega^2
-    = \frac12 I\sub{cm}\,\omega^2 + \frac12 Mv\sub{cm}^2 ,
+  K = \frac12 I_P\,\omega^2 = \frac12 Md^2\omega^2 + \frac12 I\sub{cm}\,\omega^2
+    = \frac12 Mv\sub{cm}^2 + \frac12 I\sub{cm}\,\omega^2 ,
 \end{equation}
 because the center of mass moves on a circle of radius $d$ around the axis, with the speed
-$v\sub{cm} = \omega d$. The kinetic energy is the sum of the kinetic energy of rotation about the
-center of mass and the kinetic energy of the motion of the center of mass, as if all the mass were
-there. This is the Mozzi--Chasles picture again, rotation about the center of mass plus motion of the
-center of mass, and it is the rigid-body form of the result of the Week~7 notes that the kinetic
-energy of a system is the kinetic energy of its center of mass plus the kinetic energy of the motion
-relative to the center of mass. In the Week~9 notes it will be the key to bodies that roll.
+$v\sub{cm} = \omega d$. The kinetic energy is the sum of the kinetic energy of the motion of the
+center of mass, as if all the mass were there, and the kinetic energy of rotation about the center of
+mass. This is the Mozzi--Chasles picture again, motion of the center of mass plus rotation about the
+center of mass, and it is the rigid-body form of the result \textup{(9.29)} of the Week~7 notes that
+the kinetic energy of a system is the kinetic energy of its center of mass plus the kinetic energy of
+the motion relative to the center of mass. In the Week~9 notes it will be the key to bodies that
+roll.
 
 \paragraph{Examples.} A uniform disk of mass $M$ and radius $R$ turns about an axis perpendicular to
 it through a point of its rim. The center of mass is at the center, $d = R$, and by~\eqref{eq:I-disk}
@@ -1463,7 +1468,9 @@ Then from the center of mass to $x = L$, $d = \frac14 L$:
 The direct integral agrees: the piece at $x$ is at the distance $L - x$ from the new axis, and
 $\int_0^L (L - x)^2\,kx^2\,\dd x = kL^5\bigl(\frac13 - \frac12 + \frac15\bigr) = \frac1{30}kL^5 =
 \frac1{10}ML^2$. The moment of inertia about the heavy end is six times smaller than about the light
-end, because the heavy part of the rod is then close to the axis.
+end, because the heavy part of the rod is then close to the axis. (Example~C2 of the handout
+\emph{Integrals for mass and moment of inertia} does the same for the rod $\lambda = kx$ of the
+Week~7 notes.)
 \end{example}
 
 \begin{figure}[ht]
@@ -1518,28 +1525,16 @@ $\sqrt{2gL} = \qty{4.4}{m/s}$ of a stone that falls freely through the same heig
 contradiction: the energy is shared by the whole stick, and the parts near the axle move slowly, so
 the far end can move faster; the parts of the stick push and pull on each other, and they do not
 fall freely. We can also check the result with~\eqref{eq:K-split}: with $v\sub{cm} = \omega L/2$
-and $I\sub{cm} = \frac1{12}ML^2$, $K = \frac12\bigl(\frac1{12} + \frac14\bigr)ML^2\omega^2 =
-\frac16 ML^2\omega^2 = \frac12\bigl(\frac13 ML^2\bigr)\omega^2$, as before.
+and $I\sub{cm} = \frac1{12}ML^2$, $K = \frac12\bigl(\frac14 + \frac1{12}\bigr)ML^2\omega^2 =
+\frac16 ML^2\omega^2 = \frac12\bigl(\frac13 ML^2\bigr)\omega^2$, as before. The free end also starts
+out faster than a falling stone: in the Week~9 notes we find from the torque of the weight that its
+acceleration at the first instant is $\frac32 g$, and we see a lecture demonstration of it.
 \end{example}
-
-\begin{aside}
-\textbf{Demonstration:}
-\href{https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g}{\emph{Falling
-Faster than `g'}}\footnote{\url{https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g}}
-(Harvard Natural Sciences Lecture Demonstrations, a demonstration page). A board hinged at one end
-is released together with a ball that rests near its free end. The end of the board falls faster
-than the ball, which falls freely, and the ball lands in a cup fixed to the board. This is the
-surprise of the example above, where the free end of the stick reaches the speed $\sqrt{3gL}$, more
-than the $\sqrt{2gL}$ of a stone that falls freely through the same height: the parts of the board
-push and pull on each other, and they do not fall freely. Why the end can fall with an acceleration
-larger than $g$ (for a stick that starts horizontal, $\frac32 g$ at the first instant) needs the
-torque, which we meet in the Week~9 notes.
-\end{aside}
 
 %======================================================================
 \section*{Videos and simulations for this week}
 \begin{itemize}[nosep]
-\item \href{https://oyc.yale.edu/node/1558}{\emph{Lecture~9 -- Rotations, Part~I: Dynamics of
+\item \href{https://oyc.yale.edu/physics/phys-200/lecture-9}{\emph{Lecture~9 -- Rotations, Part~I: Dynamics of
   Rigid Bodies}} (Open Yale Courses, Ramamurti Shankar; optional full lecture): the whole chapter.
 \item \href{https://www.youtube.com/watch?v=fmXFWi-WfyU}{\emph{Rotational Motion: Crash Course
   Physics \#11}} (CrashCourse): Sections~\ref{sec:angvel}--\ref{sec:linang}, review of angular
@@ -1559,9 +1554,6 @@ torque, which we meet in the Week~9 notes.
 \item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-6-derivation-of-the-parallel-axis-theorem}{\emph{29.6
   Derivation of the Parallel Axis Theorem}} (MIT OpenCourseWare, 8.01SC):
   Section~\ref{sec:parallel}, the proof of the theorem.
-\item \href{https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g}{\emph{Falling
-  Faster than `g'}} (Harvard Natural Sciences Lecture Demonstrations, demonstration page):
-  Section~\ref{sec:parallel}, a falling stick.
 \end{itemize}
 
 \needspace{8\baselineskip}

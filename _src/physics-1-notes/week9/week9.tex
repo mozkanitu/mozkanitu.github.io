@@ -76,7 +76,9 @@ along its velocity. The direction of $\vec{L}_Q$ is perpendicular to the plane o
 $\vec{v}$, and is given by the right-hand rule of Figure~2.7: curl the fingers of your right hand
 from $\vec{r}_Q$ toward $\vec{v}$, and your thumb points along $\vec{L}_Q$. If the particle goes
 around $Q$ counterclockwise as you see it, $\vec{L}_Q$ points toward you. The SI unit of angular
-momentum is the \unit{kg.m^2/s}.
+momentum is the \unit{kg.m^2/s}. (This $r_\perp$ is the distance from $Q$ to the line of motion. It is
+not the $r_\perp$ of the Week~8 notes, the distance of a point of a rigid body from its axis, although
+the two agree for a particle on a circle with $Q$ at its center.)
 
 \begin{figure}[ht]
 \centering
@@ -220,7 +222,7 @@ lesson on angular momentum. It defines the angular momentum $\vec{L}_S = \vec{r}
 a particle about a point $S$ that we choose, our $Q$ in~\eqref{eq:Lparticle}, and finds its
 magnitude and its direction with the right-hand rule. This is the new idea of this section: the
 answer depends on the point, as for the points $Q$, $D$ and $C$ of Figure~\ref{fig:Lparticle}.
-Later segments of the same lesson (32.3 and 32.4, on the Week~11 page of the course) work out an
+Later segments of the same lesson (32.3 and 32.4, on the page for week 11 of MIT's course) work out an
 example with different reference points and the angular momentum of a particle in circular motion,
 which we found above about the center $O$ and about the point $T$.
 \end{aside}
@@ -306,8 +308,8 @@ gravitation.
   \draw[->,very thick] (O) -- node[pos=0.5,below=1pt]{$\vec{r}$} (P);
   \coordinate (E) at ($(O)!1.28!(P)$);
   \draw[densely dotted,fzgray] (P) -- (E);
-  \draw[comp] (P) -- ($(P)+(15:0.95)$) node[below right=-2pt]{$F_{\mathrm{rad}}$};
-  \draw[comp] (P) -- ($(P)+(105:1.64)$) node[left]{$F_{\mathrm{tan}}$};
+  \draw[comp] (P) -- ($(P)+(15:0.95)$) node[below right=-2pt]{$F\sub{rad}$};
+  \draw[comp] (P) -- ($(P)+(105:1.64)$) node[left]{$F\sub{tan}$};
   \draw[force] (P) -- ($(P)+(75:1.9)$) node[left=1pt]{$\vec{F}$};
   \pic[draw,->,angle radius=5mm,angle eccentricity=1.55,"$\phi$"] {angle = E--P--L2};
   \fill (P) circle (1.8pt) node[below right]{$P$};
@@ -316,7 +318,7 @@ gravitation.
 \caption{A force $\vec{F}$ acts at the point $P$ of a bar that can turn about an axis through $O$,
 perpendicular to the page. Its torque about $O$ has the magnitude $\tau = rF\sin\phi$, which is both
 $Fl$, where $l$ is the lever arm, the distance from $O$ to the line of action of the force, and
-$rF_{\mathrm{tan}}$, where $F_{\mathrm{tan}}$ is the component of the force perpendicular to
+$rF\sub{tan}$, where $F\sub{tan}$ is the component of the force perpendicular to
 $\vec{r}$. Here the torque points out of the page: the force tends to turn the bar
 counterclockwise.}\label{fig:torque}
 \end{figure}
@@ -327,12 +329,12 @@ $\vec{\tau} = \vec{r}\times\vec{F}$, where $\vec{r}$ is the vector from $O$ to $
 \emph{where the force acts} (Figure~\ref{fig:torque}). Torque measures how effectively a force
 turns a body about $O$. Its magnitude is
 \begin{equation}\label{eq:taumag}
-  \tau = rF\sin\phi = Fl = rF_{\mathrm{tan}} , \qquad l = r\sin\phi , \quad F_{\mathrm{tan}} = F\sin\phi ,
+  \tau = rF\sin\phi = Fl = rF\sub{tan} , \qquad l = r\sin\phi , \quad F\sub{tan} = F\sin\phi ,
 \end{equation}
 where $\phi$ is the angle between $\vec{r}$ and $\vec{F}$. The two ways of grouping the factors are
 both useful. In $Fl$, the length $l$ is the \textbf{lever arm} (or moment arm) of the force: the
 perpendicular distance from $O$ to the \emph{line of action} of the force, the line through $P$
-along $\vec{F}$. In $rF_{\mathrm{tan}}$, only the component of the force perpendicular to
+along $\vec{F}$. In $rF\sub{tan}$, only the component of the force perpendicular to
 $\vec{r}$ counts; the radial component, along $\vec{r}$, pulls or pushes on the axis but does not
 turn the body.
 
@@ -414,11 +416,13 @@ $\sqrt{0.80^2 + 0.60^2}~\unit{m} = \qty{1.0}{m}$ from $O$, as it should be.
 \href{https://oyc.yale.edu/physics/phys-200/lecture-11}{\emph{Lecture~11 --
 Torque}}\footnote{\url{https://oyc.yale.edu/physics/phys-200/lecture-11}} (Open Yale Courses,
 PHYS~200 \emph{Fundamentals of Physics~I}, Ramamurti Shankar, recorded 2006, about 70~min; an
-optional full lecture). Shankar introduces torque as the rotational analogue of force, derives the
-law $\tau = I\alpha$ of Section~\ref{sec:tauIalpha}, and shows that without a torque a body keeps
-turning with constant angular velocity. A middle part on bodies at rest (a seesaw, a ladder leaning
-on a wall) goes beyond this course, and you may skip it. The lecture ends with a gyroscope, the
-subject of Section~\ref{sec:gyro}.
+optional full lecture). Shankar starts from the law $\tau = I\alpha$ of Section~\ref{sec:tauIalpha},
+which he reached in the earlier lectures, and turns to bodies on which the torques add up to
+zero. A large part of the lecture, starting with a seesaw, is on bodies that stay at rest under
+several forces; this goes beyond this course, and you may skip it. He then looks at rigid bodies in
+three dimensions and ends with a gyroscope, the subject of Section~\ref{sec:gyro}. The lecture
+before it, Lecture~10, comes after Lecture~9 of the Week~8 notes; it is on rolling and the
+conservation of angular momentum, and we list it in Section~\ref{sec:moving}.
 \end{aside}
 
 %----------------------------------------------------------------------
@@ -441,7 +445,8 @@ the same way, and their magnitudes add up:
 \begin{equation}\label{eq:Ldisk}
   L_C = \sum_i m_ir_iv_i = \omega\sum_i m_ir_i^2 = I\omega , \qquad \omega = |\omega_z| ,
 \end{equation}
-where $I$ is the moment of inertia of the disk about the axis, defined in the Week~8 notes.
+where $I$ is the moment of inertia of the disk about the axis, defined in \textup{(10.17)} of the
+Week~8 notes.
 
 For a body that is not flat, a piece may lie at a height $z_i$ above the point $O$ on the axis that
 we use as the reference point. Its position vector from $O$ is then the sum of a vector of length
@@ -486,7 +491,7 @@ of their own, called their \emph{spin}: whatever axis we choose, the component o
 electron along that axis is always found to be either $+\hbar/2$ or $-\hbar/2$, where
 $\hbar = h/2\pi = \qty{1.055e-34}{J.s}$ is the reduced Planck constant. Could this be the angular
 momentum of a small spinning ball? Model the electron, of mass $m_e = \qty{9.11e-31}{kg}$, as a
-uniform sphere of radius $R$ that spins about a diameter, with $I = \frac25 m_eR^2$ (Week~8 notes).
+uniform sphere of radius $R$ that spins about a diameter, with $I = \frac25 m_eR^2$ \textup{(10.33)}.
 Setting $I\omega = \hbar/2$ gives $\omega = 5\hbar/(4m_eR^2)$, and a point on its equator moves with
 the speed
 \[
@@ -500,9 +505,9 @@ about $170$ times the speed of light, $c = \qty{3.0e8}{m/s}$, which according to
 theory of relativity no body can reach. So the spin of the electron cannot be the rotation of a small
 ball. It is a quantum property with no classical picture, but it is a true angular momentum: it
 counts in the conservation of angular momentum like any other. (The rougher estimate
-$L \approx m_evR \approx \hbar$ gives $v \approx \hbar/(m_eR) = c/\alpha \approx 137\,c$, where
-$\alpha \approx 1/137$ is the \emph{fine-structure constant}; this is the number often quoted. With
-$I = \frac25 m_eR^2$ and $L = \hbar/2$ we found $5/(4\alpha) \approx 170$.)
+$L \approx m_evR \approx \hbar$ gives $v \approx \hbar/(m_eR) \approx 137\,c$ (137 is the inverse of
+the \emph{fine-structure constant}); this is the number often quoted. With $I = \frac25 m_eR^2$ and
+$L = \hbar/2$ we found $\frac54\times 137 \approx 170$ times $c$.)
 \end{aside}
 
 %----------------------------------------------------------------------
@@ -587,7 +592,7 @@ the velocity of each particle as those of the center of mass plus those relative
 with a star: $\vec{r}_i = \vec{r}\sub{cm} + \vec{r}_i^{\,*}$ and
 $\vec{v}_i = \vec{v}\sub{cm} + \vec{v}_i^{\,*}$. Measured from the center of mass, the center of mass is
 at the origin and at rest, so $\sum_i m_i\vec{r}_i^{\,*} = \vec{0}$ and
-$\sum_i m_i\vec{v}_i^{\,*} = \vec{0}$ (Week~7 notes). Then
+$\sum_i m_i\vec{v}_i^{\,*} = \vec{0}$ \textup{(9.27)}. Then
 \begin{align*}
   \vec{L} &= \sum_i m_i(\vec{r}\sub{cm} + \vec{r}_i^{\,*})\times(\vec{v}\sub{cm} + \vec{v}_i^{\,*}) \\
   &= M\vec{r}\sub{cm}\times\vec{v}\sub{cm} + \vec{r}\sub{cm}\times\sum_i m_i\vec{v}_i^{\,*}
@@ -607,11 +612,12 @@ of mass $M$ that moves with the center of mass; it depends on the point $O$. The
 to the center of mass; it does not depend on $O$ at all. The Earth's orbital angular momentum about
 the Sun is $M_Er^2(2\pi/\text{year}) \approx \qty{2.7e40}{kg.m^2/s}$ (with
 $M_E = \qty{5.97e24}{kg}$ and $r = \qty{1.50e11}{m}$); measured from the Sun it is constant, as we
-saw. Its spin angular momentum is $I\omega$, with $I = \qty{8.0e37}{kg.m^2}$ and
-$\omega = 2\pi/\text{day} = \qty{7.3e-5}{rad/s}$, about \qty{5.8e33}{kg.m^2/s}, more than four
-million times smaller. (The Earth is denser near its center than near its surface, so its $I$ is smaller than the
-$\frac25 M_ER_E^2 = \qty{9.7e37}{kg.m^2}$ of a uniform sphere of radius $R_E = \qty{6.37e6}{m}$.) If
-the center of mass is at rest, $\vec{v}\sub{cm} = \vec{0}$, then $\vec{L} = \vec{L}\sub{cm}$ about
+saw. Its spin angular momentum is $I\omega$, with $I \approx 0.33\,M_ER_E^2 = \qty{8.0e37}{kg.m^2}$
+(where $R_E = \qty{6.37e6}{m}$ is the radius of the Earth) and $\omega = \qty{7.29e-5}{rad/s}$ (one
+turn in \qty{23}{h}\,\qty{56}{min}; both from the Week~8 notes), about \qty{5.8e33}{kg.m^2/s}, more
+than four million times smaller. (The Earth is denser near its center than near its surface, so its
+$I$ is smaller than the $\frac25 M_ER_E^2 = \qty{9.7e37}{kg.m^2}$ of a uniform sphere.) If the center
+of mass is at rest, $\vec{v}\sub{cm} = \vec{0}$, then $\vec{L} = \vec{L}\sub{cm}$ about
 \emph{every} point: a body that spins about its fixed center of mass has the same angular momentum
 about all points.
 
@@ -627,8 +633,8 @@ result \eqref{eq:dLcm}.) To see this, write the external torque about $O$ as
 where $\vec{F}\sub{ext} = \sum_i\vec{F}_i\ext$ is the total external force and $\vec{\tau}\sub{cm}$ is
 the external torque about the center of mass. The time derivative of \eqref{eq:orbitspin} is
 $\vec{v}\sub{cm}\times M\vec{v}\sub{cm} + \vec{r}\sub{cm}\times M\vec{a}\sub{cm} +
-\dd\vec{L}\sub{cm}/\dd t$. The first term is zero, and $M\vec{a}\sub{cm} = \vec{F}\sub{ext}$ (Week~7
-notes), so \eqref{eq:dLdt-ext} becomes
+\dd\vec{L}\sub{cm}/\dd t$. The first term is zero, and $M\vec{a}\sub{cm} = \vec{F}\sub{ext}$
+\textup{(9.22)}, so \eqref{eq:dLdt-ext} becomes
 $\vec{r}\sub{cm}\times\vec{F}\sub{ext} + \dd\vec{L}\sub{cm}/\dd t = \vec{r}\sub{cm}\times\vec{F}\sub{ext}
 + \vec{\tau}\sub{cm}$, that is,
 \begin{keyresult}
@@ -678,10 +684,11 @@ the axis, and it gives the piece its tangential acceleration $r_i\alpha_z$.}\lab
 Now we can find the rotational form of Newton's second law for a rigid body that turns about a
 fixed axis, the $z$ axis. We apply Newton's second law to each small piece of the body. Piece $i$
 moves on a circle of radius $r_i$ (Figure~\ref{fig:pieces}), so its acceleration has a radial
-component, toward the axis, and a tangential component along the circle. With $v = r_i\omega_z$
-\textup{(4.21)}, the tangential component is $a_{i,\mathrm{tan}} = r_i\,\dd\omega_z/\dd t =
-r_i\alpha_z$ (compare \textup{(4.27)}). Let $\vec{F}_i$ be the net force on the piece, the sum of the
-external forces on it and the forces of the other pieces of the body, and split it into a radial
+component, toward the axis, and a tangential component along the circle. The component of its
+velocity along the circle, in the direction of increasing $\theta$, is $r_i\omega_z$
+(Section~10.3 of the Week~8 notes), so the tangential component of its acceleration is
+$a_{i,\mathrm{tan}} = r_i\,\dd\omega_z/\dd t = r_i\alpha_z$, as in \textup{(10.14)}. Let
+$\vec{F}_i$ be the net force on the piece, the sum of the external forces on it and the forces of the other pieces of the body, and split it into a radial
 component, a tangential component $F_{i,\mathrm{tan}}$ (positive in the direction of increasing
 $\theta$, counterclockwise) and a component along the axis. Newton's second law for the tangential
 component is
@@ -707,7 +714,7 @@ This is the rotational analogue of Newton's second law, $\sum F_x = ma_x$: the t
 of the force, the moment of inertia that of the mass, and the angular acceleration that of the
 acceleration. The larger the moment of inertia, the larger the torque needed for a given angular
 acceleration. In \eqref{eq:tauIalpha} the angular acceleration must be in \unit{rad/s^2}, since we
-used $a_{\mathrm{tan}} = r\alpha_z$. We could also have found \eqref{eq:tauIalpha} in one line from
+used $a\sub{tan} = r\alpha_z$. We could also have found \eqref{eq:tauIalpha} in one line from
 \eqref{eq:dLdt-ext}: its $z$ component, with $L_z = I\omega_z$ \eqref{eq:LzIomega} and a constant $I$,
 is $\dd L_z/\dd t = I\,\dd\omega_z/\dd t = I\alpha_z = \tau_{\mathrm{ext},z}$. Both ways assume a
 rigid body, whose $I$ does not change, and a fixed axis; in Section~\ref{sec:moving} we extend the
@@ -719,7 +726,8 @@ total torque about a point $O$ is
   \vec{\tau}\sub{grav} = \sum_i \vec{r}_i\times m_i\vec{g} = \Bigl(\sum_i m_i\vec{r}_i\Bigr)\times\vec{g}
   = \vec{r}\sub{cm}\times M\vec{g} ,
 \end{equation}
-the same as if the whole weight $M\vec{g}$ acted at the center of mass. (We used the fact that
+the same as if the whole weight $M\vec{g}$ acted at the center of mass, as for the potential energy
+\textup{(10.20)} of the Week~8 notes. (We used the fact that
 $\vec{g}$ is the same for all the pieces, as it is near the surface of the Earth.) So when we draw the
 forces on a rigid body, we draw its weight at its center of mass. In particular, gravity has no
 torque about an axis through the center of mass.
@@ -780,8 +788,8 @@ the arrows are drawn to scale for the numbers of Example~\ref{ex:windlass}.}\lab
 
 \begin{example}[The windlass, with torque]\exlabel{ex:windlass}
 \setlength{\parskip}{0.5em plus 0.1em}%
-In the Week~8 notes a bucket of mass $m$ hung from a rope wound around a windlass, a uniform solid
-cylinder of mass $M$ and radius $R$ that turns on a fixed horizontal axle (Figure~\ref{fig:pulley}),
+In the Week~8 notes (Example~10.6) a bucket of mass $m$ hung from a rope wound around a windlass,
+a uniform solid cylinder of mass $M$ and radius $R$ that turns on a fixed horizontal axle (Figure~\ref{fig:pulley}),
 and we found the acceleration of the bucket from the conservation of energy. Let us find it again,
 now from the torque, together with the tension and the force of the axle, for $M = \qty{4.0}{kg}$,
 $R = \qty{0.20}{m}$ and $m = \qty{2.0}{kg}$. The bucket is released from rest.
@@ -794,7 +802,7 @@ the tension, so
 For the windlass we take as positive the sense in which it turns as the bucket falls (clockwise in
 the figure). Its weight and the force of the axle act at the axle and have no torque about it. The
 tension acts at the rim, tangent to it, so its lever arm is $R$. With $I = \frac12 MR^2$ for a solid
-cylinder (Week~8 notes),
+cylinder (Table~10.3 of the Week~8 notes),
 \[
   TR = I\alpha = \tfrac12 MR^2\alpha .
 \]
@@ -812,7 +820,8 @@ Let us check the result. If the windlass were massless, $M \to 0$, we would find
 nothing would hold the bucket back, and it would fall freely. For a very heavy windlass, $M \gg m$,
 the acceleration goes to zero. And $T < mg$ always, as it must be for the bucket to accelerate
 downward. The first form of $a$ shows that the windlass acts as if it added the mass
-$I/R^2 = \frac12 M$ to the mass that the weight $mg$ has to accelerate.
+$I/R^2 = \frac12 M$ to the mass that the weight $mg$ has to accelerate (compare Example~10.7 of the
+Week~8 notes).
 
 The center of the windlass does not move, so the forces on it add up to zero: $n = Mg + T =
 \qty{39.2}{N} + \qty{9.8}{N} = \qty{49}{N}$. This is less than the total weight of the windlass and
@@ -913,12 +922,14 @@ with $g$ and is left behind.}\label{fig:rod}
 \begin{example}[A falling rod]
 \setlength{\parskip}{0.5em plus 0.1em}%
 A uniform rod of mass $M$ and length $L$ can turn about a horizontal axle through one of its ends.
-It is held horizontal and released (Figure~\ref{fig:rod}). Find its angular acceleration just after
-the release, and the acceleration of its free end.
+It is held horizontal and released (Figure~\ref{fig:rod}). (This is the stick of Example~10.10 of the
+Week~8 notes, which we followed with energy down to the vertical; now we look at the first instant.)
+Find its angular acceleration just after the release, and the acceleration of its free end.
 
 By \eqref{eq:taugrav}, the weight acts at the center of the rod, at the distance $L/2$ from the
 axle and perpendicular to the rod, so its torque about the axle is $MgL/2$. The axle force has no
-torque. The moment of inertia of a rod about one end is $I = \frac13 ML^2$ (Week~8 notes), so
+torque. The moment of inertia of a rod about one end is $I = \frac13 ML^2$ (Table~10.3 of the Week~8
+notes), so
 \[
   \alpha = \frac{\tau}{I} = \frac{MgL/2}{\frac13 ML^2} = \frac{3g}{2L} .
 \]
@@ -954,8 +965,8 @@ energy of rotation. Let us express this work through the torque. Suppose a force
 point $P$ of a rigid body that turns about a fixed axis, at the distance $r$ from the axis. When the
 body turns through a small angle $\dd\theta$, the point $P$ moves along its circle through the
 distance $\dd s = r\,\dd\theta$, in the tangential direction. Only the tangential component of the
-force does work on this displacement \textup{(7.22)}, $\dd W = F_{\mathrm{tan}}\,\dd s =
-F_{\mathrm{tan}}r\,\dd\theta$, and $rF_{\mathrm{tan}}$ is the torque $\tau_z$ of the force about the
+force does work on this displacement \textup{(7.22)}, $\dd W = F\sub{tan}\,\dd s =
+F\sub{tan}r\,\dd\theta$, and $rF\sub{tan}$ is the torque $\tau_z$ of the force about the
 axis. So
 \begin{equation}\label{eq:dWrot}
   \dd W = \tau_z\,\dd\theta ,
@@ -977,14 +988,14 @@ the chain rule,
 \]
 so the total work is
 \begin{equation}\label{eq:wke-rot}
-  W_{\mathrm{tot}} = \int_{\theta_1}^{\theta_2} I\omega_z\dv{\omega_z}{\theta}\,\dd\theta
+  W\sub{tot} = \int_{\theta_1}^{\theta_2} I\omega_z\dv{\omega_z}{\theta}\,\dd\theta
   = \int_{\omega_1}^{\omega_2} I\omega_z\,\dd\omega_z = \tfrac12 I\omega_2^2 - \tfrac12 I\omega_1^2 .
 \end{equation}
 This is the work--energy theorem \textup{(7.7)} for rotation about a fixed axis: the total work done
 by the external torques is equal to the change in the kinetic energy of rotation. The internal forces
-of a rigid body do no total work, because the distances between its pieces do not change, so only
-the external torques appear. (These are the steps of \textup{(7.19)}, with $\theta$ in place of $x$
-and $\omega_z$ in place of $v$.)
+of a rigid body do no total work (Section~10.5 of the Week~8 notes: each pair acts along the line
+joining two pieces whose distance does not change), so only the external torques appear. (These
+are the steps of \textup{(7.19)}, with $\theta$ in place of $x$ and $\omega_z$ in place of $v$.)
 
 Dividing \eqref{eq:dWrot} by $\dd t$ gives the \textbf{power} of a torque, the rate at which it does
 work:
@@ -1022,7 +1033,7 @@ line pairs a quantity or law of translation with its rotational analogue.}\label
 
 \begin{example}[Stopping a washing machine]
 \setlength{\parskip}{0.5em plus 0.1em}%
-In the Week~8 notes the drum of a washing machine, turning at \qty{1200}{rev/min}
+In the Week~8 notes (Example~10.2) the drum of a washing machine, turning at \qty{1200}{rev/min}
 ($\omega_{0z} = 40\pi~\unit{rad/s}$), stopped in \qty{20}{s} with the constant angular acceleration
 $\alpha_z = -2\pi~\unit{rad/s^2}$, after 200 turns ($400\pi~\text{rad}$). Suppose that the drum, with
 the wet clothes in it, has the moment of inertia $I = \qty{0.50}{kg.m^2}$ (about \qty{8}{kg}, nearly
@@ -1073,12 +1084,12 @@ translation plus a rotation, so we split the motion into the motion of the cente
 rotation about an axis through the center of mass, as in Section~\ref{sec:Lsystem}. We consider only motions in which the axis through
 the center of mass keeps its direction, as for a wheel rolling along a straight line.
 
-\emph{Kinetic energy.} In the Week~7 notes we split the kinetic energy of any system into the kinetic
-energy of its center of mass and the kinetic energy of the motion relative to the center of mass,
-$K = \frac12 Mv\sub{cm}^2 + \sum_i\frac12 m_i(v_i^*)^2$. For a rigid body that turns with angular
-velocity $\omega$ about an axis through its center of mass, each piece moves relative to the center
-of mass on a circle about that axis, with $v_i^* = r_i\omega$, where $r_i$ is its distance from the
-axis. So the last term is $\sum_i\frac12 m_ir_i^2\omega^2 = \frac12 I\sub{cm}\omega^2$, where
+\emph{Kinetic energy.} In the Week~7 notes, \textup{(9.29)}, we split the kinetic energy of any system
+into the kinetic energy of its center of mass and the kinetic energy of the motion relative to the
+center of mass, $K = \frac12 Mv\sub{cm}^2 + \frac12\sum_i m_i(v_i^{*})^2$. For a rigid body that turns
+with angular velocity $\omega$ about an axis through its center of mass, each piece moves relative to
+the center of mass on a circle about that axis, with $v_i^{*} = r_i\omega$, where $r_i$ is its
+distance from the axis. So the last term is $\frac12\sum_i m_ir_i^2\omega^2 = \frac12 I\sub{cm}\omega^2$, where
 $I\sub{cm}$ is the moment of inertia about that axis, and
 \begin{keyresult}
 \begin{equation}\label{eq:Kmoving}
@@ -1086,10 +1097,23 @@ $I\sub{cm}$ is the moment of inertia about that axis, and
 \end{equation}
 \end{keyresult}
 The kinetic energy of a rigid body is the kinetic energy of translation of its center of mass plus
-the kinetic energy of rotation about its center of mass. (We found the same split in the Week~8 notes
-for a body that turns about a fixed axis, from the parallel-axis theorem.) The angular velocity
-$\omega$ is the same whether we watch the body from the ground or from its center of mass: it is the
+the kinetic energy of rotation about its center of mass. (We found the same split, \textup{(10.37)},
+in the Week~8 notes for a body that turns about a fixed axis, from the parallel-axis theorem.) The
+angular velocity $\omega$ is the same whether we watch the body from the ground or from its center of mass: it is the
 rate at which any line drawn on the body turns.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://oyc.yale.edu/physics/phys-200/lecture-10}{\emph{Lecture~10 -- Rotations, Part~II:
+Parallel Axis Theorem}}\footnote{\url{https://oyc.yale.edu/physics/phys-200/lecture-10}} (Open Yale
+Courses, PHYS~200 \emph{Fundamentals of Physics~I}, Ramamurti Shankar, recorded 2006, about 75~min;
+an optional full lecture). The lecture between Lecture~9 of the Week~8 notes and Lecture~11 of
+Section~\ref{sec:torque}. Despite its title, only its first part is on the parallel-axis theorem
+\textup{(10.34)} of the Week~8 notes. Shankar then splits the kinetic energy of a body as
+in~\eqref{eq:Kmoving}, applies it to bodies that roll without slipping, works problems with the
+torque on a disk and with a pulley that turns and moves at the same time, and ends with the
+conservation of angular momentum and a spinning ballerina: this section and the next.
+\end{aside}
 
 %......................................................................
 \subsubsection*{Rolling without slipping}
@@ -1150,8 +1174,9 @@ it to $P$, and proportional to its distance from $P$.}\label{fig:rolling}
 A wheel of radius $R$ rolls along a level road. Relative to its center, which moves with the
 velocity $\vec{v}\sub{cm}$, every point of the rim moves on a circle with the speed $R\omega$.
 By the rule for relative velocities \textup{(4.33)}, the velocity of a point of the rim relative to
-the road is $\vec{v}\sub{cm}$ plus its velocity relative to the center
-(Figure~\ref{fig:rolling}). At the bottom, the point of the wheel that touches the road moves
+the road is $\vec{v}\sub{cm}$ plus its velocity relative to the center (this is the formula
+$\vec{v}_i = \vec{V} + \vec{\omega}\times(\vec{r}_i - \vec{R})$ of the Week~8 notes, Section~10.5,
+with the center as the reference point; Figure~\ref{fig:rolling}). At the bottom, the point of the wheel that touches the road moves
 backward relative to the center, with the speed $R\omega$, so its velocity relative to the road is
 $v\sub{cm} - R\omega$. If the wheel does not slip, this point is momentarily at rest on the
 road, and so
@@ -1166,14 +1191,15 @@ rolling without slipping}. The point at the top moves forward with $v\sub{cm} + 
 rest. This is why, in a photograph of a passing bicycle, the spokes near the top of a wheel are
 blurred while those near the bottom are sharp. At any instant, the rolling wheel moves as if it were
 turning about the contact point $P$ with the angular velocity $\omega$ (Figure~\ref{fig:rolling}c).
-This gives a second way to find the kinetic energy: by the parallel-axis theorem (Week~8 notes), the
-moment of inertia about $P$ is $I_P = I\sub{cm} + MR^2$, and
-$\frac12 I_P\omega^2 = \frac12 I\sub{cm}\omega^2 + \frac12 MR^2\omega^2
-= \frac12 I\sub{cm}\omega^2 + \frac12 Mv\sub{cm}^2$, the same as \eqref{eq:Kmoving}.
+This gives a second way to find the kinetic energy: by the parallel-axis theorem \textup{(10.34)} of
+the Week~8 notes, the moment of inertia about $P$ is $I_P = I\sub{cm} + MR^2$, and
+$\frac12 I_P\omega^2 = \frac12 MR^2\omega^2 + \frac12 I\sub{cm}\omega^2
+= \frac12 Mv\sub{cm}^2 + \frac12 I\sub{cm}\omega^2$, the same as \eqref{eq:Kmoving}.
 
 For a round body of radius $R$ it is convenient to write $I\sub{cm} = cMR^2$, where the number
 $c$ depends only on the shape: $c = 1$ for a hoop or a thin-walled pipe, $\frac23$ for a thin
-spherical shell, $\frac12$ for a solid cylinder and $\frac25$ for a solid sphere (Week~8 notes). For
+spherical shell, $\frac12$ for a solid cylinder and $\frac25$ for a solid sphere (Table~10.3 of the
+Week~8 notes). For
 a body that rolls without slipping, \eqref{eq:Kmoving} and \eqref{eq:rolling} give
 \begin{equation}\label{eq:Kroll}
   K = \tfrac12 Mv\sub{cm}^2 + \tfrac12 cMR^2\,\frac{v\sub{cm}^2}{R^2}
@@ -1186,7 +1212,7 @@ energy is energy of rotation. For a hoop it is half.
 \subsubsection*{The dynamics of rolling}
 
 For the motion of the center of mass we use Newton's second law for the whole body,
-$\sum\vec{F}\sub{ext} = M\vec{a}\sub{cm}$ (Week~7 notes). For the rotation we use
+$\sum\vec{F}\sub{ext} = M\vec{a}\sub{cm}$ \textup{(9.22)}. For the rotation we use
 \eqref{eq:dLcm}, with the torques about the center of mass. If the axis through the center of mass
 is an axis of symmetry of the body and keeps its direction, then $\vec{L}\sub{cm} =
 I\sub{cm}\vec{\omega}$ by \eqref{eq:LIomega}, and the component of \eqref{eq:dLcm} along the
@@ -1218,14 +1244,14 @@ About any other moving point we may \emph{not} use $\sum\tau_z = I\alpha_z$ in g
   % forces to scale for a solid cylinder (c = 1/2): n = Mg cos(theta), f_s = Mg sin(theta)/3
   \draw[force] (C) -- ++(0,-1.8) node[below]{$M\vec{g}$};
   \draw[force] (Pc) -- ($(Pc)+(62:1.589)$) node[right=1pt]{$\vec{n}$};
-  \draw[force] (Pc) -- ($(Pc)+(152:0.282)$) node[below left=0pt]{$\vec{f}_{\mathrm{s}}$};
+  \draw[force] (Pc) -- ($(Pc)+(152:0.282)$) node[below left=0pt]{$\vec{f}\sub{s}$};
   \draw[->,thick,fzvec] ($(C)+(160:1.15)$) arc (160:95:1.15);
   \node[fzvec] at ($(C)+(130:1.4)$) {$\alpha$};
   \draw[->,thick,fzaux] ($(C)+(62:1.45)+(-28:0.1)$) -- ++(-28:1.0) node[right]{$a\sub{cm}$};
 \end{tikzpicture}
 \caption{A round body rolls down an incline without slipping. Its weight acts at the center of mass
 and the normal force along the radius through the contact point, so neither has a torque about the
-center. Only the static friction force $\vec{f}_{\mathrm{s}}$, which points up the incline, has a
+center. Only the static friction force $\vec{f}\sub{s}$, which points up the incline, has a
 torque about the center, and it is this torque that makes the body turn faster and
 faster. The forces are drawn to scale for a solid cylinder.}\label{fig:incline}
 \end{figure}
@@ -1233,26 +1259,26 @@ faster. The forces are drawn to scale for a solid cylinder.}\label{fig:incline}
 \emph{Rolling down an incline.} A round body of mass $M$, radius $R$ and $I\sub{cm} = cMR^2$
 rolls without slipping down an incline that makes the angle $\theta$ with the horizontal
 (Figure~\ref{fig:incline}). Three forces act on it: its weight $M\vec{g}$ at the center of mass, the
-normal force $\vec{n}$ and the static friction force $\vec{f}_{\mathrm{s}}$, both at the contact point.
+normal force $\vec{n}$ and the static friction force $\vec{f}\sub{s}$, both at the contact point.
 We take the $x$ axis down the incline. Newton's second law for the center of mass gives, along and
 perpendicular to the incline,
 \begin{equation}\label{eq:incline-F}
-  Ma\sub{cm} = Mg\sin\theta - f_{\mathrm{s}} , \qquad n = Mg\cos\theta .
+  Ma\sub{cm} = Mg\sin\theta - f\sub{s} , \qquad n = Mg\cos\theta .
 \end{equation}
 For the rotation we take torques about the center of mass, as \eqref{eq:tau-cm} allows, with the
 sense in which the body turns as it rolls down as positive (clockwise in the figure). The weight
 acts at the center and the line of action of the normal force passes through it, so neither has a
 torque. The friction force acts at the distance $R$ from the center, perpendicular to the radius, so
 \[
-  f_{\mathrm{s}}R = I\sub{cm}\alpha = cMR^2\,\frac{a\sub{cm}}{R} , \qquad\Rightarrow\qquad
-  f_{\mathrm{s}} = cMa\sub{cm} ,
+  f\sub{s}R = I\sub{cm}\alpha = cMR^2\,\frac{a\sub{cm}}{R} , \qquad\Rightarrow\qquad
+  f\sub{s} = cMa\sub{cm} ,
 \]
 where we used the rolling condition \eqref{eq:rolling}. Putting this into \eqref{eq:incline-F},
 $Ma\sub{cm} = Mg\sin\theta - cMa\sub{cm}$, so
 \begin{keyresult}
 \begin{equation}\label{eq:incline-a}
   a\sub{cm} = \frac{g\sin\theta}{1 + I\sub{cm}/MR^2} = \frac{g\sin\theta}{1 + c} , \qquad
-  f_{\mathrm{s}} = \frac{c}{1 + c}\,Mg\sin\theta .
+  f\sub{s} = \frac{c}{1 + c}\,Mg\sin\theta .
 \end{equation}
 \end{keyresult}
 The mass and the radius have dropped out: only the shape, through the number $c$, decides how fast
@@ -1282,7 +1308,7 @@ speed there. The block slides without friction.}\label{tab:race}
 \end{table}
 
 The same result follows from energy. The static friction force acts at the contact point, which is
-momentarily at rest, so its power $\vec{f}_{\mathrm{s}}\cdot\vec{v}_P$ is zero: \emph{static friction
+momentarily at rest, so its power $\vec{f}\sub{s}\cdot\vec{v}_P$ is zero: \emph{static friction
 does no work on a body that rolls without slipping}. Neither does the normal force. So the mechanical
 energy is conserved, and after the body has descended a height $h$, by \eqref{eq:Kroll},
 \begin{equation}\label{eq:roll-v}
@@ -1296,13 +1322,13 @@ What, then, does the friction force do? It is the only force with a torque about
 without it the body would not start to turn at all. On a slope of perfectly smooth ice, a ball
 would slide down without rotating, with $a = g\sin\theta$. Friction slows the translation down and
 speeds the rotation up; it does no work, but it shares the work of gravity between the two. Static
-friction can do this only up to its largest value, $f_{\mathrm{s}} \leq \mu_{\mathrm{s}}n$
+friction can do this only up to its largest value, $f\sub{s} \leq \mu\sub{s}n$
 \textup{(6.25)}. With \eqref{eq:incline-F} and \eqref{eq:incline-a}, the body rolls without slipping
-only if $\frac{c}{1 + c}\,Mg\sin\theta \leq \mu_{\mathrm{s}}Mg\cos\theta$, that is,
+only if $\frac{c}{1 + c}\,Mg\sin\theta \leq \mu\sub{s}Mg\cos\theta$, that is,
 \begin{equation}\label{eq:noslip}
-  \tan\theta \leq \frac{1 + c}{c}\,\mu_{\mathrm{s}} .
+  \tan\theta \leq \frac{1 + c}{c}\,\mu\sub{s} .
 \end{equation}
-For a solid sphere this is $\tan\theta \leq 3.5\,\mu_{\mathrm{s}}$. On a steeper slope the body slips
+For a solid sphere this is $\tan\theta \leq 3.5\,\mu\sub{s}$. On a steeper slope the body slips
 as it rolls; kinetic friction then acts at a point that slides, it does negative work, and the
 mechanical energy is no longer conserved.
 
@@ -1431,11 +1457,24 @@ springs back (Figure~\ref{fig:yoyo}b). The push of the floor therefore acts slig
 below the center, and its torque about the center opposes the rotation. This torque slows the
 rotation down. To keep $v\sub{cm} = R\omega$ the floor must then also push back on the ball along
 the surface, and this backward push slows the translation down. The net effect is that of a small
-backward force, about $\mu_{\mathrm{r}}n$, where $\mu_{\mathrm{r}}$ is the \textbf{coefficient of
+backward force, about $\mu\sub{r}n$, where $\mu\sub{r}$ is the \textbf{coefficient of
 rolling friction}. It is small, about $0.01$ for car tires on a road and about $0.001$ for the
 steel wheels of a train on steel rails, much smaller than the coefficients of kinetic friction for
 sliding. This is why the wheel is such a good invention. A tire with too little air deforms more and
 has a larger rolling friction, which is why it wastes fuel.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://www.youtube.com/watch?v=b-HZ1SZPaQw}{\emph{Torque: Crash Course Physics
+\#12}}\footnote{\url{https://www.youtube.com/watch?v=b-HZ1SZPaQw}} (CrashCourse, \emph{Crash Course
+Physics}, Shini Somara, 2016, about 8~min). The episode after the one on rotational motion of
+Week~8, and a short review of this chapter so far. It starts with a race down a ramp between a box,
+a marble and a ring, and to explain who wins it brings in the torque, which depends on the force,
+on how far from the axis it acts and on the angle between them, as in~\eqref{eq:taumag}, and the
+moment of inertia. The box, which slides, wins, then the marble, then the ring, as in
+Table~\ref{tab:race}. It ends with angular momentum and its conservation, the subject of the next
+section.
+\end{aside}
 
 %----------------------------------------------------------------------
 \subsection{Conservation of angular momentum}\label{sec:conservation}
@@ -1557,8 +1596,10 @@ not matter), and the putty is a particle at the distance $d$:
 \end{gather*}
 The kinetic energy before is $\frac12 mv^2 = \qty{36}{J}$, and after it is
 $\frac12(\frac13 Md^2 + md^2)\,\omega^2 = \frac12(\qty{4.46}{kg.m^2})(\qty{1.21}{rad/s})^2 =
-\qty{3.3}{J}$. Over \qty{90}{\%} of the kinetic energy has turned into internal energy, as in any
-collision in which the bodies stick together (Week~7 notes).
+\qty{3.3}{J}$. Over \qty{90}{\%} of the kinetic energy has turned into internal energy. As in the
+ballistic pendulum of the Week~7 notes (Example~9.8), where $K'/K = m/(m + M)$, the loss is large
+because the putty is much lighter than what it sticks to: here
+$K'/K = md^2/(\frac13 Md^2 + md^2) = m/(\frac13 M + m) = 0.09$.
 
 Notice that the momentum is \emph{not} conserved: just after the collision the momentum of the
 system is $(M\frac{d}{2} + md)\,\omega = \qty{8.7}{kg.m/s}$, more than the \qty{6.0}{kg.m/s} that the
@@ -1573,7 +1614,7 @@ it is the ``sweet spot'', where a hit does not sting the hands.)
 The conservation of angular momentum is a vector law, and this leads to a surprising experiment.
 The student of Example~\ref{ex:stool} sits at rest on the stool, holding a bicycle wheel above her
 head with its axle vertical. The wheel spins, with an angular momentum of
-$L_0 = I_{\mathrm{w}}\omega_{\mathrm{w}} = (\qty{0.12}{kg.m^2})(\qty{20}{rad/s}) = \qty{2.4}{kg.m^2/s}$
+$L_0 = I\sub{w}\omega\sub{w} = (\qty{0.12}{kg.m^2})(\qty{20}{rad/s}) = \qty{2.4}{kg.m^2/s}$
 pointing up. Now she turns the wheel upside down, so that its angular momentum points down. No
 external torque acts about the vertical axis, so the vertical component of the total angular
 momentum must stay $+\qty{2.4}{kg.m^2/s}$. The wheel now contributes $-\qty{2.4}{kg.m^2/s}$, so the
@@ -1710,10 +1751,14 @@ control the orientation of ships, aircraft and spacecraft.
   torque.
 \item \href{https://oyc.yale.edu/physics/phys-200/lecture-11}{\emph{Lecture~11 -- Torque}} (Open Yale
   Courses, Ramamurti Shankar; optional full lecture): Sections~\ref{sec:torque}, \ref{sec:tauIalpha}
-  and~\ref{sec:gyro}, torque, $\tau = I\alpha$ and the gyroscope.
+  and~\ref{sec:gyro}, torque, bodies at rest and the gyroscope.
 \item \href{https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g}{\emph{Falling
   Faster than $g$}} (Harvard Natural Sciences Lecture Demonstrations, demonstration page):
   Section~\ref{sec:tauIalpha}, a falling board whose end falls faster than $g$.
+\item \href{https://oyc.yale.edu/physics/phys-200/lecture-10}{\emph{Lecture~10 -- Rotations, Part~II:
+  Parallel Axis Theorem}} (Open Yale Courses, Ramamurti Shankar; optional full lecture):
+  Sections~\ref{sec:moving} and~\ref{sec:conservation}, rolling and the conservation of angular
+  momentum.
 \item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/36-1/}{\emph{36.2
   Worked Example -- Wheel Rolling Without Slipping Down Inclined Plane}} (MIT OpenCourseWare,
   8.01SC; with energy in
@@ -1722,6 +1767,9 @@ control the orientation of ships, aircraft and spacecraft.
 \item \href{https://sciencedemonstrations.fas.harvard.edu/presentations/rolling-down-incline}{\emph{Rolling
   Down an Incline}} (Harvard Natural Sciences Lecture Demonstrations, demonstration page):
   Section~\ref{sec:moving}, the race of Table~\ref{tab:race}.
+\item \href{https://www.youtube.com/watch?v=b-HZ1SZPaQw}{\emph{Torque: Crash Course Physics \#12}}
+  (CrashCourse): Sections~\ref{sec:torque}--\ref{sec:moving}, a quick review of torque, the moment
+  of inertia and a race down a ramp.
 \item \href{https://plus.nasa.gov/video/stemonstrations-moment-of-inertia/}{\emph{STEMonstrations:
   Moment of Inertia}} (NASA): Section~\ref{sec:conservation}, a spinning astronaut.
 \end{itemize}

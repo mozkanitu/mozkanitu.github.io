@@ -892,8 +892,8 @@ only the hydrogen atom that moves.
 
 \begin{aside}
 \textbf{Video:}
-\href{https://oyc.yale.edu/node/1557}{\emph{Lecture~8 -- Dynamics of a Multiple-Body System and Law
-of Conservation of Momentum}}\footnote{\url{https://oyc.yale.edu/node/1557}} (Open Yale Courses,
+\href{https://oyc.yale.edu/physics/phys-200/lecture-8}{\emph{Lecture~8 -- Dynamics of a Multiple-Body System and Law
+of Conservation of Momentum}}\footnote{\url{https://oyc.yale.edu/physics/phys-200/lecture-8}} (Open Yale Courses,
 PHYS~200 \emph{Fundamentals of Physics~I}, Ramamurti Shankar, recorded 2006, about 70~min; an
 optional full lecture). Shankar starts, as we did, from two bodies and their center of mass, then
 derives the conservation of momentum and works through examples, and goes on to the rocket
@@ -1486,12 +1486,12 @@ so the velocity of the rocket at time $t$ is
 \end{keyresult}
 This is the \textbf{Tsiolkovsky rocket equation}. The speed that a rocket gains depends only on the
 speed of its exhaust and on the ratio of its initial and final masses, not on how quickly the fuel is
-burned. If the rocket burns its fuel at a constant rate $\alpha$, so that $\dd m/\dd t = -\alpha$, its mass
-is $m(t) = m_0 - \alpha t$, and its velocity is
-\begin{equation}\label{eq:rocket-alpha}
-  v(t) = v_0 + u\,\ln\Bigl(\frac{m_0}{m_0 - \alpha t}\Bigr) .
+burned. If the rocket burns its fuel at a constant rate $b$, so that $\dd m/\dd t = -b$, its mass
+is $m(t) = m_0 - bt$, and its velocity is
+\begin{equation}\label{eq:rocket-b}
+  v(t) = v_0 + u\,\ln\Bigl(\frac{m_0}{m_0 - bt}\Bigr) .
 \end{equation}
-The thrust $u\alpha$ is then constant, but the acceleration $u\alpha/m(t)$ grows as the rocket gets
+The thrust $ub$ is then constant, but the acceleration $ub/m(t)$ grows as the rocket gets
 lighter.
 
 The logarithm grows slowly, and this makes space travel hard. To reach a speed equal to the exhaust
@@ -1531,15 +1531,15 @@ and it burns fuel at a constant rate equal to 1.0\% of its initial mass $m_0$ pe
 burned 80\% of its initial mass. It rises vertically; we take $g$ as constant and neglect air
 resistance. (a) What is its acceleration at the start? (b) What is its speed when the fuel runs out?
 
-(a) The rocket burns fuel at the rate $\alpha = (0.010\ \unit{s^{-1}})\,m_0$, so its thrust is
+(a) The rocket burns fuel at the rate $b = (0.010\ \unit{s^{-1}})\,m_0$, so its thrust is
 \[
-  u\alpha = (\qty{3000}{m/s})(0.010\ \unit{s^{-1}})\,m_0 = (\qty{30}{m/s^2})\,m_0 ,
+  ub = (\qty{3000}{m/s})(0.010\ \unit{s^{-1}})\,m_0 = (\qty{30}{m/s^2})\,m_0 ,
 \]
 and at the start \eqref{eq:rocket-eq}, with $F = -m_0 g$, gives the acceleration
-$a_0 = u\alpha/m_0 - g = \qty{30}{m/s^2} - \qty{9.8}{m/s^2} = \qty{20}{m/s^2}$. A rocket can leave
+$a_0 = ub/m_0 - g = \qty{30}{m/s^2} - \qty{9.8}{m/s^2} = \qty{20}{m/s^2}$. A rocket can leave
 the pad only if its thrust is larger than its weight.
 
-(b) The fuel runs out at $t = 0.80\,m_0/\alpha = \qty{80}{s}$, when $m = 0.20\,m_0$ and $m_0/m = 5$. By
+(b) The fuel runs out at $t = 0.80\,m_0/b = \qty{80}{s}$, when $m = 0.20\,m_0$ and $m_0/m = 5$. By
 \eqref{eq:rocket-g}, with $v_0 = 0$,
 \[
   v = (\qty{3000}{m/s})\ln 5 - (\qty{9.8}{m/s^2})(\qty{80}{s})
@@ -1563,7 +1563,7 @@ their empty tanks and engines on the way.
 \item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/17-6-velocity-and-acceleration-of-the-center-of-mass/}{\emph{17.6
   Velocity and Acceleration of the Center of Mass}} (MIT OpenCourseWare, 8.01SC):
   Section~\ref{sec:cm}, the motion of the center of mass.
-\item \href{https://oyc.yale.edu/node/1557}{\emph{Lecture~8 -- Dynamics of a Multiple-Body System and
+\item \href{https://oyc.yale.edu/physics/phys-200/lecture-8}{\emph{Lecture~8 -- Dynamics of a Multiple-Body System and
   Law of Conservation of Momentum}} (Open Yale Courses, Ramamurti Shankar; optional full lecture):
   Sections~\ref{sec:systems}--\ref{sec:rocket}, systems of bodies, momentum, collisions and rockets.
 \item \href{https://www.youtube.com/watch?v=Y-QOfc2XqOk}{\emph{Collisions: Crash Course Physics
