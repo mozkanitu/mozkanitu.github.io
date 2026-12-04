@@ -1,0 +1,1571 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fiz101notes}
+\usepackage{needspace}
+\usepackage{placeins}
+\noteweek{8}{Rotation of rigid bodies}
+
+% Figure styles used in this week (the body, piece and axis styles are those of the handout
+% "Integrals for mass and moment of inertia").
+\tikzset{
+  force/.style={->,very thick,fzcomp},
+  velo/.style={->,very thick,fzvec},
+  accel/.style={->,very thick,fzaux},
+  angvel/.style={->,line width=1.6pt,fzboard},
+  body/.style={fill=fzvec!18},
+  outline/.style={draw=fzvec!70!black},
+  piece/.style={fill=fzcomp!80},
+  rotaxis/.style={fzaux,thick,dash pattern=on 5pt off 2pt on 1pt off 2pt},
+  dim/.style={<->,fzgray!90!black},
+  lab/.style={fzgray!60!black},
+  tag/.style={fill=white,fill opacity=0.8,text opacity=1,inner sep=1pt,rounded corners=1pt},
+}
+% A curved arrow around a vertical axis of rotation, centered at the point #1.
+\newcommand{\rotarrow}[1]{\draw[->,fzaux,thick] ($#1+(200:0.34 and 0.11)$)
+  arc[start angle=200,end angle=490,x radius=0.34,y radius=0.11];}
+% A label for an example box (its number is the box's own counter, also when the box breaks).
+\makeatletter
+\newcommand{\exlabel}[1]{\protected@edef\@currentlabel{\thetcbcounter}\label{#1}}
+\makeatother
+% An axis perpendicular to the page, pointing out of it, at the point #1.
+\newcommand{\outaxis}[1]{\draw[fzaux,thick,fill=white] #1 circle (0.13); \fill[fzaux] #1 circle (0.035);}
+
+\begin{document}
+\makenotetitle
+
+%======================================================================
+\setcounter{section}{9}
+\section{Rotation of rigid bodies}\label{sec:rotation}
+
+Until now we have treated every body as a particle, a point with a mass. In the Week~7 notes we saw
+why this works so well: however complicated a body, or a system of bodies, may be, its center of
+mass moves like a single particle on which all the external forces act. But the center of mass does
+not tell the whole story. A wheel can turn on its axle while its center stays where it is; a stick
+thrown through the air spins as it flies (Figure~\ref{fig:toss}); the Earth turns once a day about
+its axis while it goes around the Sun. In this chapter we begin to study this second kind of
+motion, \emph{rotation}, for the simplest kind of extended body, the rigid body.
+
+A \textbf{rigid body} is a body that keeps its shape and size: a system of particles in which the
+distance between any two particles $i$ and $j$ never changes,
+\begin{equation}\label{eq:rigid}
+  |\vec{r}_i - \vec{r}_j| = \text{constant} .
+\end{equation}
+No real body is perfectly rigid: a wheel, a bone or a steel beam stretches and bends a little under
+the forces on it. But in many problems these deformations are so small that we can neglect them,
+just as we neglect the size of a body when we treat it as a particle. A rigid body is an
+idealization of the same kind.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[fzgray!12] (-0.9,-0.95) rectangle (8.9,-0.75);
+  \draw[fzgray] (-0.9,-0.75) -- (8.9,-0.75);
+  \draw[densely dashed,fzaux,thick] plot[domain=0:8,samples=60] (\x,{2.5*(1-((\x-4)/4)^2)});
+  \foreach \x/\a in {0/25,2/75,4/125,6/175,8/225} {
+    \pgfmathsetmacro{\y}{2.5*(1-((\x-4)/4)^2)}
+    \begin{scope}[shift={(\x,\y)},rotate=\a]
+      \draw[line width=5pt,fzvec,line cap=round] (-0.72,0) -- (0.72,0);
+      \draw[line width=5pt,fzcomp,line cap=round] (0.5,0) -- (0.72,0);
+      \filldraw[fill=white,draw=black] (0,0) circle (1.6pt);
+    \end{scope}}
+\end{tikzpicture}
+\caption{A stick thrown through the air, shown at equal intervals of time (one end is colored, so
+that we can follow how it turns). Its center of mass, the small circle, follows a parabola, as a
+thrown particle would. At the same time the stick turns about its center of mass, here through
+equal angles in equal times.}\label{fig:toss}
+\end{figure}
+
+How can a rigid body move? To give the position of a particle we need three numbers, its
+coordinates. A rigid body needs six: three for the position of one of its points, say its center
+of mass, and three angles for its orientation, that is, for how it is turned. Its motion, too, is
+made of two simple parts. The \textbf{Mozzi--Chasles theorem}, in the simple form that we need,
+says that any motion of a rigid body is a \emph{translation}, in which the whole body moves along with one of its points (we usually
+choose the center of mass), combined with a \emph{rotation} about an axis through that point. At
+every instant, the velocity of each point of the body is the velocity of the chosen point plus the
+velocity that it would have if the body were only rotating about an axis through that point. In
+Figure~\ref{fig:toss} the center of mass of the stick moves along a parabola, exactly as a thrown
+particle would, and meanwhile the stick turns about its center of mass.
+
+\begin{aside}
+\textbf{Mozzi and Chasles.} The Italian mathematician Giulio Mozzi showed in 1763 that, at any
+instant, the velocities of the points of a rigid body are those of a rotation about some axis
+combined with a sliding along the same axis, like the motion of a screw in its nut. The French
+geometer Michel Chasles proved the corresponding result for finite displacements in 1830: any change
+of position of a rigid body can be produced by a turn about a suitable line and a slide along it.
+The form that we use, translation of one point plus rotation about an axis through it, is a simpler
+consequence of the same ideas.
+\end{aside}
+
+In this chapter we study the simplest case: rotation about a \emph{fixed} axis, as for a wheel on a
+fixed axle, a door on its hinges or the drum of a washing machine. Then a single number, the angle
+through which the body has turned, tells us where every point of the body is. We describe this
+rotation (Sections~\ref{sec:angvel}--\ref{sec:linang}), find the kinetic energy of a rotating body
+and the new quantity that it brings in, the moment of inertia (Section~\ref{sec:Kr}), use the
+conservation of energy for bodies that rotate (Section~\ref{sec:econs}), and learn how to calculate
+moments of inertia (Sections~\ref{sec:calcI} and~\ref{sec:parallel}). What makes a body start or stop
+rotating, torque and angular momentum, and bodies that roll, rotating and moving forward at the
+same time, are the subjects of the Week~9 notes. Throughout this chapter we take
+$g = \qty{9.8}{m/s^2}$.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://oyc.yale.edu/node/1558}{\emph{Lecture~9 -- Rotations, Part~I: Dynamics of Rigid
+Bodies}}\footnote{\url{https://oyc.yale.edu/node/1558}} (Open Yale Courses, PHYS~200
+\emph{Fundamentals of Physics~I}, Ramamurti Shankar, recorded 2006, about 75~min; an optional full
+lecture). Shankar covers rigid bodies and why their motion is a translation plus a rotation,
+angular velocity and angular acceleration, the moment of inertia and the kinetic energy of rotation,
+and he ends with the parallel-axis theorem: a second, more conversational pass through
+the whole chapter. What he says about torque and angular momentum belongs to the Week~9 notes.
+\end{aside}
+
+%----------------------------------------------------------------------
+\subsection{Angular velocity and angular acceleration}\label{sec:angvel}
+
+To describe the rotation of a rigid body about a fixed axis, we choose the axis as the $z$ axis of
+our coordinate system, with the origin $O$ on the axis (Figure~\ref{fig:cyl}). The points of the
+body that lie on the axis do not move. Take any other point $P$ of the body. Its distances from two
+fixed points $A$ and $B$ of the axis cannot change, because the body is rigid (if the body does not
+reach the axis, as for a ring, imagine $A$ and $B$ fixed to it by a light rigid frame). These two
+distances fix both the height $z$ of $P$ and its distance $r_\perp$ from the
+axis.\footnote{The squares of the two distances are $r_\perp^2 + (z - z_A)^2$ and
+$r_\perp^2 + (z - z_B)^2$, where $z_A$ and $z_B$ are the heights of $A$ and $B$. Their difference,
+$(z_B - z_A)(2z - z_A - z_B)$, depends on $z$ alone, so $z$ cannot change, and then neither can
+$r_\perp$.} So as the body turns, $P$ moves on a circle of radius $r_\perp$, in the plane at the
+height $z$, perpendicular to the axis, with its center on the axis. It is natural, then, to give the
+position of $P$ in \emph{cylindrical coordinates}:
+\begin{equation}\label{eq:cyl}
+  \vec{r} = r_\perp\cos\theta\,\ihat + r_\perp\sin\theta\,\jhat + z\,\khat ,
+\end{equation}
+where $\theta$ is the angle between the $x$ axis and the line from the axis to $P$, drawn
+perpendicular to the axis. As the body turns, $r_\perp$ and $z$ stay the same and only $\theta$
+changes.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}[x={(-0.68cm,-0.48cm)},y={(1cm,0cm)},z={(0cm,1cm)},>=Stealth,font=\small]
+  \def\rp{2.3}\def\h{2.5}\def\th{55}
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at ({\rp*cos(\th)},{\rp*sin(\th)},\h);
+  \coordinate (Q) at ({\rp*cos(\th)},{\rp*sin(\th)},0);
+  \coordinate (C) at (0,0,\h);
+  \draw[->,fzgray] (O) -- (3.3,0,0) node[below left=-2pt]{$x$};
+  \draw[->,fzgray] (O) -- (0,3.5,0) node[right]{$y$};
+  \draw[rotaxis] (0,0,-0.5) -- (0,0,4.6);
+  \node[fzaux,above] at (0,0,4.6) {$z$};
+  % the circle of P, and the direction of rotation
+  \draw[densely dashed,fzgray!90!black] plot[domain=0:360,samples=90,variable=\t]
+    ({\rp*cos(\t)},{\rp*sin(\t)},\h);
+  \draw[->,thick,fzaux] plot[domain=150:205,samples=20,variable=\t] ({\rp*cos(\t)},{\rp*sin(\t)},\h);
+  % construction lines: the projection of P on the xy plane, and the angle theta
+  \draw[densely dotted] (P) -- (Q);
+  \draw[fzcomp!70] (O) -- (Q);
+  \draw[fzgray!80!black] plot[domain=0:\th,samples=20,variable=\t] ({1.0*cos(\t)},{1.0*sin(\t)},0);
+  \node at ({1.4*cos(\th/2)},{1.4*sin(\th/2)},0) {$\theta$};
+  \draw[thick,fzcomp] (C) -- (P) node[pos=0.5,above]{$r_\perp$};
+  % position vector and the angle phi
+  \pgfmathsetmacro{\ph}{atan(\rp/\h)}
+  \draw[fzgray!80!black] plot[domain=0:\ph,samples=20,variable=\a]
+    ({1.2*sin(\a)*cos(\th)},{1.2*sin(\a)*sin(\th)},{1.2*cos(\a)});
+  \node at ({1.5*sin(\ph/2)*cos(\th)},{1.5*sin(\ph/2)*sin(\th)},{1.5*cos(\ph/2)}) {$\phi$};
+  \draw[->,very thick] (O) -- (P) node[pos=0.4,right]{$\vec{r}$};
+  % velocity and angular velocity
+  \draw[velo] (P) -- ++({-1.3*sin(\th)},{1.3*cos(\th)},0) node[above]{$\vec{v}$};
+  \draw[angvel] (0,0,3.05) -- (0,0,4.2) node[left]{$\vec{\omega}$};
+  \fill (P) circle (1.8pt) node[below right=-1pt]{$P$};
+  \fill (O) circle (1.2pt) node[left]{$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\caption{A rigid body rotates about the fixed $z$ axis. A point $P$ of the body moves on a circle of
+radius $r_\perp$ (dashed) at a fixed height $z$, so only its angle $\theta$ changes. Its velocity
+$\vec{v}$ is tangent to the circle. The angular velocity vector $\vec{\omega}$ lies along the axis;
+$\phi$ is the angle between $\vec{\omega}$ and the position vector $\vec{r}$ of $P$, and
+$r\sin\phi = r_\perp$. The dotted line drops from $P$ to the $xy$ plane, where the angle $\theta$ is
+measured from the $x$ axis.}\label{fig:cyl}
+\end{minipage}
+\end{figure}
+
+\paragraph{Angular position.} We measure the angle $\theta$ in \textbf{radians}. If a point at the
+distance $r_\perp$ from the axis moves along its circle through an arc of length $s$
+(Figure~\ref{fig:rad}a), the angle, in radians, through which it has turned is
+\begin{equation}\label{eq:rad}
+  \theta = \frac{s}{r_\perp} \qquad (\theta\ \text{in radians}).
+\end{equation}
+One full turn is an arc of length $2\pi r_\perp$, so
+$1~\text{revolution} = 2\pi~\text{rad} = \ang{360}$, and $\qty{1}{rad} = \ang{360}/2\pi \approx
+\ang{57.3}$. An angle in radians is the ratio of two lengths, so it is a pure number, without
+dimensions; we write ``rad'' only as a reminder of how the angle is measured. We take $\theta$ to be
+positive in the counterclockwise direction as seen from the $+z$ axis, looking down toward the
+origin. The angles $\theta$ and $\theta + 2\pi$ describe the same position of the body, but we do
+not reset $\theta$ to zero after each full turn: after two turns, $\theta = 4\pi$. Like the coordinate $x$ of a particle on a line, $\theta$ keeps track of how far the
+body has gone.
+
+Every point of the body has its own angle $\theta_i$, but these angles all change together. For two
+points $i$ and $j$, equation~\eqref{eq:cyl} gives
+\begin{equation}\label{eq:dist}
+  |\vec{r}_i - \vec{r}_j|^2 = r_{i\perp}^2 + r_{j\perp}^2 - 2r_{i\perp}r_{j\perp}\cos(\theta_i - \theta_j)
+  + (z_i - z_j)^2 ,
+\end{equation}
+where we used $\cos\theta_i\cos\theta_j + \sin\theta_i\sin\theta_j = \cos(\theta_i - \theta_j)$.
+Everything on the right is constant except, possibly, the difference $\theta_i - \theta_j$; and
+rigidity~\eqref{eq:rigid} says that the left side is constant too. So $\cos(\theta_i - \theta_j)$
+is constant, and $\theta_i - \theta_j$ cannot change (for points off the axis; a continuous motion
+cannot jump from $\theta_i - \theta_j$ to $-(\theta_i - \theta_j)$): when one point of the body turns through an angle $\Delta\theta$, every point does. This is
+why we can describe the rotation of the whole body by a single angle $\theta$: the angle between the
+$x$ axis and a line drawn on the body, perpendicular to the axis (Figure~\ref{fig:rad}a).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
+  \def\R{1.75}\def\th{50}
+  \path[body] (0,0) circle (\R);
+  \draw[outline] (0,0) circle (\R);
+  \draw[->,lab] (-0.3,0) -- (2.4,0) node[right]{$x$};
+  \draw[->,lab] (0,-0.3) -- (0,2.3) node[above]{$y$};
+  \draw[very thick,fzboard] (0,0) -- (\th:\R) node[above right=-2pt]{$P$};
+  \draw[ultra thick,fzcomp] (0:\R) arc[start angle=0,end angle=\th,radius=\R];
+  \node[fzcomp,right] at ({\th/2}:\R) {$s$};
+  \draw (0:0.55) arc[start angle=0,end angle=\th,radius=0.55];
+  \node at ({\th/2}:0.8) {$\theta$};
+  \node[below,tag] at (0.95,-0.05) {$r_\perp$};
+  \draw[->,thick,fzaux] (140:1.25) arc[start angle=140,end angle=200,radius=1.25];
+  \outaxis{(0,0)}
+  \node (b) at (0,-2.25) {(a)};
+\end{tikzpicture}\hspace{8mm}%
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
+  \draw[rotaxis] (0,-0.95) -- (0,-0.45);
+  \path[body] (0,0) ellipse (1.3 and 0.42);
+  \draw[outline] (0,0) ellipse (1.3 and 0.42);
+  \draw[->,thick,fzaux] (-1.0,-0.27) arc[start angle=220,end angle=320,x radius=1.3,y radius=0.42];
+  \draw[rotaxis] (0,0) -- (0,0.55);
+  \draw[angvel] (0,0.55) -- (0,1.75) node[right]{$\vec{\omega}$};
+  \node[align=center,font=\footnotesize] at (0,-1.5) {counterclockwise\\ seen from above};
+  \node (b) at (0,-2.25) {(b)};
+\end{tikzpicture}\hspace{6mm}%
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
+  \draw[angvel] (0,-0.5) -- (0,-1.75) node[right]{$\vec{\omega}$};
+  \path[body] (0,0) ellipse (1.3 and 0.42);
+  \draw[outline] (0,0) ellipse (1.3 and 0.42);
+  \draw[<-,thick,fzaux] (-1.0,-0.27) arc[start angle=220,end angle=320,x radius=1.3,y radius=0.42];
+  \draw[rotaxis] (0,0) -- (0,1.3);
+  \node[align=center,font=\footnotesize] at (0,1.65) {clockwise\\ seen from above};
+  \node (b) at (0,-2.25) {(c)};
+\end{tikzpicture}
+\caption{(a) A body turns about an axis perpendicular to the page (the circle with a dot: the axis
+points out of the page, toward us). Its angular position $\theta$ is the angle between the $x$ axis
+and a line drawn on the body; a point at the distance $r_\perp$ from the axis has moved along the arc
+$s = r_\perp\theta$. The blue arrow shows the positive, counterclockwise direction. (b), (c) The
+right-hand rule: curl the fingers of your right hand in the direction of rotation; your thumb
+points along $\vec{\omega}$.}\label{fig:rad}
+\end{figure}
+
+\paragraph{Angular velocity.} The rate at which this angle changes is the angular velocity. If the
+body turns through the angle $\Delta\theta = \theta_2 - \theta_1$ during the time
+$\Delta t = t_2 - t_1$, its \textbf{average angular velocity} is $\omega_{\mathrm{av},z} =
+\Delta\theta/\Delta t$, and its \textbf{instantaneous angular velocity} is the limit of this ratio
+as $\Delta t \to 0$:
+\begin{keyresult}
+\begin{equation}\label{eq:omega}
+  \omega_z = \lim_{\Delta t\to 0}\frac{\Delta\theta}{\Delta t} = \dv{\theta}{t} .
+\end{equation}
+\end{keyresult}
+The subscript $z$ reminds us that the body rotates about the $z$ axis: like the velocity $v_x$ of a
+particle on the $x$ axis, $\omega_z$ is positive when $\theta$ increases (counterclockwise rotation
+as seen from $+z$) and negative when $\theta$ decreases. Its magnitude, $\omega = |\omega_z|$, is the
+\textbf{angular speed}. The SI unit of angular velocity is \unit{rad/s}, often written simply as
+\unit{s^{-1}}. Engines and washing machines are rated in revolutions per minute:
+$\qty{1}{rev/min} = 2\pi~\text{rad}/\qty{60}{s} \approx \qty{0.105}{rad/s}$. For a body that turns
+at a constant rate, once in a time $T$, $\omega = 2\pi/T$, as in~\textup{(4.20)}. Since every point
+of a rigid body turns through the same angle in the same time, \emph{every point of a rigid body
+has the same angular velocity}.
+
+To find the velocity of the point $P$, we differentiate~\eqref{eq:cyl} with respect to time,
+keeping in mind that $r_\perp$ and $z$ are constant and that $\dd\theta/\dd t = \omega_z$:
+\begin{equation}\label{eq:v-cyl}
+  \vec{v} = \dv{\vec{r}}{t} = -r_\perp\omega_z\sin\theta\,\ihat + r_\perp\omega_z\cos\theta\,\jhat .
+\end{equation}
+This velocity lies in the plane of the circle and is perpendicular to the radius: it is tangent to
+the circle, with the speed $v = r_\perp|\omega_z|$, as in uniform circular motion \textup{(4.21)}; but
+now $\omega_z$ may change with time.
+
+\paragraph{The angular velocity vector.} The velocity \eqref{eq:v-cyl} can be written in a compact
+and useful form. We define the \textbf{angular velocity vector} as the vector along the axis of
+rotation whose $z$ component is $\omega_z$:
+\begin{equation}\label{eq:omega-vec}
+  \vec{\omega} = \omega_z\,\khat = \dv{\theta}{t}\,\khat .
+\end{equation}
+Then the velocity of every point of the body is
+\begin{keyresult}
+\begin{equation}\label{eq:v-wxr}
+  \vec{v} = \vec{\omega}\times\vec{r} .
+\end{equation}
+\end{keyresult}
+To check this, we work out the vector product with the determinant \textup{(2.26)}. Since
+$\vec{\omega}$ has only a $z$ component,
+\[
+  \vec{\omega}\times\vec{r} =
+  \begin{vmatrix}
+    \ihat & \jhat & \khat \\
+    0 & 0 & \omega_z \\
+    r_\perp\cos\theta & r_\perp\sin\theta & z
+  \end{vmatrix}
+  = \ihat\,(0 - \omega_z r_\perp\sin\theta) - \jhat\,(0 - \omega_z r_\perp\cos\theta) + \khat\,(0 - 0) ,
+\]
+which is exactly~\eqref{eq:v-cyl}. Notice that the part $z\,\khat$ of $\vec{r}$, which is parallel
+to $\vec{\omega}$, has dropped out (the vector product of parallel vectors is zero). So it does not
+matter which point of the axis we take as the origin: moving the origin along the axis changes
+$\vec{r}$ only by a vector parallel to $\vec{\omega}$. By \textup{(2.18)}, the magnitude of the
+velocity is
+\begin{equation}\label{eq:v-mag}
+  |\vec{v}| = |\vec{\omega}\times\vec{r}| = \omega\,r\sin\phi = \omega r_\perp ,
+\end{equation}
+where $\phi$ is the angle between $\vec{r}$ and the axis, and $r\sin\phi = r_\perp$ is the distance
+of the point from the axis (Figure~\ref{fig:cyl}).
+
+The direction of $\vec{\omega}$ follows the \textbf{right-hand rule}: if the fingers of your right
+hand curl in the direction of rotation, your thumb points along $\vec{\omega}$
+(Figure~\ref{fig:rad}b,~c). When $\omega_z > 0$ (counterclockwise as seen from $+z$), $\vec{\omega}$
+points along $+z$; when $\omega_z < 0$, along $-z$. This is the same rule as for the vector product
+(Section~2.3.2), and that is why \eqref{eq:v-wxr} gives the velocity in the right direction: for a
+point on the $+x$ axis of a body turning counterclockwise, $\vec{\omega}\times\vec{r}$ is along
+$\khat\times\ihat = \jhat$, the direction in which the point moves.
+
+\begin{example}[Clock hands and the Earth]
+\setlength{\parskip}{0.5em plus 0.1em}%
+The minute hand of a wall clock turns once every hour, so its angular speed is
+$\omega = 2\pi~\text{rad}/\qty{3600}{s} = \qty{1.75e-3}{rad/s}$; the hour hand turns twelve times more
+slowly, $\omega = \qty{1.45e-4}{rad/s}$. Both turn clockwise as we look at the clock, so if we curl the
+fingers of our right hand in this direction, our thumb points into the wall: $\vec{\omega}$ points
+into the wall, away from us. With the $z$ axis pointing out of the clock face toward us,
+$\omega_z = \qty{-1.75e-3}{rad/s}$ for the minute hand.
+
+The Earth turns once in $\qty{23}{h}\,\qty{56}{min}\,\qty{4}{s} = \qty{86164}{s}$ (one rotation with respect to
+the stars, as in Section~4.2.1), so $\omega = 2\pi/\qty{86164}{s} = \qty{7.29e-5}{rad/s}$. It turns
+from west to east, which is counterclockwise as seen from above the North Pole, so $\vec{\omega}$
+points along the axis of the Earth, from the South Pole to the North Pole. (The North Star, Polaris,
+lies almost exactly in this direction.) Every point of the Earth has this same angular velocity,
+but not the same speed: by~\eqref{eq:v-mag} the speed is $v = \omega r_\perp$, where $r_\perp$ is the
+distance from the axis. On the equator $r_\perp$ is the radius of the Earth, \qty{6.37e6}{m}, and
+$v = \qty{464}{m/s}$. In Istanbul, at the latitude \ang{41}, $r_\perp = (\qty{6.37e6}{m})\cos\ang{41}$
+(with $\cos\ang{41} = 0.755$), and $v = \qty{350}{m/s}$. At the poles $r_\perp = 0$ and $v = 0$.
+\end{example}
+
+\begin{aside}
+\textbf{Why is the angular velocity a vector, but the angle not?} Lay a book flat on the table, and
+turn it by \ang{90} about an axis pointing to your right, then by \ang{90} about the vertical axis.
+Start again from the same position and do the two turns in the opposite order. The book ends up in
+two different positions. So finite rotations do not add like vectors: the sum of two vectors does
+not depend on the order in which we add them, $\vec{A} + \vec{B} = \vec{B} + \vec{A}$. For very
+small angles, however, the difference between the two orders becomes negligible (it is of the order
+of the product of the two angles), and small rotations do add like vectors. The angular velocity
+$\vec{\omega} = (\dd\theta/\dd t)\,\khat$ is built from a small rotation $\dd\theta$ divided by $\dd t$,
+so it is a true vector: when a body takes part in two rotations at once, its angular velocity is the
+vector sum of the two.
+\end{aside}
+
+\paragraph{Angular acceleration.} When the angular velocity of a rigid body changes, the body has
+an angular acceleration. If its angular velocity is $\omega_{1z}$ at the time $t_1$ and
+$\omega_{2z}$ at the time $t_2$, its \textbf{average angular acceleration} is
+\begin{equation}\label{eq:alpha-av}
+  \alpha_{\mathrm{av},z} = \frac{\omega_{2z} - \omega_{1z}}{t_2 - t_1} ,
+\end{equation}
+and its \textbf{instantaneous angular acceleration} is the limit as $\Delta t \to 0$:
+\begin{keyresult}
+\begin{equation}\label{eq:alpha}
+  \alpha_z = \dv{\omega_z}{t} = \frac{\dd^2\theta}{\dd t^2} .
+\end{equation}
+\end{keyresult}
+Its unit is \unit{rad/s^2}. Like $\omega_z$, it is the same for every point of the body. When $\alpha_z$
+and $\omega_z$ have the same sign, the rotation speeds up; when they have opposite signs, it slows
+down, just as for $a_x$ and $v_x$ in Section~3.3. The angular acceleration is also a vector,
+$\vec{\alpha} = \dd\vec{\omega}/\dd t$. For rotation about a fixed axis $\khat$ does not change, so
+$\vec{\alpha} = \alpha_z\khat$ lies along the axis too: in the same direction as $\vec{\omega}$ when
+the body speeds up, and in the opposite direction when it slows down. (When the axis itself changes
+direction, as for a spinning top or a gyroscope, $\vec{\alpha}$ is not along the axis. In this
+chapter the axis is fixed; the Week~9 notes end with one such motion, the precession of a
+gyroscope.)
+
+%----------------------------------------------------------------------
+\subsection{Rotation with constant angular acceleration}\label{sec:constalpha}
+
+Equations \eqref{eq:omega} and \eqref{eq:alpha}, $\omega_z = \dd\theta/\dd t$ and
+$\alpha_z = \dd\omega_z/\dd t$, have exactly the same form as $v_x = \dd x/\dd t$ and
+$a_x = \dd v_x/\dd t$ for a particle moving along a line (Sections~3.2 and~3.3), with $\theta$ in
+place of $x$, $\omega_z$ in place of $v_x$ and $\alpha_z$ in place of $a_x$. So everything that we
+learned about straight-line motion carries over to rotation about a fixed axis. The most important
+case is again that of constant acceleration. If $\alpha_z$ is constant, and the body has the angular
+velocity $\omega_{0z}$ and the angular position $\theta_0$ at $t = 0$, we integrate as we did to
+find \textup{(3.13)} and \textup{(3.14)}:
+\[
+  \omega_z - \omega_{0z} = \int_0^t \alpha_z\,\dd t' = \alpha_z t , \qquad
+  \theta - \theta_0 = \int_0^t (\omega_{0z} + \alpha_z t')\,\dd t' = \omega_{0z}t + \tfrac12\alpha_z t^2 .
+\]
+\needspace{5\baselineskip}
+So, for rotation with constant angular acceleration,
+\begin{keyresult}
+\begin{equation}\label{eq:const-alpha}
+  \omega_z = \omega_{0z} + \alpha_z t , \qquad \theta = \theta_0 + \omega_{0z}t + \tfrac12\alpha_z t^2 .
+\end{equation}
+\end{keyresult}
+Eliminating the time between these two, exactly as in \textup{(3.15)} and \textup{(3.16)}, gives two
+more useful relations:
+\begin{equation}\label{eq:const-alpha-2}
+  \omega_z^2 = \omega_{0z}^2 + 2\alpha_z(\theta - \theta_0) , \qquad
+  \theta - \theta_0 = \tfrac12(\omega_{0z} + \omega_z)\,t .
+\end{equation}
+Table~\ref{tab:compare} puts them side by side with their straight-line counterparts. As there,
+these formulas hold only when the angular acceleration is constant.
+
+\begin{table}[ht]
+\centering
+\caption{Straight-line motion with constant acceleration and rotation about a fixed axis with
+constant angular acceleration.}\label{tab:compare}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  Straight-line motion & Rotation about a fixed axis \\
+  \midrule
+  position $x$ & angular position $\theta$ \\
+  velocity $v_x = \dd x/\dd t$ & angular velocity $\omega_z = \dd\theta/\dd t$ \\
+  acceleration $a_x = \dd v_x/\dd t$ & angular acceleration $\alpha_z = \dd\omega_z/\dd t$ \\
+  \midrule
+  $a_x$ = constant & $\alpha_z$ = constant \\
+  $v_x = v_{0x} + a_x t$ & $\omega_z = \omega_{0z} + \alpha_z t$ \\
+  $x = x_0 + v_{0x}t + \frac12 a_x t^2$ & $\theta = \theta_0 + \omega_{0z}t + \frac12\alpha_z t^2$ \\
+  $v_x^2 = v_{0x}^2 + 2a_x(x - x_0)$ & $\omega_z^2 = \omega_{0z}^2 + 2\alpha_z(\theta - \theta_0)$ \\
+  $x - x_0 = \frac12(v_{0x} + v_x)\,t$ & $\theta - \theta_0 = \frac12(\omega_{0z} + \omega_z)\,t$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[A washing machine stops]\exlabel{ex:washer}
+\setlength{\parskip}{0.5em plus 0.1em}%
+At the end of its spin cycle, the drum of a washing machine turns at \qty{1200}{rev/min}. The motor
+is switched off, and the drum slows down with a constant angular acceleration and stops in
+\qty{20}{s}. (a) What is its angular acceleration? (b) How many turns does it make while it stops?
+(c) What is its angular velocity when it has made half of these turns?
+
+We choose the $z$ axis along the axis of the drum so that $\omega_{0z}$ is positive:
+\[
+  \omega_{0z} = \qty{1200}{rev/min} = \frac{1200 \times 2\pi~\text{rad}}{\qty{60}{s}}
+  = 40\pi~\unit{rad/s} = \qty{126}{rad/s} .
+\]
+(a) The angular velocity reaches $\omega_z = 0$ at $t = \qty{20}{s}$, so by the first equation
+in~\eqref{eq:const-alpha}
+\[
+  \alpha_z = \frac{0 - \omega_{0z}}{t} = \frac{-40\pi~\unit{rad/s}}{\qty{20}{s}}
+  = -2\pi~\unit{rad/s^2} = \qty{-6.3}{rad/s^2} .
+\]
+It is negative, opposite to $\omega_{0z}$, because the drum slows down.
+
+(b) By the second relation in \eqref{eq:const-alpha-2},
+$\theta - \theta_0 = \frac12(\omega_{0z} + 0)\,t = \frac12(40\pi~\unit{rad/s})(\qty{20}{s}) =
+400\pi~\text{rad}$, which is $400\pi/2\pi = 200$ turns. (Check with the first relation:
+$0 = (40\pi)^2 + 2(-2\pi)(\theta - \theta_0)$ gives the same $\theta - \theta_0 = 400\pi~\text{rad}$.)
+
+(c) After 100 turns, $\theta - \theta_0 = 200\pi~\text{rad}$, and the first relation in
+\eqref{eq:const-alpha-2} gives
+\[
+  \omega_z^2 = (40\pi)^2 + 2(-2\pi)(200\pi) = 1600\pi^2 - 800\pi^2 = 800\pi^2 ,
+\]
+so $\omega_z = +20\sqrt2\,\pi~\unit{rad/s} = \qty{89}{rad/s}$ (positive: the drum is still turning in
+its original direction), about \qty{850}{rev/min}. This is
+$\omega_{0z}/\sqrt2$, not $\omega_{0z}/2$: the drum makes the first half of its turns in only
+$t = (\omega_z - \omega_{0z})/\alpha_z = (20 - 10\sqrt2)~\unit{s} = \qty{5.9}{s}$, while it is still
+turning fast, and needs the remaining \qty{14.1}{s} for the second half.
+\end{example}
+
+%----------------------------------------------------------------------
+\subsection{Relating linear and angular kinematics}\label{sec:linang}
+
+All the points of a rotating rigid body have the same angular velocity and the same angular
+acceleration, but not the same velocity and acceleration: points far from the axis move faster than
+points near it. In this section we find the velocity and acceleration of a point of the body from
+$\omega_z$ and $\alpha_z$. We write $r$ for the distance of the point from the axis (the $r_\perp$ of
+Section~\ref{sec:angvel}), as we did for circular motion in Section~4.2.
+
+When the body turns through the angle $\theta$, a point at the distance $r$ from the axis moves along
+its circle through the arc $s = r\theta$, by~\eqref{eq:rad}. Differentiating with respect to time,
+with $r$ constant, gives the component of its velocity along the circle, in the direction of
+increasing $\theta$: $\dd s/\dd t = r\,\dd\theta/\dd t = r\omega_z$. Its speed is therefore
+$v = r\omega$, as we found in~\eqref{eq:v-mag}. Differentiating once more gives the
+\textbf{tangential component of the acceleration}, the one along the circle,
+$a\sub{tan} = \dd^2 s/\dd t^2 = r\alpha_z$. It changes the speed of the point. (Here $a\sub{tan}$ is
+the component in the direction of increasing $\theta$, so it has the sign of $\alpha_z$; the point
+speeds up when $\alpha_z$ and $\omega_z$ have the same sign. In Section~4.2.2 we measured
+$a\sub{tan}$ along $\vec{v}$; the two agree when $\omega_z > 0$.) And since the point
+moves on a circle, it also has the \textbf{radial} (centripetal) \textbf{component} $a\sub{rad} =
+v^2/r = \omega^2 r$ of \textup{(4.25)} and \textup{(4.26)}, which points toward the axis and changes the
+direction of the velocity. In summary,
+\begin{keyresult}
+\begin{equation}\label{eq:lin-ang}
+  v = r\omega , \qquad a\sub{tan} = r\alpha_z , \qquad a\sub{rad} = \frac{v^2}{r} = \omega^2 r ,
+\end{equation}
+\end{keyresult}
+and the magnitude of the acceleration is $a = \sqrt{a\sub{tan}^2 + a\sub{rad}^2}$
+(Figure~\ref{fig:accel}). All three grow in proportion to the distance $r$ from the axis.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\R{2.2}\def\th{40}
+  \path[body] (0,0) circle (\R);
+  \draw[outline] (0,0) circle (\R);
+  \coordinate (P) at (\th:\R);
+  \draw[fzgray!90!black] (0,0) -- (P);
+  \node[fzgray!60!black] at ($(\th:0.55)+(-0.12,0.16)$) {$r$};
+  \draw[->,thick,fzaux] (195:1.35) arc[start angle=195,end angle=250,radius=1.35];
+  \node[fzaux] at (222:1.0) {$\alpha_z$};
+  % velocity along the tangent (counterclockwise)
+  \draw[velo] (P) -- ($(P)+({\th+90}:1.55)$) node[above left=-2pt]{$\vec{v}$};
+  % a_rad toward the center, a_tan along v
+  \draw[accel] (P) -- ($(P)+({\th+180}:1.2)$) coordinate (Ar);
+  \node[fzaux,below right=-1pt] at ($(P)!0.6!(Ar)$) {$\vec{a}\sub{rad}$};
+  \coordinate (At) at ($(P)+({\th+90}:0.8)$);
+  \draw[accel] ($(P)+({\th}:0.13)$) -- ++({\th+90}:0.8);
+  \node[fzaux,right] at ($(P)+({\th}:0.2)+({\th+90}:0.45)$) {$\vec{a}\sub{tan}$};
+  \draw[dashed,fzgray] (Ar) -- ($(Ar)+({\th+90}:0.8)$) -- (At);
+  \draw[->,very thick,fzcomp] (P) -- ($(Ar)+({\th+90}:0.8)$) node[left]{$\vec{a}$};
+  \fill (P) circle (1.8pt);
+  \outaxis{(0,0)}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\textwidth}
+\caption{A point at the distance $r$ from the axis of a body that turns counterclockwise and speeds
+up ($\alpha_z > 0$). Its velocity $\vec{v}$ is tangent to its circle, with $v = r\omega$. Its
+acceleration $\vec{a}$ has a tangential component, of magnitude $r|\alpha_z|$, along $\vec{v}$ (drawn
+beside $\vec{v}$, so that both can be seen), and a radial component $\omega^2 r$ toward the
+axis.}\label{fig:accel}
+\end{minipage}
+\end{figure}
+
+The same results follow in vector form from $\vec{v} = \vec{\omega}\times\vec{r}$. Here we put the
+origin on the axis, in the plane of the point's circle, so that $\vec{r}$ is perpendicular to the axis
+and its length is the distance $r$ from the axis (we saw in Section~\ref{sec:angvel} that moving the
+origin along the axis changes nothing). Differentiating with the product rule,
+\begin{equation}\label{eq:a-vec}
+  \vec{a} = \dv{\vec{\omega}}{t}\times\vec{r} + \vec{\omega}\times\dv{\vec{r}}{t}
+  = \vec{\alpha}\times\vec{r} + \vec{\omega}\times\vec{v} .
+\end{equation}
+The first term is perpendicular to the axis and to the radius, so it is tangent to the circle; since
+$\vec{\alpha}$ and $\vec{r}$ are perpendicular, its magnitude is $|\alpha_z|\,|\vec{r}| = |\alpha_z|r$,
+as in~\eqref{eq:v-mag}. The second is
+perpendicular to both $\vec{\omega}$ and $\vec{v}$, so it lies along the radius, and the right-hand
+rule shows that it points toward the axis; its magnitude is $\omega v = \omega^2 r$.
+
+Two remarks. First, in \eqref{eq:rad} and \eqref{eq:lin-ang} angles must be in radians, angular
+velocities in \unit{rad/s} and angular accelerations in \unit{rad/s^2}: the relation $s = r\theta$ is
+the definition of the radian, and with degrees it would read $s = (\pi/\ang{180})\,r\theta$. Since the
+radian is a pure number, it simply disappears from the units of the result:
+$(\qty{2.0}{rad/s})(\qty{0.50}{m}) = \qty{1.0}{m/s}$. Second, a cord that is wound around a cylinder of
+radius $R$ and unwinds without slipping moves with the rim of the cylinder, so its speed and its
+acceleration are $v = R\omega$ and $a = R|\alpha_z|$. The same is true of a belt or a chain that runs
+over a wheel. When a belt connects two wheels, the rims of both move with the belt, so
+$r_1\omega_1 = r_2\omega_2$: the smaller wheel turns faster.
+
+\begin{example}[The drum of the washing machine]
+\setlength{\parskip}{0.5em plus 0.1em}%
+The drum of Example~\ref{ex:washer} has a radius of \qty{0.25}{m}. Find the speed and the
+acceleration of a point on its wall at the moment the motor is switched off.
+
+With $\omega = 40\pi~\unit{rad/s}$ and $\alpha_z = -2\pi~\unit{rad/s^2}$, \eqref{eq:lin-ang} gives
+\begin{align*}
+  v &= r\omega = (\qty{0.25}{m})(40\pi~\unit{rad/s}) = \qty{31}{m/s} , \\
+  a\sub{tan} &= r\alpha_z = (\qty{0.25}{m})(-2\pi~\unit{rad/s^2}) = \qty{-1.6}{m/s^2} , \\
+  a\sub{rad} &= \omega^2 r = (40\pi~\unit{rad/s})^2(\qty{0.25}{m}) = \qty{3.9e3}{m/s^2} \approx 400\,g .
+\end{align*}
+The wall moves at more than \qty{110}{km/h}, and its acceleration is almost entirely radial: the
+tangential part, which slows the drum down, is tiny in comparison. The huge radial acceleration is
+the point of the spin cycle. To keep the wet clothes on their circle, the wall of the drum must
+push on them with a force about 400 times their weight. It cannot push on the water in the same way,
+because the water can pass through the holes in the wall; so the water leaves the clothes and flies
+out through the holes.
+\end{example}
+
+\begin{example}[When is the acceleration at \ang{45}?]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A wheel starts from rest and turns with a constant angular acceleration. Through what angle has it
+turned when the acceleration of a point on its rim makes an angle of \ang{45} with the radius? (Use
+$\tan\ang{45} = 1$.)
+
+Take the rotation counterclockwise, so that $\alpha_z = \alpha > 0$. The acceleration makes \ang{45}
+with the radius when its tangential and radial components are equal, $a\sub{tan} = a\sub{rad}$, that
+is, $r\alpha = \omega^2 r$, or $\omega^2 = \alpha$. Starting from rest, \eqref{eq:const-alpha-2} gives
+$\omega^2 = 2\alpha\theta$ (with $\theta_0 = 0$), so $2\alpha\theta = \alpha$ and
+\[
+  \theta = \tfrac12~\text{rad} \approx \ang{29} .
+\]
+The answer depends neither on the radius nor on $\alpha$: in general
+$a\sub{rad}/a\sub{tan} = \omega^2/\alpha = 2\theta$. Just after the start the acceleration is almost
+tangential; after the wheel has turned through half a radian the radial part takes over, and it
+keeps growing while the tangential part stays the same.
+\end{example}
+
+\needspace{10\baselineskip}
+\begin{aside}
+\textbf{Video:}
+\href{https://www.youtube.com/watch?v=fmXFWi-WfyU}{\emph{Rotational Motion: Crash Course Physics
+\#11}}\footnote{\url{https://www.youtube.com/watch?v=fmXFWi-WfyU}} (CrashCourse, \emph{Crash
+Course Physics}, Shini Somara, 2016, about 9~min). A short review of the first three sections of
+this chapter: the angle in radians, angular velocity and angular acceleration, the equations for
+constant angular acceleration as the counterparts of the straight-line ones, as in
+Table~\ref{tab:compare}, and the motion of a point at the distance $r$ from the axis,
+$v = r\omega$, $a\sub{tan} = r\alpha_z$ and $a\sub{rad} = \omega^2 r$, as in~\eqref{eq:lin-ang}.
+Watch it before or after reading Sections~\ref{sec:angvel}--\ref{sec:linang}.
+\end{aside}
+
+%----------------------------------------------------------------------
+\subsection{Energy in rotational motion}\label{sec:Kr}
+
+A rotating body has kinetic energy even if, as a whole, it goes nowhere: the center of mass of a
+spinning wheel may be at rest, but every particle of the wheel that is not on the axis moves. Consider a rigid body
+that rotates about a fixed axis with the angular velocity $\omega_z$, and think of it as made of $N$
+particles, with masses $m_i$ at the distances $r_i$ from the axis. By \eqref{eq:v-wxr} and
+\eqref{eq:v-mag}, the particle $i$ moves with the speed $v_i = r_i\omega$, so the kinetic energy of
+the body is
+\begin{equation}\label{eq:K-sum}
+  K = \sum_{i=1}^{N}\frac12 m_i\,\vec{v}_i\cdot\vec{v}_i = \sum_{i=1}^{N}\frac12 m_i r_i^2\omega^2
+    = \frac12\Bigl(\sum_{i=1}^{N} m_i r_i^2\Bigr)\omega^2 .
+\end{equation}
+The angular velocity is the same for all the particles, so it comes out of the sum. What is left
+depends only on how the mass of the body is distributed around the axis. It is called the
+\textbf{moment of inertia} of the body about that axis,
+\begin{keyresult}
+\begin{equation}\label{eq:I-sum}
+  I = \sum_{i=1}^{N} m_i r_i^2 , \qquad\text{and}\qquad K = \frac12 I\omega^2 .
+\end{equation}
+\end{keyresult}
+Here $r_i$ is the \emph{perpendicular distance} of the particle $i$ from the axis, the $r_\perp$ of
+Section~\ref{sec:angvel}, not its distance $|\vec{r}_i|$ from the origin: a particle that sits on the
+axis does not move and adds nothing to $K$, wherever it is along the axis. The SI unit of the moment
+of inertia is \unit{kg.m^2}; with $\omega$ in \unit{rad/s}, $K$ comes out in joules.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/29/}{\emph{29.1
+Kinetic Energy of
+Rotation}}\footnote{\url{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/29/}}
+(MIT OpenCourseWare, 8.01SC \emph{Classical Mechanics}, 2016, short). The kinetic energy of a rigid
+body that rotates about a fixed axis, found by adding up $\frac12 m_i v_i^2$ with $v_i = r_i\omega$.
+The angular velocity comes out of the sum and leaves the moment of inertia: the same steps as
+in~\eqref{eq:K-sum} and~\eqref{eq:I-sum}.
+\end{aside}
+
+Compare $K = \frac12 I\omega^2$ with the kinetic energy $\frac12 mv^2$ of a particle. The angular
+velocity takes the place of the velocity, and the moment of inertia takes the place of the mass. The
+larger the moment of inertia, the more kinetic energy a body has at a given angular velocity, so the
+more work it takes to bring it from rest to that angular velocity, and the more work must be taken
+out of it, by brakes for example, to stop it. This is why the moment of inertia is also called
+\emph{rotational inertia}. But there is an important difference: the mass of a body is a property
+of the body alone, while its moment of inertia depends also on the axis about which it turns.
+Because each particle counts with the \emph{square} of its distance from the axis, mass far from
+the axis counts much more than mass near it. Table~\ref{tab:analogy} collects the analogies between
+the two kinds of motion that we have found so far; in the Week~9 notes the list continues, with
+torque and angular momentum.
+
+\begin{table}[ht]
+\centering
+\caption{Quantities of straight-line motion and their counterparts for rotation about a fixed
+axis.}\label{tab:analogy}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Straight-line motion & Rotation about a fixed axis & A point at the distance $r$ \\
+  \midrule
+  position $x$ & angular position $\theta$ & $s = r\theta$ \\
+  velocity $v_x$ & angular velocity $\omega_z$ & $v = r\omega$ \\
+  acceleration $a_x$ & angular acceleration $\alpha_z$ & $a\sub{tan} = r\alpha_z$, $a\sub{rad} = \omega^2 r$ \\
+  mass $m$ & moment of inertia $I$ & \\
+  kinetic energy $\frac12 mv^2$ & kinetic energy $\frac12 I\omega^2$ & \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[line width=1.5pt,fzgray!80!black] (0,0) -- (6,0);
+  \foreach \x/\l in {0/a,3/b,4/c,6/d} {
+    \draw[rotaxis] (\x,-0.9) -- (\x,1.05) node[above,black]{(\l)};
+  }
+  \rotarrow{(3,0.72)}
+  \shade[ball color=fzcomp!55] (0,0) circle (0.17);
+  \shade[ball color=fzcomp!55] (6,0) circle (0.24);
+  \node[above left] at (-0.1,0.1) {$m$};
+  \node[above right] at (6.1,0.12) {$2m$};
+  \draw[dim] (0,-1.15) -- (6,-1.15) node[midway,below,black]{$L$};
+  \draw[dim] (0,-0.6) -- (4,-0.6) node[midway,below=-1pt,black,tag]{$\frac23 L$};
+  \fill (4,0) circle (1.6pt);
+  \draw[densely dotted,fzaux] (-0.9,0) -- (-0.35,0);
+  \draw[densely dotted,fzaux] (6.35,0) -- (6.9,0) node[right]{(e)};
+\end{tikzpicture}
+\caption{Two small balls on a light rod, and five axes: four perpendicular to the rod, (a) through
+the ball of mass $m$, (b) through the middle of the rod, (c) through the center of mass, (d) through
+the ball of mass $2m$, and (e) along the rod.}\label{fig:dumbbell}
+\end{figure}
+
+\begin{example}[One body, five axes]\exlabel{ex:dumbbell}
+\setlength{\parskip}{0.5em plus 0.1em}%
+Two small balls, of masses $m$ and $2m$, are fixed to the ends of a light rod of length $L$, whose
+mass we neglect (Figure~\ref{fig:dumbbell}). Find the moment of inertia of this body about each of
+the five axes of the figure.
+
+We treat the balls as particles and add up $m_i r_i^2$, with $r_i$ the distance of each ball from
+the axis.
+\begin{itemize}
+\item[(a)] The ball $m$ is on the axis: $I_a = m\cdot 0^2 + 2m\cdot L^2 = 2mL^2$.
+\item[(b)] Both balls are at $L/2$: $I_b = m(L/2)^2 + 2m(L/2)^2 = \frac34 mL^2$.
+\item[(c)] The center of mass is at $x\sub{cm} = (m\cdot 0 + 2m\cdot L)/(3m) = \frac23 L$ from the
+  ball $m$ (see the Week~7 notes), so the balls are at $\frac23 L$ and $\frac13 L$ from the axis:
+  $I_c = m(\frac23 L)^2 + 2m(\frac13 L)^2 = (\frac49 + \frac29)mL^2 = \frac23 mL^2$.
+\item[(d)] The ball $2m$ is on the axis: $I_d = m\cdot L^2 + 2m\cdot 0^2 = mL^2$.
+\item[(e)] Both balls are on the axis: $I_e = 0$. (Real balls are not points, and they have a small
+  moment of inertia about this axis, but it is tiny compared with the others.)
+\end{itemize}
+The same body, turning at the same angular velocity, has three times as much kinetic energy about
+axis (a) as about axis (c), and almost none about axis (e). Of the four parallel axes, the one through
+the center of mass gives the smallest moment of inertia; we will see in Section~\ref{sec:parallel}
+that this is always so.
+\end{example}
+
+\begin{aside}
+\textbf{Demonstration:}
+\href{https://lecturedemos.ph.utexas.edu/demo/68}{\emph{Moment of Inertia:
+Wands}}\footnote{\url{https://lecturedemos.ph.utexas.edu/demo/68}} (University of Texas at
+Austin, Physics Lecture Demonstrations, demonstration 1Q10.60, a demonstration page). Two wands of
+the same mass and length, one with its mass at the ends and the other with its mass near the
+middle, are spun about their centers. The first is much harder to set turning. As in the example
+above, each particle counts
+with the square of its distance from the axis, so a mass moved to half the distance adds only a
+quarter as much to $I$. With the same $M$, the wand with its mass at the ends has the much larger
+moment of inertia, and so, at the same angular velocity, the much larger kinetic energy
+$\frac12 I\omega^2$, all of which must come from the work done by the hands. The demonstration page
+explains it with torque and angular acceleration, the subject of the Week~9 notes.
+\end{aside}
+
+%----------------------------------------------------------------------
+\subsection{Energy conservation with rotating bodies}\label{sec:econs}
+
+In Chapter~8 we used the conservation of energy for particles. It works just as well for systems that
+contain rotating rigid bodies, provided that we include their kinetic energy $\frac12 I\omega^2$. We
+need two facts first; the first rests on a property of the velocities in a rigid body.
+
+\paragraph{Relative velocities in a rigid body.} For rotation about a fixed axis,
+\eqref{eq:v-wxr} holds for every point of the body, with one and the same $\vec{\omega}$:
+\begin{equation}\label{eq:vi}
+  \vec{v}_i = \vec{\omega}\times\vec{r}_i .
+\end{equation}
+Let us check that a body whose points move in this way keeps its shape. Since $|\vec{A}|^2 =
+\vec{A}\cdot\vec{A}$, the rate of change of the square of the distance between the points $i$ and $j$
+is
+\begin{equation}\label{eq:rigid-check}
+  \dv{}{t}|\vec{r}_i - \vec{r}_j|^2 = 2\Bigl(\dv{\vec{r}_i}{t} - \dv{\vec{r}_j}{t}\Bigr)\cdot(\vec{r}_i - \vec{r}_j)
+  = 2\bigl[\vec{\omega}\times(\vec{r}_i - \vec{r}_j)\bigr]\cdot(\vec{r}_i - \vec{r}_j) = 0 ,
+\end{equation}
+because the vector product $\vec{\omega}\times\vec{A}$ is perpendicular to $\vec{A}$, so its scalar
+product with $\vec{A}$ is zero. The same check works if all the points also share a common velocity
+$\vec{V}$, $\vec{v}_i = \vec{V} + \vec{\omega}\times(\vec{r}_i - \vec{R})$, where $\vec{R}$ is the
+position of a chosen reference point of the body: $\vec{V}$ cancels in $\vec{v}_i - \vec{v}_j$. This
+is the Mozzi--Chasles theorem in formulas, translation plus rotation; we will need it in the Week~9
+notes, for bodies that roll.
+
+Read the other way, the first equality in~\eqref{eq:rigid-check} shows a property of every rigid
+body, however it moves: since the left side is zero by~\eqref{eq:rigid},
+$(\vec{v}_i - \vec{v}_j)\cdot(\vec{r}_i - \vec{r}_j) = 0$. \emph{The relative velocity
+$\vec{v}_i - \vec{v}_j$ of two points of a rigid body is perpendicular to the line that joins them}:
+neither point can move toward the other or away from it.
+
+\paragraph{The internal forces of a rigid body do no work.} We met this in the Week~7 notes
+(Section~9.2.3); for a rigid body the argument is short. The particles of a rigid body push and
+pull on each other: these internal forces are what hold the body together. Consider two of its
+particles, $i$ and $j$. The force $\vec{F}_{ij}$ that $j$ exerts on $i$ and the force
+$\vec{F}_{ji} = -\vec{F}_{ij}$ that $i$ exerts on $j$ (Newton's third law) act along the line that
+joins them, as the forces between the particles of ordinary bodies do. During a short time $\dd t$
+the two forces together do the work
+\[
+  \vec{F}_{ij}\cdot\vec{v}_i\,\dd t + \vec{F}_{ji}\cdot\vec{v}_j\,\dd t
+  = \vec{F}_{ij}\cdot(\vec{v}_i - \vec{v}_j)\,\dd t = 0 ,
+\]
+because $\vec{F}_{ij}$ is along $\vec{r}_i - \vec{r}_j$ and, by \eqref{eq:rigid-check}, the relative
+velocity $\vec{v}_i - \vec{v}_j$ is perpendicular to it. So the total work of the internal forces is
+zero, and only external forces change the kinetic energy of a rigid body: the work--energy theorem
+\textup{(7.7)} holds for the body, with $K = \frac12 I\omega^2$. (In a body that is not rigid this is
+not true: when you jump, the internal forces of your muscles do the work.) As a result, all of
+Chapter~8 applies to systems of particles and rigid bodies:
+\begin{alignat*}{2}
+  K_A + U_A &= K_B + U_B &\qquad& \text{if only conservative forces do work,} \\
+  K_A + U_A + W\sub{other} &= K_B + U_B && \text{in general,}
+\end{alignat*}
+as in Sections~8.2 and~8.5.1, where $K$ now includes $\frac12 I\omega^2$ for every rotating body. The force that a fixed axle exerts on a
+body that turns on it does no work, because its point of application does not move (we assume that
+there is no friction in the bearings).
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.38\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % support
+  \fill[pattern=north east lines,pattern color=fzgray] (-0.9,1.45) rectangle (0.9,1.65);
+  \draw[fzgray!80!black] (-0.9,1.45) -- (0.9,1.45);
+  \draw[line width=2.5pt,fzgray!80!black] (0,0) -- (0,1.45);
+  % the windlass, seen along its axle
+  \path[body] (0,0) circle (1);
+  \draw[outline] (0,0) circle (1);
+  \fill[fzgray!80!black] (0,0) circle (0.09);
+  \draw[->] (0,0) -- (215:1) node[pos=0.6,above left=-2pt]{$R$};
+  \node at (-0.25,-0.5) {$M$};
+  \draw[->,thick,fzaux] (60:0.62) arc[start angle=60,end angle=-30,radius=0.62];
+  \node[fzaux] at (12:0.35) {$\omega$};
+  % rope and bucket
+  \draw[thick] (1,0) -- (1,-2.3);
+  \path[fill=fzcomp!35] (0.62,-2.95) rectangle (1.38,-2.3);
+  \draw[fzcomp!80!black] (0.62,-2.95) rectangle (1.38,-2.3);
+  \node at (1,-2.62) {$m$};
+  \draw[velo] (0.35,-2.35) -- (0.35,-3.2) node[left]{$\vec{v}$};
+  % the bucket after falling h
+  \draw[densely dashed,fzcomp!80!black] (0.62,-5.05) rectangle (1.38,-4.4);
+  \draw[densely dashed,fzgray] (1.42,-2.95) -- (2.35,-2.95);
+  \draw[densely dashed,fzgray] (1.42,-5.05) -- (2.35,-5.05);
+  \draw[dim] (2.2,-2.95) -- (2.2,-5.05) node[midway,right,black]{$h$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\textwidth}
+\caption{A bucket of mass $m$ hangs from a rope wound around a windlass, a uniform solid cylinder of
+mass $M$ and radius $R$ that turns on a fixed horizontal axle; here it is seen along its axle. When
+the bucket is released, the rope unwinds and the cylinder turns. The dashed outline shows the bucket
+after it has fallen the height $h$.}\label{fig:windlass}
+\end{minipage}
+\end{figure}
+
+\paragraph{The gravitational potential energy of an extended body.} A body made of particles $m_i$
+at the heights $y_i$ has the gravitational potential energy
+\begin{keyresult}
+\begin{equation}\label{eq:U-cm}
+  U = \sum_i m_i g\,y_i = g\sum_i m_i y_i = Mg\,y\sub{cm} ,
+\end{equation}
+\end{keyresult}
+where $M$ is its total mass and $y\sub{cm} = \sum_i m_i y_i/M$ is the height of its center of mass
+(see the Week~7 notes). The potential energy of a body is the same as if all its mass were at its
+center of mass. For a uniform body with a center of symmetry, such as a rod, a disk or a sphere, the
+center of mass is at that center.
+
+\needspace{10\baselineskip}
+\begin{example}[A bucket on a windlass]\exlabel{ex:windlass}
+\setlength{\parskip}{0.5em plus 0.1em}%
+A bucket of mass $m$ hangs from a light rope that is wound around a windlass, a uniform solid
+cylinder of mass $M$ and radius $R$, which turns without friction on a fixed horizontal axle
+(Figure~\ref{fig:windlass}). The bucket is released from rest. Find its speed after it has fallen
+the height $h$, its acceleration and the tension in the rope. The rope neither stretches nor slips on
+the cylinder. The moment of inertia of a uniform solid cylinder about its axis is $I = \frac12 MR^2$;
+we will show this in Section~\ref{sec:calcI}.
+
+We take as our system the bucket, the rope and the cylinder. Which forces do work? Gravity on the
+bucket does, and it is conservative. The force of the axle on the cylinder, and the weight of the
+cylinder, do no work: both act at the axle, which does not move. The rope pulls up on the bucket and
+down on the rim of the cylinder with the same tension $T$. On the bucket, which moves down, it does
+negative work; on the rim, which moves down with the rope, it does the same amount of positive work.
+So the two cancel, and the mechanical energy of the system is conserved. We put $y = 0$ at the final
+position of the bucket. At the start nothing moves, and at the end the bucket has the speed $v$ and
+the cylinder the angular speed $\omega$:
+\[
+  mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2 .
+\]
+Since the rope does not slip, $v = R\omega$, and
+$\frac12 I\omega^2 = \frac12\bigl(\frac12 MR^2\bigr)(v/R)^2 = \frac14 Mv^2$. So
+$mgh = \frac12\bigl(m + \frac12 M\bigr)v^2$, and
+\begin{equation}\label{eq:windlass-v}
+  v = \sqrt{\frac{2gh}{1 + M/2m}} = \sqrt{\frac{4mgh}{2m + M}} .
+\end{equation}
+For a very light windlass, $M \to 0$, this becomes $\sqrt{2gh}$, the speed of free fall; a heavy
+windlass makes the bucket much slower. The radius $R$ has cancelled: a wider cylinder of the same mass
+has a larger moment of inertia, but it turns more slowly for the same $v$.
+
+Since $v^2 = 2ah$ for every $h$, with $a = g/(1 + M/2m)$, the bucket falls with this constant
+acceleration: differentiating $v^2 = 2ah$ with respect to time gives $2v\,\dd v/\dd t = 2a\,v$, so
+\[
+  \dv{v}{t} = a = \frac{g}{1 + M/2m} = \frac{2mg}{2m + M} ,
+\]
+as in \textup{(3.16)}. Newton's second law for the bucket, with the downward direction positive, is
+$mg - T = ma$, so the tension is
+$T = m(g - a) = mgM/(2m + M)$, less than the weight of the bucket. For example, if $M = 2m$, then
+$v = \sqrt{gh}$, $a = g/2$ and $T = mg/2$; a bucket that falls $h = \qty{5.0}{m}$ reaches
+$v = \qty{7.0}{m/s}$, instead of the \qty{9.9}{m/s} of free fall, and exactly half of the potential
+energy it has lost has gone into the rotation of the windlass. In the Week~9 notes we will find the
+same acceleration in another way, from the torque of the rope on the cylinder.
+\end{example}
+
+\begin{example}[Pulling a cord off a cylinder]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A light cord is wound around a uniform solid cylinder of mass $M = \qty{4.0}{kg}$ and radius
+$R = \qty{0.10}{m}$, which can turn without friction about a fixed axle along its axis. Starting from
+rest, you pull the free end of the cord with a constant force $F = \qty{10}{N}$ until a length
+$s = \qty{2.0}{m}$ of cord has come off. Find the angular speed of the cylinder at that moment.
+
+Here a force that is not conservative does work. The cord does not slip, so its end moves the
+distance $s$ along the line of the force, and the force does the work $W\sub{other} = Fs$. Nothing
+else does work: the weight of the cylinder and the force of the axle act at the axle, which does not
+move, and no potential energy changes, $U_A = U_B$. So $K_A + W\sub{other} = K_B$ becomes
+$0 + Fs = \frac12\bigl(\frac12 MR^2\bigr)\omega^2 = \frac14 MR^2\omega^2$, and
+\[
+  \omega = \frac2R\sqrt{\frac{Fs}{M}} = \frac{2}{\qty{0.10}{m}}\sqrt{\frac{\qty{20}{J}}{\qty{4.0}{kg}}}
+  = \qty{45}{rad/s} ,
+\]
+about seven turns per second. The end of the cord then moves at $v = R\omega = 2\sqrt{Fs/M} =
+\qty{4.5}{m/s}$. Since $Fs = \frac12\bigl(\frac12 M\bigr)v^2$, this is the speed that the same force,
+pulling over the same distance, would give to a particle of mass $\frac12 M$: pulled by a cord on its
+rim, a uniform cylinder behaves like a particle of half its mass. We saw the same in
+Example~\ref{ex:windlass}, where the bucket moved as if it had to carry the mass $m + \frac12 M$.
+\end{example}
+
+%----------------------------------------------------------------------
+\needspace{12\baselineskip}
+\subsection{Calculating moments of inertia}\label{sec:calcI}
+
+For a few particles, $I = \sum m_i r_i^2$ is a short sum. Most bodies, however, are continuous: their
+mass is spread through their volume. We then cut the body into small pieces of volume $\dd V$ and
+mass $\dd m = \rho\,\dd V$, where $\rho$ is the density (mass per unit volume) at the place of the
+piece, and add them up. As the pieces become smaller and smaller, the sums become integrals:
+\begin{keyresult}
+\begin{equation}\label{eq:I-int}
+  M = \int \dd m = \int \rho\,\dd V , \qquad I = \int r_\perp^2\,\dd m = \int \rho\,r_\perp^2\,\dd V ,
+\end{equation}
+\end{keyresult}
+where $r_\perp$ is the distance of the piece from the axis (Figure~\ref{fig:dm}). For a thin rod or
+wire we use instead the linear density $\lambda$ (mass per unit length, \unit{kg/m}), with
+$\dd m = \lambda\,\dd x$, and for a thin plate the surface density $\sigma$ (mass per unit area,
+\unit{kg/m^2}), with $\dd m = \sigma\,\dd A$. We choose the pieces so that the density is the same
+over the whole piece and, when we can, so that the whole piece is at one distance from the axis. Below
+we work out the most important cases. The handout \emph{Integrals for mass and moment of inertia}
+works through these and more, including bodies whose density changes from place to place, step by
+step.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,rotate=-20]
+  \path[body] plot[smooth cycle,tension=0.8] coordinates
+    {(-0.3,-1.7) (1.3,-1.4) (1.7,0.0) (1.3,1.5) (0.0,1.9) (-1.4,1.2) (-1.6,-0.4)};
+  \draw[outline] plot[smooth cycle,tension=0.8] coordinates
+    {(-0.3,-1.7) (1.3,-1.4) (1.7,0.0) (1.3,1.5) (0.0,1.9) (-1.4,1.2) (-1.6,-0.4)};
+  \draw[rotaxis] (-0.25,-2.6) -- (0.25,2.7);
+  \coordinate (A) at (0.05,0.58);
+  \coordinate (D) at (1.07,0.484);
+  \draw[thick,fzcomp] (A) -- (D) node[midway,above,tag]{$r_\perp$};
+  \path[piece] ($(D)+(-0.1,-0.1)$) rectangle ($(D)+(0.1,0.1)$);
+  \node[right] at ($(D)+(0.12,-0.12)$) {$\dd m$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\textwidth}
+\caption{To find the moment of inertia of a continuous body, we cut it into small pieces, of
+mass $\dd m = \rho\,\dd V$, and add up $r_\perp^2\,\dd m$, where $r_\perp$ is the distance of the piece
+from the axis (the blue dash-dotted line).}\label{fig:dm}
+\end{minipage}
+\end{figure}
+
+\paragraph{A thin ring.} Consider a uniform thin ring (a hoop) of mass $M$ and radius $R$, turning
+about its axis, the line through its center perpendicular to its plane. Its linear density is
+$\lambda = M/2\pi R$. A short piece of the ring, which subtends the angle $\dd\theta$ at the center,
+has the length $R\,\dd\theta$ and the mass $\dd m = \lambda R\,\dd\theta$, and it is at the distance
+$r_\perp = R$ from the axis (Figure~\ref{fig:pieces}a). So
+\begin{equation}\label{eq:I-ring}
+  I = \int_0^{2\pi} R^2\,\lambda R\,\dd\theta = R^2\,(2\pi R\lambda) = MR^2 .
+\end{equation}
+In fact we did not need the integral: all the mass is at the same distance $R$ from the axis, so
+$I = R^2\int\dd m = MR^2$. For the same reason a thin-walled pipe, of any length, has $I = MR^2$ about
+its axis.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
+  \def\R{1.45}
+  \draw[fzvec!70!black,line width=2.2pt] (0,0) circle (\R);
+  \draw[fzgray!90!black] (0,0) -- (55:\R) (0,0) -- (70:\R);
+  \draw[fzcomp,line width=3.6pt] (55:\R) arc[start angle=55,end angle=70,radius=\R];
+  \node[above right=-1pt] at (63:\R) {$R\,\dd\theta$};
+  \draw (55:0.55) arc[start angle=55,end angle=70,radius=0.55];
+  \node at (62:0.85) {$\dd\theta$};
+  \draw[->] (0,0) -- (-30:\R) node[pos=0.55,below left=-2pt]{$R$};
+  \outaxis{(0,0)}
+  \node (b) at (0,-2.0) {(a)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
+  \draw[rotaxis] (0,-0.75) -- (0,0.95);
+  \rotarrow{(0,0.72)}
+  \path[body] (0,-0.08) rectangle (3.6,0.08);
+  \draw[outline] (0,-0.08) rectangle (3.6,0.08);
+  \path[piece] (2.2,-0.08) rectangle (2.42,0.08);
+  \node[above] at (2.31,0.08) {$\dd x$};
+  \draw[dim] (0,-0.4) -- (2.31,-0.4) node[midway,below=-1pt,black]{$r_\perp = x$};
+  \node[above] at (3.6,0.08) {$L$};
+  \node (b) at (1.8,-2.0) {(b)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
+  \def\R{1.6}\def\ra{0.95}\def\rb{1.2}\def\ta{35}\def\tb{55}
+  \path[body] (0,0) circle (\R);
+  \draw[outline] (0,0) circle (\R);
+  \draw[fzgray] (0,0) circle (\ra) (0,0) circle (\rb);
+  \draw[fzgray] (0,0) -- (\ta:\R) (0,0) -- (\tb:\R);
+  \path[piece] (\ta:\ra) arc[start angle=\ta,end angle=\tb,radius=\ra] -- (\tb:\rb)
+    arc[start angle=\tb,end angle=\ta,radius=\rb] -- cycle;
+  \draw[->] (0,0) -- (-60:\ra) node[pos=0.6,left=1pt]{$r$};
+  \draw (0:0.4) arc[start angle=0,end angle=\ta,radius=0.4];
+  \node at (18:0.62) {$\theta$};
+  \draw[->,lab] (-0.2,0) -- (2.0,0) node[right]{$x$};
+  \node[right=2pt] at (\ta:{(\ra+\rb)/2}) {$\dd r$};
+  \node[above left=-1pt] at ({(\ta+\tb)/2+8}:\rb) {$r\,\dd\theta$};
+  \outaxis{(0,0)}
+  \node (b) at (0,-2.0) {(c)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,font=\small,baseline=(b.base)]
+  \def\R{1.35}\def\ra{0.78}\def\rb{0.98}
+  \path[body] (0,0) circle (\R);
+  \draw[outline] (0,0) circle (\R);
+  \path[piece,even odd rule] (0,0) circle (\ra) (0,0) circle (\rb);
+  \draw[->] (0,0) -- (-50:\ra) node[pos=0.6,left=1pt]{$r$};
+  \draw[->,fzgray!60!black] (90:{\rb+0.5}) -- (90:\rb);
+  \draw[->,fzgray!60!black] (90:{\ra-0.38}) -- (90:\ra);
+  \node[above] at (90:{\rb+0.45}) {$\dd r$};
+  \outaxis{(0,0)}
+  \node (b) at (0,-2.0) {(d)};
+\end{tikzpicture}
+\caption{The pieces. (a) A short piece of a thin ring, of length $R\,\dd\theta$. (b) A short segment
+of a rod, of length $\dd x$ at the distance $x$ from an axis through one end. (c) A piece of a disk in
+polar coordinates, between the circles of radii $r$ and $r + \dd r$ and between the angles $\theta$
+and $\theta + \dd\theta$: nearly a rectangle with sides $\dd r$ and $r\,\dd\theta$. (d) All the
+pieces of (c) at the same $r$ together: a thin ring of radius $r$ and width $\dd r$, of area
+$2\pi r\,\dd r$. In (a), (c) and (d) the axis is perpendicular to the page.}\label{fig:pieces}
+\end{figure}
+
+\paragraph{A thin rod.} A thin uniform rod of mass $M$ and length $L$ turns about an axis
+perpendicular to it through one end (Figure~\ref{fig:pieces}b). Its linear density is
+$\lambda = M/L$. We put the $x$ axis along the rod, with $x = 0$ at the axis. A segment of length
+$\dd x$ at the position $x$ has the mass $\dd m = (M/L)\,\dd x$, and it is at the distance
+$r_\perp = x$ from the axis:
+\begin{equation}\label{eq:I-rod}
+  I\sub{end} = \int_0^L x^2\,\frac{M}{L}\,\dd x = \frac{M}{L}\,\frac{L^3}{3} = \frac13 ML^2 .
+\end{equation}
+Now suppose that the rod is not uniform but becomes denser toward its far end, with the linear density
+$\lambda = kx^2$, where $k$ is a constant (in \unit{kg/m^3}). Its mass is
+$M = \int_0^L kx^2\,\dd x = \frac13 kL^3$, and its moment of inertia about the end $x = 0$ is
+\begin{equation}\label{eq:I-rod-kx2}
+  I_0 = \int_0^L x^2\,kx^2\,\dd x = \frac15 kL^5 = \frac35\Bigl(\frac13 kL^3\Bigr)L^2 = \frac35 ML^2 .
+\end{equation}
+This is larger than the $\frac13 ML^2$ of a uniform rod with the same mass and length, as it should
+be: more of the mass is now near the far end, far from the axis.
+
+\paragraph{A thin disk.} A thin uniform disk of mass $M$ and radius $R$ turns about its axis, the
+line through its center perpendicular to it. Its surface density is $\sigma = M/\pi R^2$. We use polar
+coordinates $(r, \theta)$ in the plane of the disk, and cut the disk along circles centered on the
+axis and along radii (Figure~\ref{fig:pieces}c). The piece between the circles of radii $r$ and
+$r + \dd r$ and between the angles $\theta$ and $\theta + \dd\theta$ is part of a circular sector, so
+its area is the difference between the areas of two sectors,
+$\frac12\bigl[(r + \dd r)^2 - r^2\bigr]\dd\theta = r\,\dd r\,\dd\theta + \frac12(\dd r)^2\,\dd\theta$. The
+last term is smaller than the first by the factor $\dd r/2r$, so it vanishes in the limit, and
+\begin{equation}\label{eq:dA}
+  \dd A = r\,\dd r\,\dd\theta ,
+\end{equation}
+the area of a small rectangle with sides $\dd r$ and $r\,\dd\theta$. (As a check,
+$\int_0^{2\pi}\!\int_0^R r\,\dd r\,\dd\theta = 2\pi\cdot\frac12 R^2 = \pi R^2$.) The piece has the mass
+$\dd m = \sigma r\,\dd r\,\dd\theta$ and is at the distance $r_\perp = r$ from the axis:
+\begin{equation}\label{eq:I-disk}
+  I = \int_0^{2\pi}\!\!\int_0^R r^2\,\sigma\,r\,\dd r\,\dd\theta = \sigma\cdot 2\pi\cdot\frac{R^4}{4}
+    = \frac{\pi R^4}{2}\,\frac{M}{\pi R^2} = \frac12 MR^2 .
+\end{equation}
+The integral over $\theta$ only gave a factor $2\pi$, because all the pieces at the same $r$ are at
+the same distance from the axis. Adding them up first gives a thin ring of radius $r$ and width
+$\dd r$, of area $2\pi r\,\dd r$ (Figure~\ref{fig:pieces}d); this is the shortcut that the handout uses,
+$\dd m = \sigma\,2\pi r\,\dd r$.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-3-moment-of-inertia-of-a-disc/}{\emph{29.3
+Moment of Inertia of a
+Disc}}\footnote{\raggedright\url{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-3-moment-of-inertia-of-a-disc/}}
+(MIT OpenCourseWare, 8.01SC \emph{Classical Mechanics}, 2016, short). The moment of inertia
+$\frac12 MR^2$ of a uniform disk about its axis, from $\dd m = \sigma\,\dd A$, as
+in~\eqref{eq:I-disk}. Notice which pieces it adds up: the small pieces of
+Figure~\ref{fig:pieces}c or the thin rings of Figure~\ref{fig:pieces}d. Both lead to the same
+integral, $\int_0^R r^2\,\sigma\,2\pi r\,\dd r$.
+\end{aside}
+
+Now let the same disk turn about a \emph{diameter}, an axis that lies in its plane; we take the
+line $\theta = 0$, the $x$ axis of Figure~\ref{fig:pieces}c. The piece at $(r, \theta)$ is now at the
+distance $r_\perp = r|\sin\theta|$ from the axis, and
+\begin{equation}\label{eq:I-disk-diam}
+  I = \int_0^{2\pi}\!\!\int_0^R (r\sin\theta)^2\,\sigma\,r\,\dd r\,\dd\theta
+    = \sigma\,\frac{R^4}{4}\int_0^{2\pi}\sin^2\theta\,\dd\theta = \sigma\,\frac{R^4}{4}\,\pi
+    = \frac14 MR^2 ,
+\end{equation}
+where we used $\int_0^{2\pi}\sin^2\theta\,\dd\theta = \int_0^{2\pi}\frac12(1 - \cos2\theta)\,\dd\theta =
+\pi$. This is exactly half of~\eqref{eq:I-disk}. That is no coincidence, as we see next.
+
+\paragraph{The perpendicular-axis theorem.} Consider a flat body, a thin plate of any shape, lying in
+the $xy$ plane (Figure~\ref{fig:perp}). A piece of it at the point $(x, y)$ is at the distance
+$\sqrt{x^2 + y^2}$ from the $z$ axis, at the distance $|y|$ from the $x$ axis and at the distance
+$|x|$ from the $y$ axis. (In general the distance from the $x$ axis is $\sqrt{y^2 + z^2}$, but for a
+flat body in the $xy$ plane $z = 0$.) So the moments of inertia about the three axes are
+\[
+  I_z = \int (x^2 + y^2)\,\dd m , \qquad I_x = \int y^2\,\dd m , \qquad I_y = \int x^2\,\dd m ,
+\]
+and adding the last two gives the first:
+\begin{keyresult}
+\begin{equation}\label{eq:perp}
+  I_z = I_x + I_y \qquad\text{(flat body in the $xy$ plane).}
+\end{equation}
+\end{keyresult}
+This is the \textbf{perpendicular-axis theorem}: for a flat body, the moment of inertia about an axis
+perpendicular to it is the sum of the moments of inertia about two perpendicular axes that lie in
+its plane and cross the first axis. It holds only for flat bodies; for a thick body the $z^2$ terms
+that we dropped do not vanish. For the disk, the $x$ and $y$ axes are two diameters, and by symmetry
+$I_x = I_y$; so each of them is $\frac12 I_z = \frac12\bigl(\frac12 MR^2\bigr) = \frac14 MR^2$,
+which is \eqref{eq:I-disk-diam} without any integral. For a thin ring, in the same way, the moment of
+inertia about a diameter is $\frac12 MR^2$.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \path[body] plot[smooth cycle,tension=0.75] coordinates
+    {(-1.6,-0.9) (0.2,-1.5) (1.9,-1.0) (2.2,0.6) (1.2,1.7) (-0.6,1.6) (-1.9,0.6)};
+  \draw[outline] plot[smooth cycle,tension=0.75] coordinates
+    {(-1.6,-0.9) (0.2,-1.5) (1.9,-1.0) (2.2,0.6) (1.2,1.7) (-0.6,1.6) (-1.9,0.6)};
+  \draw[->,lab] (-2.3,0) -- (2.7,0) node[right]{$x$};
+  \draw[->,lab] (0,-1.9) -- (0,2.2) node[above]{$y$};
+  \coordinate (P) at (1.45,0.95);
+  \draw[densely dashed,fzgray!80!black] (P) -- (1.45,0) node[below]{$x$};
+  \draw[densely dashed,fzgray!80!black] (P) -- (0,0.95) node[left]{$y$};
+  \draw[thick,fzcomp] (0,0) -- (P) node[pos=0.55,below right=-1pt,tag]{$r_\perp$};
+  \path[piece] ($(P)+(-0.09,-0.09)$) rectangle ($(P)+(0.09,0.09)$);
+  \node[above right=-1pt] at (P) {$\dd m$};
+  \outaxis{(0,0)}
+  \node[fzaux,below left] at (-0.05,-0.05) {$z$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\caption{A flat body in the $xy$ plane; the $z$ axis points out of the page. A piece $\dd m$ at
+$(x, y)$ is at the distance $|y|$ from the $x$ axis, $|x|$ from the $y$ axis and
+$r_\perp = \sqrt{x^2 + y^2}$ from the $z$ axis. Hence $I_z = I_x + I_y$.}\label{fig:perp}
+\end{minipage}
+\end{figure}
+
+\begin{example}[A square plate]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A thin uniform square plate has mass $M$ and side $a$. Find its moment of inertia (a) about an axis
+in its plane, through its center and parallel to a side; (b) about the axis through its center
+perpendicular to it; (c) about a diagonal.
+
+(a) We put the origin at the center, with the $x$ and $y$ axes parallel to the sides, and cut the
+plate into thin strips parallel to the $x$ axis. The strip between $y$ and $y + \dd y$ has the area
+$a\,\dd y$ and the mass $\dd m = (M/a^2)\,a\,\dd y = (M/a)\,\dd y$, and all of it is at the distance
+$|y|$ from the $x$ axis:
+\[
+  I_x = \int_{-a/2}^{a/2} y^2\,\frac{M}{a}\,\dd y = \frac{M}{a}\,\frac{2}{3}\Bigl(\frac{a}{2}\Bigr)^3
+  = \frac{1}{12}Ma^2 .
+\]
+By symmetry $I_y$ is the same.
+
+(b) By the perpendicular-axis theorem, $I_z = I_x + I_y = \frac16 Ma^2$.
+
+(c) The two diagonals are also perpendicular axes in the plane of the plate, through its center, so
+the theorem gives $I_{d_1} + I_{d_2} = I_z = \frac16 Ma^2$. A quarter turn of the square takes one
+diagonal into the other, so $I_{d_1} = I_{d_2} = \frac1{12}Ma^2$: the same as about an axis parallel
+to a side. In fact, the same argument works for any pair of perpendicular axes through the center in
+the plane of the square, so every such axis gives $\frac1{12}Ma^2$.
+\end{example}
+
+\paragraph{A cylinder.} A uniform solid cylinder of mass $M$ and radius $R$, turning about its axis,
+is a stack of thin disks. Each disk, of mass $\dd m$, contributes $\frac12 R^2\,\dd m$
+by~\eqref{eq:I-disk}, and adding them up gives
+\begin{equation}\label{eq:I-cyl}
+  I = \frac12 MR^2 ,
+\end{equation}
+whatever the length of the cylinder. For a thick-walled tube, with inner radius $R_1$ and outer radius
+$R_2$, we cut it instead into thin cylindrical shells of radius $r$, thickness $\dd r$ and length
+$L$, of volume $2\pi rL\,\dd r$ (unrolled, a shell is nearly a flat sheet with sides $2\pi r$ and
+$L$). With $M = \rho\pi(R_2^2 - R_1^2)L$,
+\[
+  I = \int_{R_1}^{R_2} r^2\,\rho\,2\pi rL\,\dd r = \frac{\pi\rho L}{2}\bigl(R_2^4 - R_1^4\bigr)
+    = \frac12 M\bigl(R_1^2 + R_2^2\bigr) ,
+\]
+since $R_2^4 - R_1^4 = (R_2^2 - R_1^2)(R_2^2 + R_1^2)$. For $R_1 = 0$ this is the solid
+cylinder~\eqref{eq:I-cyl}, and for $R_1 \to R_2$ it is the thin pipe, $MR^2$.
+
+\paragraph{A sphere and a spherical shell.} For a sphere that turns about a diameter, the thin
+spherical shells that made its volume easy to find are not at one distance from the axis: the points
+of a shell near its poles are close to the axis, those on its equator far from it. Stacking thin disks
+perpendicular to the axis, as for the cylinder, works (see the handout), but the simplest route uses a
+three-dimensional version of the perpendicular-axis trick. Put the origin at
+the center of the sphere. A piece $\dd m$ at the point $(x, y, z)$ is at the distance
+$\sqrt{y^2 + z^2}$ from the $x$ axis, $\sqrt{z^2 + x^2}$ from the $y$ axis and $\sqrt{x^2 + y^2}$
+from the $z$ axis, so for \emph{any} body
+\begin{equation}\label{eq:Ixyz}
+  I_x + I_y + I_z = \int\bigl[(y^2 + z^2) + (z^2 + x^2) + (x^2 + y^2)\bigr]\dd m = 2\int r^2\,\dd m ,
+\end{equation}
+where $r$ is the distance of the piece from the origin. A uniform sphere, or a uniform spherical
+shell, looks the same from every direction, so its moments of inertia about the three axes are equal,
+$I_x = I_y = I_z = I$, and \eqref{eq:Ixyz} gives $3I = 2\int r^2\,\dd m$, or
+\begin{equation}\label{eq:I-23}
+  I = \frac23\int r^2\,\dd m \qquad\text{(sphere or spherical shell, about a diameter).}
+\end{equation}
+Now the distance $r$ is the same for all the points of a thin spherical shell, so we can use such
+shells as our pieces. For a uniform solid sphere of mass $M$ and radius $R$, the density is
+$\rho = M/\frac43\pi R^3$; the shell of radius $r$ and thickness $\dd r$ has the volume
+$4\pi r^2\,\dd r$ (its area times its thickness), so $\dd m = \rho\,4\pi r^2\,\dd r$ and
+\[
+  \int r^2\,\dd m = \int_0^R r^2\,\rho\,4\pi r^2\,\dd r = \frac{4\pi\rho R^5}{5} = \frac35 MR^2 .
+\]
+For a thin spherical shell of mass $M$ and radius $R$, all the mass is at $r = R$, so
+$\int r^2\,\dd m = MR^2$. Then \eqref{eq:I-23} gives
+\begin{keyresult}
+\begin{equation}\label{eq:I-sphere}
+  I\sub{sphere} = \frac25 MR^2 , \qquad I\sub{shell} = \frac23 MR^2 .
+\end{equation}
+\end{keyresult}
+The shell has the larger moment of inertia: all of its mass is at the surface. But it is less than
+the $MR^2$ of a ring of the same mass and radius, because the parts of the shell near the poles are
+close to the axis.
+
+\begin{table}[tb]
+\centering
+\caption{Moments of inertia of uniform bodies of mass $M$ and radius $R$. ``Thin'' means that the
+thickness is negligible; ``perpendicular'' means perpendicular to the rod or to the
+plate.}\label{tab:I}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Body & Axis & $I$ \\
+  \midrule
+  Thin rod, length $L$ & perpendicular, through one end & $\frac13 ML^2$ \\
+  & perpendicular, through the center & $\frac1{12}ML^2$ \\
+  Thin ring or thin-walled pipe & its axis & $MR^2$ \\
+  Thin ring & a diameter & $\frac12 MR^2$ \\
+  Thin disk or solid cylinder & its axis & $\frac12 MR^2$ \\
+  Thin disk & a diameter & $\frac14 MR^2$ \\
+  Tube, radii $R_1$ and $R_2$ & its axis & $\frac12 M(R_1^2 + R_2^2)$ \\
+  Thin square plate, side $a$ & perpendicular, through the center & $\frac16 Ma^2$ \\
+  & in its plane, through the center & $\frac1{12}Ma^2$ \\
+  Solid sphere & a diameter & $\frac25 MR^2$ \\
+  Thin spherical shell & a diameter & $\frac23 MR^2$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.34\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\R{1.9}
+  \path[body] (0,0) circle (\R);
+  \draw[outline] (0,0) circle (\R);
+  \draw[outline,densely dashed] (0,0) ellipse [x radius=\R, y radius=0.5];
+  \draw[rotaxis] (0,-2.3) -- (0,2.4) node[above]{$z$};
+  \coordinate (P) at (1.3,1.05);
+  \draw[very thick] (0,0) -- (P) node[pos=0.72,below right=-2pt,tag]{$r$};
+  \draw[thick,fzcomp] (0,1.05) -- (P) node[midway,above,tag]{$r_\perp$};
+  \pgfmathsetmacro{\ang}{atan2(1.05,1.3)}
+  \draw (0,0.48) arc[start angle=90,end angle=\ang,radius=0.48];
+  \node at ({(90+\ang)/2}:0.7) {$\theta$};
+  \fill[fzcomp] (P) circle (0.06);
+  \fill (0,0) circle (0.03);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\textwidth}
+\caption{A sphere turning about a diameter, the $z$ axis. A piece at the distance $r$ from the
+center, at the angle $\theta$ from the axis, is at the distance $r_\perp = r\sin\theta$ from the
+axis. The dashed ellipse is the equator.}\label{fig:sphere}
+\end{minipage}
+\end{figure}
+
+If you know spherical coordinates, you can also do the integral directly. A point is given by its
+distance $r$ from the center, the angle $\theta$ between its position vector and the $z$ axis, and
+the angle $\phi$ around the $z$ axis (as is usual for spherical coordinates, $\theta$ is now measured
+from the axis and $\phi$ around it, the reverse of the letters in Figure~\ref{fig:cyl}); it is at the
+distance $r_\perp = r\sin\theta$ from the axis
+(Figure~\ref{fig:sphere}). The small box between $r$ and $r + \dd r$, $\theta$ and
+$\theta + \dd\theta$, $\phi$ and $\phi + \dd\phi$ has the sides $\dd r$, $r\,\dd\theta$ and
+$r\sin\theta\,\dd\phi$, so its volume is $\dd V = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$, with $r$
+from $0$ to $R$, $\theta$ from $0$ to $\pi$ and $\phi$ from $0$ to $2\pi$. Then
+\[
+  I = \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^R \rho\,(r\sin\theta)^2\,r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi
+    = \rho\,\frac{R^5}{5}\cdot\frac43\cdot 2\pi = \frac{8}{15}\pi\rho R^5 = \frac25 MR^2 ,
+\]
+using $\int_0^\pi\sin^3\theta\,\dd\theta = \frac43$ (substitute $u = \cos\theta$).
+
+How the mass is distributed inside matters. The Earth is not uniform: its iron core is much denser
+than its rocky mantle, and its moment of inertia about its axis is about $0.33\,MR^2$, less than
+$\frac25 MR^2$, because more of its mass is near the center. With $M = \qty{5.97e24}{kg}$,
+$R = \qty{6.37e6}{m}$ and the $\omega = \qty{7.29e-5}{rad/s}$ of the clock example, its kinetic energy
+of rotation is
+$K = \frac12(0.33)(\qty{5.97e24}{kg})(\qty{6.37e6}{m})^2(\qty{7.29e-5}{rad/s})^2 = \qty{2.1e29}{J}$.
+
+Table~\ref{tab:I} collects our results (the rod about its center is found in
+Section~\ref{sec:parallel}).
+
+\begin{aside}
+\textbf{Simulation:}
+\href{https://ophysics.com/r4.html}{\emph{Rotational Inertia and
+Torque}}\footnote{\url{https://ophysics.com/r4.html}} (oPhysics: Interactive Physics Simulations,
+Tom Walsh; it runs in the browser). A round body turns about an axis through its center: a solid
+sphere, a spherical shell, a solid cylinder or a thin-walled cylinder, with the mass and radius that
+you choose. The simulation turns it with a steady twist, a torque, which we meet in the Week~9
+notes; here we use it only to compare the bodies. Give them all the same $M$ and $R$: the solid
+sphere speeds up fastest and the thin-walled cylinder slowest, in the order of their moments of
+inertia in Table~\ref{tab:I}, $\frac25$, $\frac12$, $\frac23$ and $1$ times $MR^2$. The spherical
+shell lags behind the solid sphere because all of its mass is at the surface, far from the axis.
+\end{aside}
+
+
+%----------------------------------------------------------------------
+\FloatBarrier
+\subsection{The parallel-axis theorem}\label{sec:parallel}
+
+We have seen that the moment of inertia of a body depends on the axis. There is, however, a simple
+relation between the moments of inertia about two \emph{parallel} axes when one of them passes
+through the center of mass. Let $I\sub{cm}$ be the moment of inertia of a body of mass $M$ about an
+axis through its center of mass. Its moment of inertia about a parallel axis through a point $P$, at
+the distance $d$ from the first, is
+\begin{keyresult}
+\begin{equation}\label{eq:parallel}
+  I_P = I\sub{cm} + Md^2 .
+\end{equation}
+\end{keyresult}
+This is the \textbf{parallel-axis theorem}.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.2]
+  \path[body] plot[smooth cycle,tension=0.75] coordinates
+    {(-1.4,-1.2) (0.6,-1.5) (2.3,-0.9) (2.7,0.6) (1.6,1.6) (-0.4,1.5) (-1.7,0.4)};
+  \draw[outline] plot[smooth cycle,tension=0.75] coordinates
+    {(-1.4,-1.2) (0.6,-1.5) (2.3,-0.9) (2.7,0.6) (1.6,1.6) (-0.4,1.5) (-1.7,0.4)};
+  \coordinate (P) at (-0.9,-0.6);
+  \coordinate (C) at (0.85,0.1);
+  \coordinate (M) at (1.85,1.05);
+  \draw[->,very thick,fzboard] (P) -- (C) node[pos=0.5,below right=-2pt]{$\vec{d}$};
+  \draw[->,thick,fzvec] (P) -- (M) node[pos=0.55,above left=-2pt]{$\vec{r}_i$};
+  \draw[->,thick,fzcomp] (C) -- (M) node[pos=0.5,below right=-2pt]{$\vec{r}_i'$};
+  \fill (M) circle (1.8pt) node[above right=-1pt]{$m_i$};
+  \outaxis{(P)}
+  \outaxis{(C)}
+  \node[below left] at ($(P)+(-0.05,-0.05)$) {$P$};
+  \node[below=2pt] at (C) {cm};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\caption{The parallel-axis theorem, seen along the two axes, which are perpendicular to the page:
+one through the center of mass (cm), the other through the point $P$, at the distance $d$ from it.
+All the vectors lie in the plane of the page, perpendicular to the axes: $\vec{r}_i$ and
+$\vec{r}_i'$ go from the two axes to the particle $m_i$, and $\vec{r}_i = \vec{d} +
+\vec{r}_i'$.}\label{fig:parallel}
+\end{minipage}
+\end{figure}
+
+The proof is short. Only distances from the axes matter, so we work in a plane perpendicular to the
+two axes (Figure~\ref{fig:parallel}): for every particle we keep only the part of its position that is
+perpendicular to the axes, since the part along the axes does not change its distance from them. Let
+$\vec{r}_i$ be the vector from the axis through $P$ to the particle $m_i$, $\vec{r}_i'$ the vector
+from the axis through the center of mass to the same particle, and $\vec{d}$ the vector from the
+first axis to the second, so that $|\vec{d}| = d$ and
+\begin{equation}\label{eq:ri}
+  \vec{r}_i = \vec{d} + \vec{r}_i' .
+\end{equation}
+($\vec{r}_i'$ is the part perpendicular to the axes of the position $\vec{r}_i^{\,*}$ of the particle
+relative to the center of mass, in the notation of the Week~7 notes.) Then $|\vec{r}_i|$ is the distance of the particle from the axis through $P$, and
+\begin{equation}\label{eq:parallel-proof}
+\begin{split}
+  I_P = \sum_i m_i\,\vec{r}_i\cdot\vec{r}_i
+      &= \sum_i m_i\,(\vec{d} + \vec{r}_i')\cdot(\vec{d} + \vec{r}_i')
+       = \sum_i m_i\bigl(d^2 + 2\vec{d}\cdot\vec{r}_i' + \vec{r}_i'\cdot\vec{r}_i'\bigr) \\
+      &= Md^2 + 2\vec{d}\cdot\sum_i m_i\vec{r}_i' + \sum_i m_i\,\vec{r}_i'\cdot\vec{r}_i' ,
+\end{split}
+\end{equation}
+where we used $\sum_i m_i = M$, and took the constant vector $\vec{d}$ out of the sum. The last term
+is $I\sub{cm}$, since $|\vec{r}_i'|$ is the distance of the particle from the axis through the center
+of mass. The middle term is zero: $\sum_i m_i\vec{r}_i^{\,*}$ is $M$ times the position of the center
+of mass measured from the center of mass itself, which is zero (Section~9.2.3 of the Week~7 notes),
+and so its part perpendicular to the axes, $\sum_i m_i\vec{r}_i'$, is zero too. This proves
+\eqref{eq:parallel}. For a continuous body the sums become integrals, and nothing else changes.
+
+\begin{aside}
+\textbf{Video:}
+\href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-6-derivation-of-the-parallel-axis-theorem}{\emph{29.6
+Derivation of the Parallel Axis
+Theorem}}\footnote{\raggedright\url{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-6-derivation-of-the-parallel-axis-theorem}}
+(MIT OpenCourseWare, 8.01SC \emph{Classical Mechanics}, 2016, short). The same proof as above, for
+a continuous body: for each piece $\dd m$ the lesson compares its distances from the two axes, and
+the cross term, our middle term in~\eqref{eq:parallel-proof}, drops out because the center of mass
+is at the origin of the coordinates measured from it.
+\end{aside}
+
+Since $Md^2$ is never negative, \emph{of all the axes parallel to a given direction, the one through
+the center of mass gives the smallest moment of inertia}, as we found for the two balls of
+Example~\ref{ex:dumbbell}. There, $I_c = \frac23 mL^2$ about the center of mass, and the middle of the
+rod is at $d = \frac23 L - \frac12 L = \frac16 L$ from it, so
+$I_b = \frac23 mL^2 + (3m)(\frac16 L)^2 = \frac34 mL^2$, as we found directly.
+
+The theorem also says something about the kinetic energy. Multiplying \eqref{eq:parallel} by
+$\frac12\omega^2$, the kinetic energy of a body that rotates about the axis through $P$ is
+\begin{equation}\label{eq:K-split}
+  K = \frac12 I_P\,\omega^2 = \frac12 I\sub{cm}\,\omega^2 + \frac12 Md^2\omega^2
+    = \frac12 I\sub{cm}\,\omega^2 + \frac12 Mv\sub{cm}^2 ,
+\end{equation}
+because the center of mass moves on a circle of radius $d$ around the axis, with the speed
+$v\sub{cm} = \omega d$. The kinetic energy is the sum of the kinetic energy of rotation about the
+center of mass and the kinetic energy of the motion of the center of mass, as if all the mass were
+there. This is the Mozzi--Chasles picture again, rotation about the center of mass plus motion of the
+center of mass, and it is the rigid-body form of the result of the Week~7 notes that the kinetic
+energy of a system is the kinetic energy of its center of mass plus the kinetic energy of the motion
+relative to the center of mass. In the Week~9 notes it will be the key to bodies that roll.
+
+\paragraph{Examples.} A uniform disk of mass $M$ and radius $R$ turns about an axis perpendicular to
+it through a point of its rim. The center of mass is at the center, $d = R$, and by~\eqref{eq:I-disk}
+\begin{equation}\label{eq:I-disk-rim}
+  I = I\sub{cm} + MR^2 = \frac12 MR^2 + MR^2 = \frac32 MR^2 .
+\end{equation}
+We can also use the theorem the other way round. For a uniform rod we found $I\sub{end} = \frac13 ML^2$
+about one end~\eqref{eq:I-rod}. Its center of mass is at its middle, at $d = L/2$ from the end, so
+$\frac13 ML^2 = I\sub{cm} + M(L/2)^2$, and
+\begin{equation}\label{eq:I-rod-cm}
+  I\sub{cm} = \frac13 ML^2 - \frac14 ML^2 = \frac1{12}ML^2 .
+\end{equation}
+As a check, the integral with the axis at the middle gives the same:
+$\int_{-L/2}^{L/2} x^2\,(M/L)\,\dd x = (M/L)\,\frac23(L/2)^3 = \frac1{12}ML^2$.
+
+\begin{example}[Moving between two axes]
+\setlength{\parskip}{0.5em plus 0.1em}%
+For the rod with the linear density $\lambda = kx^2$ ($0 \le x \le L$), we found $I_0 = \frac35 ML^2$
+about the end $x = 0$, in~\eqref{eq:I-rod-kx2}. Find its moment of inertia about an axis through the
+other end, $x = L$, perpendicular to the rod.
+
+It would be wrong to write $I_L = I_0 + ML^2$: the parallel-axis theorem relates an axis through the
+center of mass to a parallel axis, and neither end is the center of mass. So we go by way of the center
+of mass. It is at
+\[
+  x\sub{cm} = \frac1M\int x\,\dd m = \frac1M\int_0^L x\,kx^2\,\dd x = \frac{kL^4/4}{kL^3/3} = \frac34 L ,
+\]
+closer to the heavy end. First, from $x = 0$ to the center of mass, $d = \frac34 L$:
+\[
+  I\sub{cm} = I_0 - M\Bigl(\frac34 L\Bigr)^2 = \Bigl(\frac35 - \frac9{16}\Bigr)ML^2 = \frac3{80}ML^2 .
+\]
+Then from the center of mass to $x = L$, $d = \frac14 L$:
+\[
+  I_L = I\sub{cm} + M\Bigl(\frac14 L\Bigr)^2 = \Bigl(\frac3{80} + \frac5{80}\Bigr)ML^2 = \frac1{10}ML^2 .
+\]
+The direct integral agrees: the piece at $x$ is at the distance $L - x$ from the new axis, and
+$\int_0^L (L - x)^2\,kx^2\,\dd x = kL^5\bigl(\frac13 - \frac12 + \frac15\bigr) = \frac1{30}kL^5 =
+\frac1{10}ML^2$. The moment of inertia about the heavy end is six times smaller than about the light
+end, because the heavy part of the rod is then close to the axis.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\L{3.4}
+  % the stick, horizontal at the start
+  \path[body] (0,-0.07) rectangle (\L,0.07);
+  \draw[outline] (0,-0.07) rectangle (\L,0.07);
+  \fill (\L/2,0) circle (1.6pt);
+  % the stick, hanging at the bottom
+  \draw[densely dashed,fzvec!70!black] (-0.07,0) rectangle (0.07,-\L);
+  \fill (0,-\L/2) circle (1.6pt);
+  % pivot
+  \fill[fzgray!80!black] (0,0) circle (0.09);
+  \draw[fzgray!80!black,thick] (-0.3,0.4) -- (0,0) -- (0.3,0.4);
+  \fill[pattern=north east lines,pattern color=fzgray] (-0.5,0.4) rectangle (0.5,0.55);
+  % swing
+  \draw[->,thick,fzaux] (-12:3.0) arc[start angle=-12,end angle=-66,radius=3.0];
+  \node[fzaux] at (-36:3.3) {$\omega$};
+  \draw[velo] (0,-\L) -- (-1.3,-\L) node[left]{$\vec{v}$};
+  % drop of the center of mass
+  \draw[densely dotted,fzgray] (0.15,-\L/2) -- (1.95,-\L/2);
+  \draw[dim] (1.85,0) -- (1.85,-\L/2) node[midway,right,black]{$L/2$};
+  \node[above] at (\L,0.07) {$L$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\caption{A uniform stick, pivoted at one end, is released from rest in the horizontal position
+(solid) and swings down; the dashed outline shows it at the bottom. Its center of mass, the dot,
+falls by $L/2$.}\label{fig:stick}
+\end{minipage}
+\end{figure}
+
+\begin{example}[A falling stick]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A uniform meter stick, of mass $M$ and length $L = \qty{1.00}{m}$, can turn without friction about a
+horizontal axle through one end. It is held horizontal and released (Figure~\ref{fig:stick}). Find
+its angular speed when it hangs vertically, and the speed of its free end at that moment.
+
+Only gravity does work (the axle does none), so the mechanical energy is conserved. By~\eqref{eq:U-cm}
+the potential energy of the stick decreases by $Mg\,(L/2)$, since its center of mass falls by $L/2$;
+this becomes the kinetic energy $\frac12 I\omega^2$, with $I = \frac13 ML^2$ about the end:
+\[
+  Mg\,\frac{L}{2} = \frac12\Bigl(\frac13 ML^2\Bigr)\omega^2 , \qquad\Rightarrow\qquad
+  \omega = \sqrt{\frac{3g}{L}} = \sqrt{\frac{3(\qty{9.8}{m/s^2})}{\qty{1.00}{m}}} = \qty{5.4}{rad/s} .
+\]
+The free end moves with $v = L\omega = \sqrt{3gL} = \qty{5.4}{m/s}$. This is \emph{more} than the speed
+$\sqrt{2gL} = \qty{4.4}{m/s}$ of a stone that falls freely through the same height $L$. There is no
+contradiction: the energy is shared by the whole stick, and the parts near the axle move slowly, so
+the far end can move faster; the parts of the stick push and pull on each other, and they do not
+fall freely. We can also check the result with~\eqref{eq:K-split}: with $v\sub{cm} = \omega L/2$
+and $I\sub{cm} = \frac1{12}ML^2$, $K = \frac12\bigl(\frac1{12} + \frac14\bigr)ML^2\omega^2 =
+\frac16 ML^2\omega^2 = \frac12\bigl(\frac13 ML^2\bigr)\omega^2$, as before.
+\end{example}
+
+\begin{aside}
+\textbf{Demonstration:}
+\href{https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g}{\emph{Falling
+Faster than `g'}}\footnote{\url{https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g}}
+(Harvard Natural Sciences Lecture Demonstrations, a demonstration page). A board hinged at one end
+is released together with a ball that rests near its free end. The end of the board falls faster
+than the ball, which falls freely, and the ball lands in a cup fixed to the board. This is the
+surprise of the example above, where the free end of the stick reaches the speed $\sqrt{3gL}$, more
+than the $\sqrt{2gL}$ of a stone that falls freely through the same height: the parts of the board
+push and pull on each other, and they do not fall freely. Why the end can fall with an acceleration
+larger than $g$ (for a stick that starts horizontal, $\frac32 g$ at the first instant) needs the
+torque, which we meet in the Week~9 notes.
+\end{aside}
+
+%======================================================================
+\section*{Videos and simulations for this week}
+\begin{itemize}[nosep]
+\item \href{https://oyc.yale.edu/node/1558}{\emph{Lecture~9 -- Rotations, Part~I: Dynamics of
+  Rigid Bodies}} (Open Yale Courses, Ramamurti Shankar; optional full lecture): the whole chapter.
+\item \href{https://www.youtube.com/watch?v=fmXFWi-WfyU}{\emph{Rotational Motion: Crash Course
+  Physics \#11}} (CrashCourse): Sections~\ref{sec:angvel}--\ref{sec:linang}, review of angular
+  velocity, angular acceleration and the motion of a point of the body.
+\item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/29/}{\emph{29.1
+  Kinetic Energy of Rotation}} (MIT OpenCourseWare, 8.01SC): Section~\ref{sec:Kr}, the kinetic
+  energy of rotation and the moment of inertia.
+\item \href{https://lecturedemos.ph.utexas.edu/demo/68}{\emph{Moment of Inertia: Wands}}
+  (University of Texas at Austin, Physics Lecture Demonstrations): Section~\ref{sec:Kr}, mass far
+  from the axis counts more.
+\item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-3-moment-of-inertia-of-a-disc/}{\emph{29.3
+  Moment of Inertia of a Disc}} (MIT OpenCourseWare, 8.01SC): Section~\ref{sec:calcI}, the moment
+  of inertia of a thin disk.
+\item \href{https://ophysics.com/r4.html}{\emph{Rotational Inertia and Torque}} (oPhysics
+  simulation, Tom Walsh): Section~\ref{sec:calcI}, round bodies of the same mass and radius
+  compared.
+\item \href{https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-6-derivation-of-the-parallel-axis-theorem}{\emph{29.6
+  Derivation of the Parallel Axis Theorem}} (MIT OpenCourseWare, 8.01SC):
+  Section~\ref{sec:parallel}, the proof of the theorem.
+\item \href{https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g}{\emph{Falling
+  Faster than `g'}} (Harvard Natural Sciences Lecture Demonstrations, demonstration page):
+  Section~\ref{sec:parallel}, a falling stick.
+\end{itemize}
+
+\needspace{8\baselineskip}
+\section*{About these notes}
+These notes are not original. They draw heavily on the books listed in the Week~1 notes, on Walter Lewin's 8.01x Classical Mechanics lectures at MIT, and on the Dynamics and Relativity courses taught at different times by Stephen Siklos and David Tong at the University of Cambridge. They are not official course notes of FIZ~101: they are written only to help the students of Mehmet \"Ozkan's section. Istanbul Technical University and its Department of Physics Engineering bear no responsibility for them.
+
+\end{document}
