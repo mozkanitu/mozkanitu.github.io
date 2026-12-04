@@ -5,12 +5,12 @@
 # Needs pdflatex and latexmk, with the TeX Live packages listed in ../physics-1-notes/build.sh,
 # and the shared style ../physics-1-notes/fiz101notes.sty.
 # Usage: sh _src/physics-1-integrals/build.sh [output folder]
-#   (default: /tmp/claude-0/s/097302489477/scratchpad/integrals/out)
+#   (default: out/ next to this script, which is gitignored)
 # Builds in a temporary folder, so no build files are left next to the source. Prints, for each
 # version, the number of pages, overfull boxes and undefined references, or the LaTeX error.
 HERE=$(cd "$(dirname "$0")" && pwd)
 STY=$(cd "$HERE/../physics-1-notes" && pwd)
-OUT=${1:-/tmp/claude-0/s/097302489477/scratchpad/integrals/out}
+OUT=${1:-$HERE/out}
 mkdir -p "$OUT" || exit 1
 OUT=$(cd "$OUT" && pwd)
 TMP=$(mktemp -d)
