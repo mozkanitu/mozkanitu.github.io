@@ -2,6 +2,7 @@
   "lead_seconds": 150,
   "quizzes": [
     {"id": "quiz1", "secret": "QUIZ_1_KEY", "release": "2026-10-12T11:30:00Z", "note": "Quiz 1, Monday 12 October 2026, 14:30 Istanbul"},
-    {"id": "quiz2", "secret": "QUIZ_2_KEY", "release": "2026-11-04T10:30:00Z", "note": "Quiz 2, Wednesday 4 November 2026, 13:30 Istanbul; start until 13:40, 15 minutes, closes 13:55"}
+    {"id": "quiz2", "secret": "QUIZ_2_KEY", "release": "2026-11-04T10:30:00Z", "note": "Quiz 2, Wednesday 4 November 2026, 13:30 Istanbul; start until 13:40, 15 minutes, closes 13:55"},
+    {"id": "quiz3", "secret": "QUIZ_3_KEY", "release": "2026-12-09T10:30:00Z", "note": "Quiz 3, Wednesday 9 December 2026, 13:30 Istanbul; start until 13:40, 15 minutes, closes 13:55"}
   ]
 }
