@@ -196,11 +196,11 @@ This is the weight of a mass of about \qty{0.03}{mg}, and about $5\times10^{-10}
 student's own weight, $mg = \qty{686}{N}$. No wonder we never notice the gravitational pull of the
 people and things around us: it is swamped by the pull of the Earth and by every other force, the
 friction of the chair, for example. For the Earth and the Moon,
-\[
+\begin{align*}
   F_g = \frac{GM\sub{E}M\sub{Moon}}{r^2}
-  = \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})(\qty{7.35e22}{kg})}{(\qty{3.84e8}{m})^2}
-  = \qty{1.99e20}{N} .
-\]
+  &= \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})(\qty{7.35e22}{kg})}{(\qty{3.84e8}{m})^2} \\
+  &= \qty{1.99e20}{N} .
+\end{align*}
 Gravity is the weakest of the forces of nature (between two protons it is about $10^{36}$ times
 weaker than their electric repulsion), but it always attracts and it adds up. Between bodies of
 astronomical mass it is the force that matters.
@@ -217,10 +217,10 @@ astronomical mass it is the force that matters.
   \shade[ball color=fzgray!60] (M) circle (0.16);
   \node[below=6pt] at (E) {Earth};
   \node[above left=1pt] at (M) {Moon};
-  \draw[densely dashed,fzgray] (E) -- (3.9,0) node[right,black]{to the Sun};
-  \draw[densely dotted,fzgray] (M) -- (3.9,2.3);
+  \draw[densely dashed,fzgray] (E) -- (3.3,0) node[below left,black]{to the Sun};
+  \draw[densely dotted,fzgray] (M) -- (3.3,2.3);
   % forces on the Moon, to scale: F_S = 4.34, F_E = 1.99 (units of 1e20 N); 1 unit = 0.5 cm
-  \draw[force] (M) -- ++(2.17,0) node[right]{$\vec{F}_{\on{Sun}{Moon}}$};
+  \draw[force] (M) -- ++(2.17,0) node[above left=0pt and -6pt]{$\vec{F}_{\on{Sun}{Moon}}$};
   \draw[force] (M) -- ++(0,-0.995) node[left]{$\vec{F}_{\on{E}{Moon}}$};
   \draw[densely dashed,fzcomp!70] (2.17,2.3) -- (2.17,1.305) -- (0,1.305);
   \draw[->,very thick,fzboard] (M) -- (2.17,1.305) node[below right=-2pt]{$\vec{F}\sub{net}$};
@@ -244,10 +244,12 @@ to the Earth as seen from the Moon, and at the same distance, \qty{1.50e11}{m}. 
 gravitational force on the Moon.
 
 The Earth pulls on the Moon with \qty{1.99e20}{N} (Example~\ref{ex:strength}). The Sun pulls on it with
-\[
-  F_{\on{Sun}{Moon}} = \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{1.99e30}{kg})(\qty{7.35e22}{kg})}{(\qty{1.50e11}{m})^2}
-  = \qty{4.34e20}{N} ,
-\]
+$F_{\on{Sun}{Moon}} = GM\sub{Sun}M\sub{Moon}/r^2$, that is,
+\begin{align*}
+  F_{\on{Sun}{Moon}}
+  &= \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{1.99e30}{kg})(\qty{7.35e22}{kg})}{(\qty{1.50e11}{m})^2} \\
+  &= \qty{4.34e20}{N} ,
+\end{align*}
 more than twice as much. The two forces are perpendicular, so the net force has the magnitude
 $\sqrt{4.34^2 + 1.99^2}\times\qty{e20}{N} = \qty{4.77e20}{N}$, and it makes the angle $\theta$ with
 the direction to the Sun, where $\tan\theta = 1.99/4.34 = 0.458$, so $\theta = \ang{24.6}$.
@@ -695,9 +697,11 @@ Now we can see how $U = mgy$ arises from \eqref{eq:Ur}. A body at the height $y$
 is at the distance $r = R\sub{E} + y$ from the center. With the binomial approximation,
 $(1 + x)^{-1} \approx 1 - x + x^2$ for small $x$,
 \begin{equation}\label{eq:Umgy}
+\begin{split}
   U = -\frac{GM\sub{E}m}{R\sub{E}}\Bigl(1 + \frac{y}{R\sub{E}}\Bigr)^{-1}
-  \approx -\frac{GM\sub{E}m}{R\sub{E}} + \frac{GM\sub{E}m}{R\sub{E}^2}\,y - \frac{GM\sub{E}m}{R\sub{E}^3}\,y^2
-  = -\frac{GM\sub{E}m}{R\sub{E}} + mgy\Bigl(1 - \frac{y}{R\sub{E}}\Bigr) ,
+  &\approx -\frac{GM\sub{E}m}{R\sub{E}} + \frac{GM\sub{E}m}{R\sub{E}^2}\,y - \frac{GM\sub{E}m}{R\sub{E}^3}\,y^2 \\
+  &= -\frac{GM\sub{E}m}{R\sub{E}} + mgy\Bigl(1 - \frac{y}{R\sub{E}}\Bigr) ,
+\end{split}
 \end{equation}
 where we used $g = GM\sub{E}/R\sub{E}^2$ \eqref{eq:gsurface}. The first term is a constant, which
 we may drop, since only differences of $U$ matter. What remains is $mgy$, with a correction of
@@ -781,8 +785,10 @@ $r\sub{max}$ and at rest. By \eqref{eq:Egrav},
   r\sub{max} = \frac{R\sub{E}}{1 - v_0^2R\sub{E}/2GM\sub{E}} = \frac{R\sub{E}}{1 - v_0^2/2gR\sub{E}} ,
 \]
 with $g = GM\sub{E}/R\sub{E}^2 = \qty{9.82}{m/s^2}$. Here
-$v_0^2/2gR\sub{E} = (\qty{5.0e3}{m/s})^2/[2(\qty{9.82}{m/s^2})(\qty{6.37e6}{m})] = 0.200$, so
-$r\sub{max} = R\sub{E}/0.800 = 1.25\,R\sub{E}$: the probe rises to the height
+\[
+  \frac{v_0^2}{2gR\sub{E}} = \frac{(\qty{5.0e3}{m/s})^2}{2(\qty{9.82}{m/s^2})(\qty{6.37e6}{m})} = 0.200 ,
+\]
+so $r\sub{max} = R\sub{E}/0.800 = 1.25\,R\sub{E}$: the probe rises to the height
 $0.25\,R\sub{E} = \qty{1590}{km}$. With a constant $g$ we would have found $h = v_0^2/2g =
 \qty{1270}{km}$ \textup{(3.16)}, 20\% too low: as the probe rises, gravity weakens and slows it down
 less. For a slow probe the two answers agree: if $x = v_0^2/2gR\sub{E}$ is small,
@@ -913,10 +919,10 @@ apparent weight of an astronaut of mass $m$ on board.
 
 The radius of the orbit is $r = \qty{6.37e6}{m} + \qty{0.40e6}{m} = \qty{6.77e6}{m}$, so by
 \eqref{eq:vcirc}
-\[
-  v = \sqrt{\frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})}{\qty{6.77e6}{m}}} = \qty{7.67}{km/s} ,
-  \qquad T = \frac{2\pi(\qty{6.77e6}{m})}{\qty{7.67e3}{m/s}} = \qty{5550}{s} = \qty{92}{min} ,
-\]
+\begin{gather*}
+  v = \sqrt{\frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})}{\qty{6.77e6}{m}}} = \qty{7.67}{km/s} , \\
+  T = \frac{2\pi(\qty{6.77e6}{m})}{\qty{7.67e3}{m/s}} = \qty{5550}{s} = \qty{92}{min} ,
+\end{gather*}
 in agreement with the \qty{7.7}{km/s} of the Week~4 notes. The station goes around the Earth about
 16 times a day.
 
@@ -937,11 +943,11 @@ radius of this orbit.
 
 The satellite must go around the Earth once while the Earth turns once relative to the stars,
 $T = \qty{8.62e4}{s}$, in the same direction (eastward). Solving \eqref{eq:vcirc} for $r$,
-\[
+\begin{align*}
   r = \Bigl(\frac{GM\sub{E}T^2}{4\pi^2}\Bigr)^{1/3}
-  = \Bigl(\frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})(\qty{8.62e4}{s})^2}{4\pi^2}\Bigr)^{1/3}
-  = \qty{4.22e7}{m} ,
-\]
+  &= \Bigl(\frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})(\qty{8.62e4}{s})^2}{4\pi^2}\Bigr)^{1/3} \\
+  &= \qty{4.22e7}{m} ,
+\end{align*}
 about $6.6\,R\sub{E}$, or \qty{35800}{km} above the surface; the satellite moves at
 $2\pi r/T = \qty{3.07}{km/s}$. The orbit must also lie in the plane of the equator. The plane of
 every orbit passes through the center of the Earth (the force always points there), so a satellite
@@ -1275,11 +1281,11 @@ With $a$ in AU and $T$ in years, Kepler's third law reads $T^2 = a^3$, so
 $a = 76^{2/3} = 17.9$~AU $= \qty{2.69e12}{m}$. By \eqref{eq:rpra}, $r_a = 2a - r_p = 35.2$~AU, beyond
 the orbit of Neptune (30~AU), and $e = 1 - r_p/a = 0.967$. By \eqref{eq:visviva} at the perihelion,
 $r_p = \qty{8.85e10}{m}$, with $GM\sub{Sun} = \qty{1.33e20}{m^3/s^2}$,
-\[
+\begin{align*}
   v_p = \sqrt{GM\sub{Sun}\Bigl(\frac{2}{r_p} - \frac{1}{a}\Bigr)}
-  = \sqrt{(\qty{1.33e20}{m^3/s^2})\Bigl(\frac{2}{\qty{8.85e10}{m}} - \frac{1}{\qty{2.69e12}{m}}\Bigr)}
-  = \qty{54.3}{km/s} ,
-\]
+  &= \sqrt{(\qty{1.33e20}{m^3/s^2})\Bigl(\frac{2}{\qty{8.85e10}{m}} - \frac{1}{\qty{2.69e12}{m}}\Bigr)} \\
+  &= \qty{54.3}{km/s} ,
+\end{align*}
 and by \eqref{eq:rpvp}, $v_a = v_p\,r_p/r_a = (\qty{54.3}{km/s})(0.59/35.2) = \qty{0.91}{km/s}$. The comet
 rushes through the inner solar system in a few months, sixty times faster than it crawls around its
 aphelion, where it spends most of its 76 years. (The term $1/a$ is small here: near the Sun, the comet
@@ -1442,8 +1448,10 @@ The potential energy inside a uniform sphere follows from the force. The radial 
 force is $F_r = -mg(r) = -GMmr/R^3$, and $U$ must join the outside value $-GMm/R$ at the surface, so
 by \textup{(8.11)}
 \begin{equation}\label{eq:Uinside}
-  U(r) = -\frac{GMm}{R} - \int_R^r F_r\,\dd r' = -\frac{GMm}{R} + \frac{GMm}{2R^3}\,(r^2 - R^2)
-  = -\frac{GMm}{2R^3}\,(3R^2 - r^2) \qquad (r \leq R).
+\begin{split}
+  U(r) = -\frac{GMm}{R} - \int_R^r F_r\,\dd r' &= -\frac{GMm}{R} + \frac{GMm}{2R^3}\,(r^2 - R^2) \\
+  &= -\frac{GMm}{2R^3}\,(3R^2 - r^2) \qquad (r \leq R).
+\end{split}
 \end{equation}
 This is the dotted curve of Figure~\ref{fig:Ur}, also shown in Figure~\ref{fig:gr}b: a parabola with
 its lowest point at the center, where $U = -\frac32 GMm/R$.
