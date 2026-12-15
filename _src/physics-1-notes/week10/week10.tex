@@ -1,0 +1,1762 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fiz101notes}
+\usepackage{needspace}
+\noteweek{10}{Gravitation}
+
+% Figure styles used in this week.
+\tikzset{
+  force/.style={->,very thick,fzcomp},
+  velo/.style={->,very thick,fzvec},
+  field/.style={->,thick,fzaux},
+  dim/.style={<->,fzgray!90!black},
+  body/.style={fill=fzgray!18,draw=fzgray!90!black,thick},
+  orbit/.style={thick,fzvec},
+}
+% Notation of the Week 3, 7 and 9 notes: the force of body j on body i, \vec{F}_{\on{j}{i}}.
+\newcommand{\on}[2]{#1\,\mathrm{on}\,#2}
+% A label for an example box (its number is the box's own counter), as in the Week 8 and 9 notes.
+\makeatletter
+\newcommand{\exlabel}[1]{\protected@edef\@currentlabel{\thetcbcounter}\label{#1}}
+\makeatother
+
+\begin{document}
+\makenotetitle
+
+%======================================================================
+\setcounter{section}{11}
+\section{Gravitation}\label{sec:gravitation}
+
+Gravity was the first force we met in this course, and we have used it in almost every chapter
+since. In the Week~2 notes bodies fell freely with the constant acceleration $g = \qty{9.8}{m/s^2}$.
+In the Week~3 notes we called the pull of the Earth on a body its weight, $\vec{w} = m\vec{g}$
+\textup{(5.13)}, and we met Newton's great insight that the same laws describe a falling apple and
+the orbit of the Moon. But each time we used gravity only near the surface of the Earth, where it
+is a constant force, and we kept making promises. The Week~6 notes warned that the potential energy
+$U = mgy$ fails when the height is not small compared with the radius of the Earth, and that we
+would then need the general expression that follows from Newton's law of gravitation. The Week~9
+notes found Kepler's second law in the conservation of angular momentum and left the rest to ``the
+chapter on gravitation''. This is that chapter.
+
+Its subject is Newton's law of universal gravitation, published in his \emph{Principia} in 1687. We
+state the law and see how its constant $G$ was measured (Section~\ref{sec:newtonlaw}), use it to
+find the weight of a body and the gravitational field (Section~\ref{sec:weight}), find the general
+expression for the gravitational potential energy and the speed needed to escape from the Earth
+(Section~\ref{sec:Ugrav}), and apply all this to satellites (Section~\ref{sec:satellites}) and to
+the planets, whose motion Kepler had described with three laws that Newton derived from his own
+(Section~\ref{sec:kepler}). We then justify something we have done since the Week~3 notes, treating
+the Earth and the Sun as if all their mass were at their centers (Section~\ref{sec:spheres}), see
+how the rotation of the Earth changes the $g$ that we measure (Section~\ref{sec:rotation}), and end
+with the most extreme objects that gravity makes, black holes (Section~\ref{sec:blackholes}).
+
+Throughout the chapter we work in an inertial frame, neglect air resistance unless we say
+otherwise, and use the numbers of Table~\ref{tab:constants}. As in the earlier weeks,
+$g = \qty{9.8}{m/s^2}$ is the measured acceleration of free fall at the surface of the Earth; the
+value that Newton's law gives is slightly different, and Section~\ref{sec:rotation} explains why.
+
+\begin{table}[ht]
+\centering
+\caption{Numbers used in this chapter. The distances are average distances between centers, and
+the radius of the Earth is its mean radius.}\label{tab:constants}
+\begin{tabular}{lll}
+  \toprule
+  Gravitational constant & $G$ & \qty{6.674e-11}{N.m^2/kg^2} \\
+  Mass of the Earth & $M\sub{E}$ & \qty{5.97e24}{kg} \\
+  Radius of the Earth & $R\sub{E}$ & \qty{6.37e6}{m} \\
+  Mass of the Moon & $M\sub{Moon}$ & \qty{7.35e22}{kg} \\
+  Radius of the Moon & $R\sub{Moon}$ & \qty{1.74e6}{m} \\
+  Mass of the Sun & $M\sub{Sun}$ & \qty{1.99e30}{kg} \\
+  Radius of the Sun & $R\sub{Sun}$ & \qty{6.96e8}{m} \\
+  Distance from the Earth to the Moon & & \qty{3.84e8}{m} \\
+  Distance from the Earth to the Sun & & \qty{1.50e11}{m} \\
+  One rotation of the Earth relative to the stars & & \qty{23}{h}\,\qty{56}{min} = \qty{8.62e4}{s} \\
+  One year & & \qty{3.16e7}{s} \\
+  Speed of light & $c$ & \qty{3.00e8}{m/s} \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{Newton's law of gravitation}\label{sec:newtonlaw}
+
+\subsubsection*{The Moon and the apple}
+
+How did Newton find his law? One of his clues was a simple comparison. The Moon goes around the
+Earth on a nearly circular orbit of radius $r = \qty{3.84e8}{m}$, once every 27.3~days
+($T = \qty{2.36e6}{s}$; this is the time of one turn relative to the stars). In uniform circular
+motion it has the centripetal acceleration \textup{(4.25)}, with $\omega = 2\pi/T$ \textup{(4.20)},
+\[
+  a\sub{Moon} = \omega^2 r = \frac{4\pi^2 r}{T^2} = \frac{4\pi^2(\qty{3.84e8}{m})}{(\qty{2.36e6}{s})^2}
+  = \qty{2.72e-3}{m/s^2} ,
+\]
+toward the center of the Earth. Something must pull the Moon toward the Earth, or by Newton's first
+law it would move off along a straight line. Suppose that this pull is the same gravity that makes
+an apple fall, only weakened by the distance. The apple, at the surface, is $R\sub{E} =
+\qty{6.37e6}{m}$ from the center of the Earth and falls with $g = \qty{9.8}{m/s^2}$. Compare:
+\[
+  \frac{g}{a\sub{Moon}} = \frac{\qty{9.8}{m/s^2}}{\qty{2.72e-3}{m/s^2}} \approx 3600 , \qquad
+  \frac{r}{R\sub{E}} = \frac{\qty{3.84e8}{m}}{\qty{6.37e6}{m}} = 60.3 , \qquad 60.3^2 \approx 3630 .
+\]
+The Moon is about 60 times farther from the center of the Earth than the apple, and it falls toward
+the Earth about $60^2$ times more slowly. The two numbers agree to within 1\%, as well as our
+rounded data allow: the pull of the Earth falls off as the inverse square of the distance from its
+center. Newton made this comparison as a young man, in 1665--1666 by his own account written half a
+century later, and found that the two accelerations ``answer pretty nearly''. (He assumed that the
+Earth attracts as if all its mass were at its center; we prove this in Section~\ref{sec:spheres}.)
+
+\subsubsection*{The law}
+
+From such clues Newton arrived at a law for every pair of bodies in the universe, not only for the
+Earth and the things around it. For two particles of masses $m_1$ and $m_2$, a distance $r$ apart
+(Figure~\ref{fig:pair}), it says:
+\begin{keyresult}
+Each particle attracts the other with a force directed along the line that joins them, of magnitude
+\begin{equation}\label{eq:newtonG}
+  F_g = \frac{Gm_1m_2}{r^2} .
+\end{equation}
+\end{keyresult}
+Here $G$ is the \textbf{gravitational constant}, a universal constant of nature, the same for all
+bodies everywhere. We found its dimensions, $[M]^{-1}[L]^3[T]^{-2}$, from this law in the Week~1
+notes \textup{(1.2)}; its value in SI units is
+\begin{equation}\label{eq:Gvalue}
+  G = \qty{6.674e-11}{N.m^2/kg^2} .
+\end{equation}
+A few remarks before we use it.
+\begin{itemize}
+\item The two forces form an action--reaction pair (Section~5.4): they have the same magnitude and
+  opposite directions, however different the masses are. The apple of the Week~3 notes pulls the
+  Earth up with the same \qty{4.9}{N} with which the Earth pulls it down.
+\item The force falls off as $1/r^2$: at twice the distance it is four times weaker. It never
+  becomes exactly zero, however far apart the bodies are, and nothing can screen it.
+\item The law is for particles. For extended bodies we divide them into small pieces and add the
+  forces, as we do below. In Section~\ref{sec:spheres} we show that a body with spherical symmetry
+  attracts as if all its mass were at its center, so that \eqref{eq:newtonG} holds for the Sun, the
+  planets and the Moon, which are very nearly spherical, with $r$ the distance between their
+  centers.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (6.4,0);
+  \shade[ball color=fzvec!55] (A) circle (0.45);
+  \shade[ball color=fzaux!55] (B) circle (0.3);
+  \node at (0,-0.75) {$m_1$};
+  \node at (6.4,-0.75) {$m_2$};
+  \draw[force] (0.5,0) -- (2.3,0) node[above=1pt,pos=0.5]{$\vec{F}_{\on{2}{1}}$};
+  \draw[force] (6.05,0) -- (4.25,0) node[above=1pt,pos=0.5]{$\vec{F}_{\on{1}{2}}$};
+  \draw[->,thick] (-0.5,0) -- (-1.5,0) node[above]{$\uvec{r}$};
+  \draw[dim] (0,-1.25) -- node[below]{$r$} (6.4,-1.25);
+  \draw[densely dotted,fzgray] (0,-0.5) -- (0,-1.35);
+  \draw[densely dotted,fzgray] (6.4,-0.35) -- (6.4,-1.35);
+  \draw[->,fzgray!90!black] (6.1,0.95) -- node[above,black]{$\vec{r} = \vec{r}_1 - \vec{r}_2$} (0.3,0.95);
+\end{tikzpicture}
+\caption{Two particles attract each other with forces of equal magnitude $Gm_1m_2/r^2$ along the
+line that joins them. The relative position $\vec{r} = \vec{r}_1 - \vec{r}_2$ points from $m_2$ to
+$m_1$, and so does the unit vector $\uvec{r} = \vec{r}/r$. The force on $m_1$ points the other way,
+toward $m_2$: $\vec{F}_{\on{2}{1}} = -(Gm_1m_2/r^2)\,\uvec{r}$.}\label{fig:pair}
+\end{figure}
+
+\emph{The vector form.} Let $\vec{r}_1$ and $\vec{r}_2$ be the positions of the two particles and,
+as in Section~9.2.4 of the Week~7 notes, let $\vec{r} = \vec{r}_1 - \vec{r}_2$ be the position of
+particle~1 relative to particle~2. Its length $r$ is the distance between the particles, and the unit
+vector $\uvec{r} = \vec{r}/r$ points from particle~2 toward particle~1. The force of particle~2 on
+particle~1 points the other way, from particle~1 toward particle~2, so
+\begin{keyresult}
+\begin{equation}\label{eq:newtonvec}
+  \vec{F}_{\on{2}{1}} = -\frac{Gm_1m_2}{r^2}\,\uvec{r} , \qquad
+  \vec{F}_{\on{1}{2}} = -\vec{F}_{\on{2}{1}} = +\frac{Gm_1m_2}{r^2}\,\uvec{r} .
+\end{equation}
+\end{keyresult}
+The minus sign in the first equation is what makes gravity attractive. (This is the remark of the
+Week~1 notes: the radial component of the force on $m_1$ is $F_r = -Gm_1m_2/r^2$.) When you use the
+vector form, check the direction at the end: the force on each body must point toward the other.
+If you take the unit vector the wrong way round and keep the minus sign, you get a repulsive force.
+
+\emph{Several bodies.} When several bodies pull on one body, the net force on it is the vector sum
+of the forces that each of them would exert alone, by the principle of superposition of
+Section~5.1.1:
+\begin{equation}\label{eq:superposition}
+  \vec{F}_0 = \vec{F}_{\on{1}{0}} + \vec{F}_{\on{2}{0}} + \vec{F}_{\on{3}{0}} + \cdots ,
+\end{equation}
+where each term is given by \eqref{eq:newtonvec}. The presence of a third body does not change the
+pull between two others.
+
+\begin{example}[How strong is gravity?]
+\setlength{\parskip}{0.5em plus 0.1em}%
+Two students of mass \qty{70}{kg} sit \qty{1.0}{m} apart (center to center, treating each as a
+particle). How strongly do they attract each other? How strongly does the Earth pull on the Moon?
+
+For the students, by \eqref{eq:newtonG},
+\[
+  F_g = \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{70}{kg})(\qty{70}{kg})}{(\qty{1.0}{m})^2}
+  = \qty{3.3e-7}{N} .
+\]
+This is the weight of a mass of about \qty{0.03}{mg}, and about $5\times10^{-10}$ of each
+student's own weight, $mg = \qty{686}{N}$. No wonder we never notice the gravitational pull of the
+people and things around us: it is swamped by the pull of the Earth and by every other force, the
+friction of the chair, for example. For the Earth and the Moon,
+\[
+  F_g = \frac{GM\sub{E}M\sub{Moon}}{r^2}
+  = \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})(\qty{7.35e22}{kg})}{(\qty{3.84e8}{m})^2}
+  = \qty{1.99e20}{N} .
+\]
+Gravity is the weakest of the forces of nature (between two protons it is about $10^{36}$ times
+weaker than their electric repulsion), but it always attracts and it adds up. Between bodies of
+astronomical mass it is the force that matters.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \coordinate (E) at (0,0);
+  \coordinate (M) at (0,2.3);
+  \shade[ball color=fzaux!50] (E) circle (0.32);
+  \shade[ball color=fzgray!60] (M) circle (0.16);
+  \node[below=6pt] at (E) {Earth};
+  \node[above left=1pt] at (M) {Moon};
+  \draw[densely dashed,fzgray] (E) -- (3.9,0) node[right,black]{to the Sun};
+  \draw[densely dotted,fzgray] (M) -- (3.9,2.3);
+  % forces on the Moon, to scale: F_S = 4.34, F_E = 1.99 (units of 1e20 N); 1 unit = 0.5 cm
+  \draw[force] (M) -- ++(2.17,0) node[right]{$\vec{F}_{\on{Sun}{Moon}}$};
+  \draw[force] (M) -- ++(0,-0.995) node[left]{$\vec{F}_{\on{E}{Moon}}$};
+  \draw[densely dashed,fzcomp!70] (2.17,2.3) -- (2.17,1.305) -- (0,1.305);
+  \draw[->,very thick,fzboard] (M) -- (2.17,1.305) node[below right=-2pt]{$\vec{F}\sub{net}$};
+  \draw (0.75,2.3) arc (0:-24.6:0.75);
+  \node at (0.98,2.12) {$\theta$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\caption{The forces on the Moon at a quarter moon, when the Moon, the Earth and the Sun form a right
+angle, drawn to scale (the distances are not). The Sun pulls on the Moon more than twice as strongly
+as the Earth does.}\label{fig:sunmoon}
+\end{minipage}
+\end{figure}
+
+\begin{example}[The Sun, the Earth and the Moon]\exlabel{ex:sunmoon}
+\setlength{\parskip}{0.5em plus 0.1em}%
+At a quarter moon (``half moon'' in everyday language), the line from the Earth to the Moon is at
+right angles to the line from the Earth to the Sun (Figure~\ref{fig:sunmoon}). The Earth--Moon distance
+is so small compared with the distance to the Sun that the Sun is also, very nearly, at right angles
+to the Earth as seen from the Moon, and at the same distance, \qty{1.50e11}{m}. Find the net
+gravitational force on the Moon.
+
+The Earth pulls on the Moon with \qty{1.99e20}{N} (Example~\ref{ex:strength}). The Sun pulls on it with
+\[
+  F_{\on{Sun}{Moon}} = \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{1.99e30}{kg})(\qty{7.35e22}{kg})}{(\qty{1.50e11}{m})^2}
+  = \qty{4.34e20}{N} ,
+\]
+more than twice as much. The two forces are perpendicular, so the net force has the magnitude
+$\sqrt{4.34^2 + 1.99^2}\times\qty{e20}{N} = \qty{4.77e20}{N}$, and it makes the angle $\theta$ with
+the direction to the Sun, where $\tan\theta = 1.99/4.34 = 0.458$, so $\theta = \ang{24.6}$.
+
+This raises a question: if the Sun pulls harder on the Moon than the Earth does, why does the Moon
+not leave the Earth and go around the Sun on its own? The answer is that the Sun pulls on the Earth
+too. Both bodies are at about the same distance from the Sun, so the Sun gives both of them about
+the same acceleration, $GM\sub{Sun}/r^2 = \qty{5.9e-3}{m/s^2}$, and the Earth and the Moon fall
+around the Sun together. The Moon \emph{does} go around the Sun, together with the Earth; relative to
+the Earth, what matters is only the pull of the Earth and the small difference between the Sun's
+pulls on the two bodies. We come back to such differences in the aside on tides in
+Section~\ref{sec:weight}.
+\end{example}
+
+%......................................................................
+\subsubsection*{Measuring $G$: the Cavendish balance}
+
+The constant $G$ is so small that it is hard to measure: we need the force between two bodies that
+we can handle in the laboratory, and that force is tiny. It was first measured in 1797--1798 by Henry
+Cavendish in London, with a \emph{torsion balance} designed by the geologist John Michell, who died
+before he could use it. The idea is shown in Figure~\ref{fig:cavendish}. A light rod of length $L$
+with a small sphere of mass $m$ at each end hangs from a thin fiber. Two large spheres of mass $M$
+are brought near the small ones, on opposite sides, so that their pulls turn the rod the same way.
+The rod turns, twisting the fiber, until the torque of the twisted fiber balances the torque of the
+gravitational forces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % (a) side view
+  \begin{scope}
+    \fill[pattern=north east lines,pattern color=fzgray] (-1.2,3.0) rectangle (1.2,3.25);
+    \draw[thick] (-1.2,3.0) -- (1.2,3.0);
+    \draw[thick] (0,3.0) -- (0,1.0) node[pos=0.25,right=1pt]{fiber};
+    \fill[fzaux!35,draw=fzaux!80!black] (-0.12,1.55) rectangle (0.12,1.85);
+    \draw[fzaux!80!black] (0.12,1.7) -- (0.6,1.95) node[right,black]{mirror};
+    % large sphere behind on the right
+    \shade[ball color=fzcomp!35] (1.75,0.9) circle (0.48);
+    \draw[very thick,fzgray!90!black] (-1.7,1.0) -- (1.7,1.0);
+    \shade[ball color=fzgray!70] (1.7,1.0) circle (0.15);
+    \shade[ball color=fzgray!70] (-1.7,1.0) circle (0.15);
+    % large sphere in front on the left
+    \shade[ball color=fzcomp!45] (-1.65,0.9) circle (0.48);
+    \node at (-1.65,0.15) {$M$};
+    \node at (1.75,0.15) {$M$};
+    \node[above] at (1.7,1.15) {$m$};
+    \draw[dim] (-1.7,-0.45) -- node[below]{$L$} (1.7,-0.45);
+    \node at (0,-1.35) {(a) side view};
+  \end{scope}
+  % (b) top view
+  \begin{scope}[xshift=7.4cm,yshift=0.6cm]
+    \def\t{14}
+    \draw[densely dashed,fzgray] (-1.9,0) -- (1.9,0);
+    \draw[very thick,fzgray!90!black] ({-1.8*cos(\t)},{-1.8*sin(\t)}) -- ({1.8*cos(\t)},{1.8*sin(\t)});
+    \fill (0,0) circle (1.6pt);
+    \node[below=2pt] at (0,-0.05) {fiber};
+    \coordinate (P1) at ({1.8*cos(\t)},{1.8*sin(\t)});
+    \coordinate (P2) at ({-1.8*cos(\t)},{-1.8*sin(\t)});
+    \coordinate (M1) at ($(P1)+({-0.85*sin(\t)},{0.85*cos(\t)})$);
+    \coordinate (M2) at ($(P2)+({0.85*sin(\t)},{-0.85*cos(\t)})$);
+    \shade[ball color=fzcomp!40] (M1) circle (0.45);
+    \shade[ball color=fzcomp!40] (M2) circle (0.45);
+    \node at (M1) {$M$};
+    \node at (M2) {$M$};
+    \draw[force] (P1) -- ($(P1)!0.42!(M1)$);
+    \draw[force] (P2) -- ($(P2)!0.42!(M2)$);
+    \node[right=4pt] at ($(P1)!0.3!(M1)$) {$\vec{F}$};
+    \node[left=4pt] at ($(P2)!0.3!(M2)$) {$\vec{F}$};
+    \shade[ball color=fzgray!70] (P1) circle (0.15);
+    \shade[ball color=fzgray!70] (P2) circle (0.15);
+    \node[below right=1pt] at (P1) {$m$};
+    \node[above left=1pt] at (P2) {$m$};
+    \draw[dim] ($(P1)+({0.55*cos(\t)},{0.55*sin(\t)})$) -- node[right=1pt]{$r$}
+      ($(M1)+({0.55*cos(\t)},{0.55*sin(\t)})$);
+    \draw[->] (1.1,0) arc (0:\t:1.1);
+    \node at ($({1.35*cos(\t/2)},{1.35*sin(\t/2)})$) {$\theta$};
+    \node at (0,-1.95) {(b) seen from above};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Cavendish torsion balance. (a) A light rod with a small sphere of mass $m$ at each end
+hangs from a thin fiber; a large sphere of mass $M$ is placed near each small sphere, one in front
+of the rod and one behind it. (b) Seen from above, the two gravitational forces $\vec{F}$ turn the
+rod by the angle $\theta$ from its position without the large spheres (dashed), until the twisted
+fiber balances their torque. The angle is exaggerated: in practice it is a fraction of a degree, read
+with a light beam reflected from the mirror.}\label{fig:cavendish}
+\end{figure}
+
+Let $r$ be the distance between the center of each small sphere and the center of the large sphere
+next to it. Each small sphere is pulled with the force $F = GmM/r^2$, perpendicular to the rod, at
+the distance $L/2$ from the fiber, so the two forces have the total torque $2F(L/2) = FL$ about the
+fiber. A twisted fiber acts like a spring for rotation: twisted through a small angle $\theta$, it
+exerts the restoring torque $\kappa\theta$, where $\kappa$ is the \emph{torsion constant} of the fiber
+(the rotational analogue of the spring constant $k$ of Hooke's law). In equilibrium
+\begin{equation}\label{eq:cavendish}
+  \kappa\theta = \frac{GmML}{r^2} , \qquad\Rightarrow\qquad G = \frac{\kappa\theta r^2}{mML} .
+\end{equation}
+(We neglect the much smaller pull of each large sphere on the small sphere at the far end of the
+rod.) Everything on the right can be measured. The angle is tiny, so it is read with a beam of light
+reflected from a small mirror fixed to the fiber: when the mirror turns by $\theta$, the reflected
+beam turns by $2\theta$, and its spot on a distant wall moves a measurable distance. The torsion
+constant is found by letting the rod swing back and forth freely about the fiber: the period of these
+oscillations is $2\pi\sqrt{I/\kappa}$, where $I$ is the moment of inertia of the rod and the small
+spheres about the fiber. We will derive this formula in the next chapter, on periodic motion.
+
+\begin{example}[A tabletop torsion balance]\exlabel{ex:cav}
+\setlength{\parskip}{0.5em plus 0.1em}%
+In a small balance of the kind used in teaching laboratories, $m = \qty{20}{g}$, $M = \qty{1.5}{kg}$,
+$L = \qty{0.10}{m}$, $r = \qty{5.0}{cm}$, and the fiber has $\kappa = \qty{1.0e-8}{N.m/rad}$. How
+large is the force on each small sphere, by what angle does the rod turn, and how far does the light
+spot move on a wall \qty{5.0}{m} away?
+
+The force is
+\[
+  F = \frac{GmM}{r^2} = \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{0.020}{kg})(\qty{1.5}{kg})}{(\qty{0.050}{m})^2}
+  = \qty{8.0e-10}{N} ,
+\]
+the weight of less than a tenth of a microgram. By \eqref{eq:cavendish},
+$\theta = FL/\kappa = (\qty{8.0e-10}{N})(\qty{0.10}{m})/(\qty{1.0e-8}{N.m/rad}) = \qty{8.0e-3}{rad}$,
+less than half a degree. The reflected beam turns by $2\theta = \qty{0.016}{rad}$, so on the wall the
+spot moves by $(\qty{5.0}{m})(\qty{0.016}{rad}) = \qty{8.0}{cm}$, easy to see. The difficulty is
+elsewhere: a fiber this weak makes the rod swing very slowly (with $I = 2m(L/2)^2 =
+\qty{1.0e-4}{kg.m^2}$, the period $2\pi\sqrt{I/\kappa}$ is about \qty{10}{min}), so the measurement
+takes hours, and the balance must be shielded from air currents and vibrations.
+\end{example}
+
+Cavendish's own aim was not $G$ (the constant was not yet written in this form) but the mean density
+of the Earth, which he found to be about $5.5$ times that of water. For this reason his experiment
+is often called ``weighing the Earth''; we will see why in the next section. Modern versions of the
+experiment give the value \eqref{eq:Gvalue}, but $G$ is still the least precisely known of the
+fundamental constants: different laboratories agree only to about four significant figures.
+
+\emph{Gravitational and inertial mass.} The masses in \eqref{eq:newtonG} tell how strongly a body
+attracts and is attracted: they are \emph{gravitational} masses. The mass in Newton's second law
+tells how strongly a body resists a change in its velocity: it is the \emph{inertial} mass. As we saw
+in the aside of Section~5.3 of the Week~3 notes, experiment shows that the two are equal, to better
+than one part in $10^{14}$. That is why the gravitational force on a body is proportional to its
+inertial mass, and why, in the rest of this chapter, the mass of a falling body, a satellite or a
+planet always drops out of its acceleration.
+
+%----------------------------------------------------------------------
+\subsection{Weight and the gravitational field}\label{sec:weight}
+
+The weight of a body is the gravitational force that the Earth exerts on it (Section~5.3). We can
+now compute it. Treat the Earth as a sphere of mass $M\sub{E}$ and radius $R\sub{E}$, which by
+Section~\ref{sec:spheres} attracts as if all its mass were at its center. A body of mass $m$ at the
+surface is then pulled toward the center of the Earth with the force $GM\sub{E}m/R\sub{E}^2$. Setting
+this equal to $w = mg$ gives
+\begin{keyresult}
+\begin{equation}\label{eq:gsurface}
+  g = \frac{GM\sub{E}}{R\sub{E}^2} .
+\end{equation}
+\end{keyresult}
+The mass $m$ has dropped out: every body falls with the same acceleration, as Galileo found. With the
+numbers of Table~\ref{tab:constants},
+\[
+  g = \frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})}{(\qty{6.37e6}{m})^2} = \qty{9.82}{m/s^2} ,
+\]
+close to the measured \qty{9.8}{m/s^2}. In this section and the next few we ignore the rotation of
+the Earth; Section~\ref{sec:rotation} shows that it makes the measured $g$ a little smaller than
+\eqref{eq:gsurface}, by at most 0.35\%. In the same way, the Moon has $g\sub{Moon} =
+GM\sub{Moon}/R\sub{Moon}^2 = \qty{1.62}{m/s^2}$, the value we used for the astronaut of the Week~3
+notes.
+
+\emph{Weighing the Earth.} Historically the argument went the other way. The acceleration $g$ and
+the radius of the Earth were known long before $G$. Once Cavendish's experiment gave $G$,
+\eqref{eq:gsurface} gave the mass of the Earth:
+\[
+  M\sub{E} = \frac{gR\sub{E}^2}{G} = \frac{(\qty{9.8}{m/s^2})(\qty{6.37e6}{m})^2}{\qty{6.674e-11}{N.m^2/kg^2}}
+  = \qty{5.96e24}{kg} ,
+\]
+in agreement with Table~\ref{tab:constants} (the small difference comes from the rotation of the
+Earth). Dividing by the volume $\frac43\pi R\sub{E}^3$ gives the mean density of the Earth,
+$\qty{5.5e3}{kg/m^3}$, about twice the density of the rocks at its surface. So the interior of the
+Earth must be much denser than its crust; we now know that it has a core made mostly of iron. (The
+Week~9 notes found the same thing from its moment of inertia, $0.33\,M\sub{E}R\sub{E}^2$, smaller than
+the $0.4\,M\sub{E}R\sub{E}^2$ of a uniform sphere.)
+
+%......................................................................
+\subsubsection*{Gravity at a height}
+
+Above the surface, at the height $h$, the distance from the center of the Earth is $R\sub{E} + h$,
+and the acceleration of free fall is
+\begin{equation}\label{eq:gheight}
+  g(h) = \frac{GM\sub{E}}{(R\sub{E} + h)^2} = g\,\frac{R\sub{E}^2}{(R\sub{E} + h)^2}
+  = \frac{g}{(1 + h/R\sub{E})^2} ,
+\end{equation}
+where $g$ is the value \eqref{eq:gsurface} at the surface. For heights small compared with the
+radius of the Earth we can use the binomial approximation, $(1 + x)^n \approx 1 + nx$ for
+$|x| \ll 1$, here with $n = -2$:
+\begin{equation}\label{eq:gheight-approx}
+  g(h) \approx g\Bigl(1 - \frac{2h}{R\sub{E}}\Bigr) \qquad (h \ll R\sub{E}).
+\end{equation}
+At the top of a \qty{1}{km} hill, $g$ is smaller by $2h/R\sub{E} = 0.03\%$; even on the top of Mount
+Everest it is smaller by only 0.3\%. This is why we could treat $g$ as constant in all the earlier
+chapters. Table~\ref{tab:gheight} gives $g(h)$ farther out. At the height of the International Space
+Station, about \qty{400}{km}, $g$ is still \qty{8.7}{m/s^2}, 89\% of its value at the surface, as we
+said in the Week~4 notes, and more than 10\% smaller than at the surface, as we said in the Week~6
+notes. (Here the approximation \eqref{eq:gheight-approx} would already give 0.87 instead of 0.885.)
+
+\begin{table}[ht]
+\centering
+\caption{The gravitational acceleration $g(h) = GM\sub{E}/r^2$ at various heights $h$ above the surface
+of the Earth ($r = R\sub{E} + h$ is the distance from its center), ignoring the rotation of the
+Earth.}\label{tab:gheight}
+\begin{tabular}{lrcc}
+  \toprule
+  Place & Height $h$ & $g(h)$ (\unit{m/s^2}) & $g(h)/g(0)$ \\
+  \midrule
+  Surface of the Earth & 0 & 9.82 & 1 \\
+  Top of Mount Everest & \qty{8.85}{km} & 9.79 & 0.997 \\
+  International Space Station & \qty{400}{km} & 8.69 & 0.885 \\
+  Satellites of the GPS system & \qty{20200}{km} & 0.564 & 0.0575 \\
+  Geostationary satellites (Section~\ref{sec:satellites}) & \qty{35800}{km} & 0.224 & 0.0228 \\
+  Distance of the Moon & \qty{378000}{km} & 0.00270 & 0.000275 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+%......................................................................
+\subsubsection*{The gravitational field}
+
+There is a useful way to think about gravity without naming the body that it acts on. At every point
+of space we define the \textbf{gravitational field} $\vec{g}$ as the gravitational force on a small
+test body placed at that point, divided by the mass of the test body:
+\begin{keyresult}
+\begin{equation}\label{eq:fielddef}
+  \vec{g} = \frac{\vec{F}_g}{m} , \qquad\text{so that}\qquad \vec{F}_g = m\vec{g} .
+\end{equation}
+\end{keyresult}
+(The test body must be small, so that its own pull does not move the bodies that produce the field.)
+Since the force is proportional to $m$, the field does not depend on the test body: it is a property
+of the point, set up by the bodies around it. Its unit is the \unit{N/kg}, which is the same as the
+\unit{m/s^2}, and if gravity is the only force, $\vec{g}$ is the acceleration of any body placed at
+that point. Near the surface of the Earth the field is the familiar $\vec{g}$, pointing down with
+the magnitude \qty{9.8}{N/kg}; this is why we use the same letter. We can picture the Earth as
+filling the space around it with a field, and the field, wherever it is, as pulling on any body
+placed there. The same idea will be central for electric and magnetic fields in Physics~II.
+
+For a particle (or, by Section~\ref{sec:spheres}, a spherical body) of mass $M$ at the origin, the
+force on a test body at the position $\vec{r}$ is $-(GMm/r^2)\,\uvec{r}$ by \eqref{eq:newtonvec}, so
+its field is
+\begin{equation}\label{eq:fieldpoint}
+  \vec{g} = -\frac{GM}{r^2}\,\uvec{r} ,
+\end{equation}
+pointing toward $M$ everywhere, with a magnitude that falls off as $1/r^2$
+(Figure~\ref{fig:field}a). The field of several bodies is the vector sum of their fields,
+$\vec{g} = \vec{g}_1 + \vec{g}_2 + \cdots$, since the forces add \eqref{eq:superposition}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % (a) the field of a point mass
+  \begin{scope}
+    \shade[ball color=fzgray!60] (0,0) circle (0.25);
+    \node at (0,-0.5) {$M$};
+    \foreach \a in {0,45,...,315} {
+      \draw[field] (\a:1.0) -- (\a:0.35);
+      \draw[field] (\a:1.7) -- (\a:1.46);
+      \draw[field] (\a+22.5:2.35) -- (\a+22.5:2.22);
+    }
+    \node at (0,-2.75) {(a)};
+  \end{scope}
+  % (b) two equal masses at (0, +-a)
+  \begin{scope}[xshift=5.6cm]
+    \coordinate (A) at (0,1);
+    \coordinate (B) at (0,-1);
+    \coordinate (P) at (2,0);
+    \draw[->,fzgray] (-0.6,0) -- (3.3,0) node[below]{$x$};
+    \draw[densely dotted,fzgray] (A) -- (P) -- (B);
+    \shade[ball color=fzgray!60] (A) circle (0.2);
+    \shade[ball color=fzgray!60] (B) circle (0.2);
+    \node[left=5pt] at (A) {$M$};
+    \node[left=5pt] at (B) {$M$};
+    \draw[dim] (-0.75,0) -- node[left]{$a$} (-0.75,1);
+    \draw[dim] (-0.75,-1) -- node[left]{$a$} (-0.75,0);
+    \draw[field] (P) -- ($(P)!0.358!(A)$) coordinate (G1) node[above]{$\vec{g}_1$};
+    \draw[field] (P) -- ($(P)!0.358!(B)$) coordinate (G2) node[below]{$\vec{g}_2$};
+    \draw[densely dashed,fzaux!60] (G1) -- ($(G1)+(G2)-(P)$) -- (G2);
+    \draw[->,very thick,fzboard] (P) -- ($(G1)+(G2)-(P)$) node[below left=-1pt]{$\vec{g}$};
+    \fill (P) circle (1.6pt) node[right=2pt]{$P$};
+    \draw[dim] (0,-1.55) -- node[below]{$x$} (2,-1.55);
+    \draw[densely dotted,fzgray] (2,-0.1) -- (2,-1.65);
+    \node at (1.2,-2.75) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) The gravitational field of a particle or a sphere of mass $M$: it points toward $M$
+everywhere, and its magnitude falls off as $1/r^2$ (the arrows show the field at three distances,
+in proportion). (b) The field of two equal masses at the point $P$ on the line halfway between them:
+the two contributions have equal magnitudes, their components along the line joining the masses
+cancel, and the total field points toward the midpoint between the masses.}\label{fig:field}
+\end{figure}
+
+\begin{example}[The field of two equal masses]\exlabel{ex:twomasses}
+\setlength{\parskip}{0.5em plus 0.1em}%
+Two particles of mass $M$ are at the points $(0, a)$ and $(0, -a)$ (Figure~\ref{fig:field}b). Find the
+gravitational field at a point $P = (x, 0)$ on the $x$ axis, with $x > 0$.
+
+Each mass is at the distance $\sqrt{x^2 + a^2}$ from $P$, so by \eqref{eq:fieldpoint} each field has
+the magnitude $GM/(x^2 + a^2)$ and points from $P$ toward its mass. Their $y$ components are equal
+and opposite and cancel. Their $x$ components are both negative, each equal to the magnitude times
+the cosine of the angle between the field and the $-x$ direction, $x/\sqrt{x^2 + a^2}$. So
+\[
+  g_x = -\frac{2GMx}{(x^2 + a^2)^{3/2}} , \qquad g_y = 0 .
+\]
+Let us check this result. At $x = 0$, halfway between the masses, the two pulls cancel and the field
+is zero. Far away, $x \gg a$, we can neglect $a^2$ next to $x^2$, and $g_x \approx -G(2M)/x^2$: from
+far away the pair pulls like a single body of mass $2M$, as it should. In between, the magnitude of
+the field first grows from zero and then falls off; setting $\dd g_x/\dd x = 0$ gives
+$(x^2 + a^2) - 3x^2 = 0$, so the field is strongest at $x = a/\sqrt2$, where its magnitude is
+$4\sqrt3\,GM/9a^2 \approx 0.77\,GM/a^2$.
+\end{example}
+
+\begin{example}[Where the pulls of the Earth and the Moon cancel]
+\setlength{\parskip}{0.5em plus 0.1em}%
+A spacecraft travels from the Earth to the Moon along the line that joins their centers, a distance
+$D = \qty{3.84e8}{m}$. At what distance $d$ from the center of the Earth is the total gravitational
+field of the two bodies zero? (Ignore the Sun.)
+
+The two fields point in opposite directions along the line, so they cancel where their magnitudes are
+equal:
+\[
+  \frac{GM\sub{E}}{d^2} = \frac{GM\sub{Moon}}{(D - d)^2} , \qquad\Rightarrow\qquad
+  \frac{D - d}{d} = \sqrt{\frac{M\sub{Moon}}{M\sub{E}}} = \sqrt{\frac{\qty{7.35e22}{kg}}{\qty{5.97e24}{kg}}} = 0.111 ,
+\]
+so $d = D/1.111 = \qty{3.46e8}{m}$, 90\% of the way to the Moon. (We took the positive square root;
+the negative one gives a point beyond the Moon, where the two fields point the same way and cannot
+cancel.) Before this point the spacecraft is pulled back toward the Earth, after it toward the Moon.
+Notice how close to the Moon the point is: the Moon has only $1/81$ of the mass of the Earth. And
+notice that this is the only point on the way where the field is zero: a spacecraft does not
+``leave gravity'' when it reaches orbit. At the height of the Space Station the field of the Earth
+is still \qty{8.7}{N/kg}.
+\end{example}
+
+\begin{aside}
+\textbf{Tides.} The field of the Moon is not the same over the whole Earth: it is stronger on the side
+of the Earth that faces the Moon and weaker on the far side. The Earth as a whole falls toward the
+Moon with the acceleration $GM\sub{Moon}/D^2$ that the Moon's field has at the center of the Earth
+(in fact, the Earth and the Moon both go around their common center of mass, which is inside the
+Earth; Section~9.2.1). The ocean on the near side is pulled toward the Moon a little more strongly
+than the Earth as a whole, and the ocean on the far side a little less strongly. Relative to the
+center of the Earth, the water on \emph{both} sides is therefore pulled away from the center, and
+the oceans bulge on both sides. The difference between the Moon's field at the near surface and at
+the center is, with the binomial approximation,
+\[
+  \frac{GM\sub{Moon}}{(D - R\sub{E})^2} - \frac{GM\sub{Moon}}{D^2}
+  \approx \frac{GM\sub{Moon}}{D^2}\,\frac{2R\sub{E}}{D} = \frac{2GM\sub{Moon}R\sub{E}}{D^3}
+  = \qty{1.1e-6}{m/s^2} ,
+\]
+about $10^{-7}$ of $g$, but acting on the whole ocean. The Sun pulls on the Earth about 180 times more
+strongly than the Moon does, yet its tidal effect, $2GM\sub{Sun}R\sub{E}/(\qty{1.50e11}{m})^3 =
+\qty{5.0e-7}{m/s^2}$, is less than half that of the Moon, because the difference of the pulls falls
+off as $1/D^3$. This also answers the question of Example~\ref{ex:sunmoon}: what the Sun does to the
+motion of the Moon relative to the Earth depends only on such differences. As the Earth turns under
+the two bulges, most coasts see two high tides a day, about 12~hours and 25~minutes apart (the Moon
+moves along its orbit in the meantime). When the Sun, the Earth and the Moon are in a line, at new
+and full moon, the tides of the Sun and the Moon add up to large \emph{spring tides}; at the quarter
+moons they partly cancel, and the \emph{neap tides} are small.
+\end{aside}
+
+%----------------------------------------------------------------------
+\subsection{Gravitational potential energy}\label{sec:Ugrav}
+
+In Section~8.1 of the Week~6 notes we found that the potential energy of a body near the surface of
+the Earth is $U = mgy$ \textup{(8.4)}, and we noted that this holds only where $g$ is constant. Now we
+find the general expression. We follow the same steps as in the Week~6 notes: compute the work done by
+gravity, show that it does not depend on the path, and read off the potential energy.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  \shade[ball color=fzgray!60] (O) circle (0.3);
+  \node[below=8pt] at (O) {$M$};
+  \coordinate (A) at (20:1.6);
+  \coordinate (B) at (75:3.6);
+  % smooth path
+  \draw[very thick,fzvec] (A) .. controls (25:3.0) and (50:2.6) .. (B);
+  % staircase path: radial steps and arcs
+  \draw[thick,densely dashed,fzaux] (A) -- (20:2.2) arc (20:40:2.2) -- (40:2.9) arc (40:60:2.9)
+    -- (60:3.6) arc (60:75:3.6);
+  \draw[densely dotted,fzgray] (O) -- (A);
+  \draw[densely dotted,fzgray] (O) -- (B);
+  \fill (A) circle (2pt) node[below right]{$A$};
+  \fill (B) circle (2pt) node[above]{$B$};
+  \node[fzaux,right] at (30:2.3) {arc};
+  \node[fzaux,below right=-1pt] at (40:2.6) {radial};
+  \node[left] at ($(O)!0.5!(B)$) {$r_B$};
+  \node[below] at ($(O)!0.55!(A)$) {$r_A$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\textwidth}
+\caption{A body moves from $A$ to $B$ in the gravitational field of $M$. Any path, such as the solid
+one, can be approximated by small radial steps and small arcs of circles centered on $M$ (dashed).
+Gravity does no work along the arcs, which are perpendicular to it; along the radial steps the work
+depends only on the change of $r$. So the work is the same for every path from $A$ to
+$B$.}\label{fig:paths}
+\end{minipage}
+\end{figure}
+
+Put a particle (or sphere) of mass $M$ at the origin, and let a body of mass $m$ move in its field.
+The force on the body is $\vec{F} = -(GMm/r^2)\,\uvec{r}$, and during a small displacement
+$\dd\vec{r}$ it does the work
+\[
+  \dd W = \vec{F}\cdot\dd\vec{r} = -\frac{GMm}{r^2}\,\uvec{r}\cdot\dd\vec{r} = -\frac{GMm}{r^2}\,\dd r .
+\]
+In the last step we used $\uvec{r}\cdot\dd\vec{r} = \dd r$: only the part of the displacement along
+$\uvec{r}$ changes the distance from the origin. (In symbols: differentiating $r^2 = \vec{r}\cdot\vec{r}$
+gives $2r\,\dd r = 2\vec{r}\cdot\dd\vec{r}$.) A step perpendicular to $\uvec{r}$, along a sphere centered
+on $M$, does no work, just as a horizontal step did no work in Figure~8.1 of the Week~6 notes
+(Figure~\ref{fig:paths}). Adding up the steps \textup{(7.21)}, the work done by gravity when the
+body goes from $A$, at the distance $r_A$, to $B$, at the distance $r_B$, is
+\begin{equation}\label{eq:Wgrav}
+  W_{AB} = \int_{r_A}^{r_B}\Bigl(-\frac{GMm}{r^2}\Bigr)\dd r = \Bigl[\frac{GMm}{r}\Bigr]_{r_A}^{r_B}
+  = \frac{GMm}{r_B} - \frac{GMm}{r_A} ,
+\end{equation}
+whatever the path. Gravity is a conservative force (Section~8.2), and we can write
+$W_{AB} = U_A - U_B$ with
+\begin{keyresult}
+\begin{equation}\label{eq:Ur}
+  U(r) = -\frac{GMm}{r} .
+\end{equation}
+\end{keyresult}
+This is the \textbf{gravitational potential energy} of the two bodies at the distance $r$. Let us
+check it with \textup{(8.11)}: the radial component of the force is
+$F_r = -\dd U/\dd r = -GMm/r^2$, the attraction of \eqref{eq:newtonvec}. As in Section~8.1, the
+potential energy belongs to the system of the two bodies, not to one of them; when both bodies move,
+$U = -Gm_1m_2/r$, with $r$ the distance between them.
+
+\emph{Why the minus sign, and where is the zero?} In Section~8.1 we saw that only differences of
+potential energy matter, so we may add any constant to $U$. The general expression is
+$U = -GMm/r + C$, and \eqref{eq:Ur} is the choice $C = 0$, which puts the zero of potential energy
+at $r \to \infty$, where the bodies are infinitely far apart and no longer interact. This is the
+natural choice here, because $1/r$ goes to zero there; we could not have put the zero at $r = 0$,
+where $1/r$ grows without bound. With this choice $U$ is negative at every finite distance, and it
+increases toward zero as the bodies move apart (Figure~\ref{fig:Ur}). A negative $U$ has a clear
+meaning: to pull the two bodies apart, from the distance $r$ to infinity, we must do the work
+$GMm/r$ on them. Bodies held together by gravity have less energy than the same bodies far apart.
+
+%......................................................................
+\subsubsection*{Back to $mgy$}
+
+Now we can see how $U = mgy$ arises from \eqref{eq:Ur}. A body at the height $y$ above the surface
+is at the distance $r = R\sub{E} + y$ from the center. With the binomial approximation,
+$(1 + x)^{-1} \approx 1 - x + x^2$ for small $x$,
+\begin{equation}\label{eq:Umgy}
+  U = -\frac{GM\sub{E}m}{R\sub{E}}\Bigl(1 + \frac{y}{R\sub{E}}\Bigr)^{-1}
+  \approx -\frac{GM\sub{E}m}{R\sub{E}} + \frac{GM\sub{E}m}{R\sub{E}^2}\,y - \frac{GM\sub{E}m}{R\sub{E}^3}\,y^2
+  = -\frac{GM\sub{E}m}{R\sub{E}} + mgy\Bigl(1 - \frac{y}{R\sub{E}}\Bigr) ,
+\end{equation}
+where we used $g = GM\sub{E}/R\sub{E}^2$ \eqref{eq:gsurface}. The first term is a constant, which
+we may drop, since only differences of $U$ matter. What remains is $mgy$, with a correction of
+relative size $y/R\sub{E}$. So $U = mgy$ is the general expression, seen from close by, with its zero
+moved to the ground. For larger heights the correction counts. Lifting a body from the ground to the
+height $h$ takes, exactly,
+\[
+  \Delta U = GM\sub{E}m\Bigl(\frac{1}{R\sub{E}} - \frac{1}{R\sub{E} + h}\Bigr)
+  = mgh\,\frac{R\sub{E}}{R\sub{E} + h} ;
+\]
+for $h = \qty{400}{km}$ the factor $R\sub{E}/(R\sub{E} + h)$ is $0.94$, so $mgh$ would overestimate
+the energy by 6\%.
+
+%......................................................................
+\subsubsection*{Energy and the motion}
+
+When gravity is the only force that does work on the body, its mechanical energy is conserved
+(Section~8.2):
+\begin{equation}\label{eq:Egrav}
+  E = \tfrac12 mv^2 - \frac{GMm}{r} = \text{constant} .
+\end{equation}
+As in the energy diagrams of Section~8.3, the body can be only where $U(r) \leq E$, since its kinetic
+energy cannot be negative. Figure~\ref{fig:Ur} shows the two cases.
+\begin{itemize}
+\item If $E < 0$, the body is \emph{bound}: it can never be farther from $M$ than the distance
+  $r\sub{max}$ at which $U(r\sub{max}) = E$, that is, $r\sub{max} = GMm/|E|$. A body thrown straight up
+  with $E < 0$ stops at $r\sub{max}$ and falls back; a planet or a satellite with $E < 0$ stays in orbit
+  forever.
+\item If $E \geq 0$, the body is \emph{unbound}: $U < E$ at every distance, so nothing stops it from
+  moving off to infinity. With $E = 0$ exactly it just barely gets there, its speed going to zero
+  as $r \to \infty$; with $E > 0$ it still has the speed $\sqrt{2E/m}$ when it is very far away.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{axis}[width=10.5cm,height=6.4cm,axis lines=middle,xmin=0,xmax=6.4,ymin=-1.65,ymax=0.6,
+    xlabel={$r$},ylabel={$U(r)$},xtick={1,2.5},xticklabels={$R\sub{E}$,$r\sub{max}$},
+    ytick={-1},yticklabels={$-\dfrac{GM\sub{E}m}{R\sub{E}}$},
+    every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+    every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},
+    x tick label style={anchor=north,yshift=-1pt},
+    clip=false]
+  % inside the Earth (Section 12.6), dotted
+  \addplot[densely dotted,thick,fzgray,domain=0:1,samples=40] {-(3-x^2)/2};
+  % E1 < 0: bound
+  \addplot[fzcomp,line width=1.8pt] coordinates {(1,-0.4) (2.5,-0.4)};
+  \addplot[densely dotted,fzgray] coordinates {(2.5,-0.4) (2.5,0)};
+  \node[fzcomp,anchor=west] at (axis cs:6.0,-0.4) {$E_1 < 0$};
+  \addplot[fzcomp,thin,densely dashed] coordinates {(2.5,-0.4) (6.0,-0.4)};
+  % E2 > 0: unbound
+  \addplot[fzaux,line width=1.8pt,->] coordinates {(1,0.3) (6.0,0.3)};
+  \node[fzaux,anchor=west] at (axis cs:6.0,0.3) {$E_2 > 0$};
+  % the curve
+  \addplot[very thick,fzvec,domain=1:6.2,samples=120] {-1/x};
+  % kinetic energy at r = 1.6
+  \addplot[<->,thick] coordinates {(1.6,-0.625) (1.6,-0.4)};
+  \node[anchor=west] at (axis cs:1.62,-0.53) {$K$};
+  \addplot[only marks,mark=*,mark size=1.8pt,fzcomp] coordinates {(2.5,-0.4)};
+  \node[fzgray!90!black,anchor=west,font=\footnotesize] at (axis cs:0.05,-1.62) {inside the Earth};
+  \node[fzvec,anchor=west] at (axis cs:3.6,-0.42) {};
+  \node[fzvec] at (axis cs:4.6,-0.33) {$U = -GM\sub{E}m/r$};
+\end{axis}
+\end{tikzpicture}
+\caption{The gravitational potential energy $U = -GM\sub{E}m/r$ of a body and the Earth, outside the
+Earth (solid); inside the Earth $U$ continues as the dotted curve, which we find in
+Section~\ref{sec:spheres}. A body with the energy $E_1 < 0$ (red) is bound: it can only be where
+$U \leq E_1$, inside $r\sub{max}$, and its kinetic energy $K$ is the gap between the line and the
+curve. A body with $E_2 > 0$ (blue) can escape to infinity.}\label{fig:Ur}
+\end{figure}
+
+\begin{example}[A probe fired straight up]\exlabel{ex:probe}
+\setlength{\parskip}{0.5em plus 0.1em}%
+A probe is fired straight up from the surface of the Earth with the speed $v_0 = \qty{5.0}{km/s}$.
+How high does it go? Ignore air resistance and the rotation of the Earth.
+
+At the start the probe is at $r = R\sub{E}$ with the speed $v_0$; at the highest point it is at
+$r\sub{max}$ and at rest. By \eqref{eq:Egrav},
+\[
+  \tfrac12 mv_0^2 - \frac{GM\sub{E}m}{R\sub{E}} = -\frac{GM\sub{E}m}{r\sub{max}} ,
+  \qquad\Rightarrow\qquad
+  r\sub{max} = \frac{R\sub{E}}{1 - v_0^2R\sub{E}/2GM\sub{E}} = \frac{R\sub{E}}{1 - v_0^2/2gR\sub{E}} ,
+\]
+with $g = GM\sub{E}/R\sub{E}^2 = \qty{9.82}{m/s^2}$. Here
+$v_0^2/2gR\sub{E} = (\qty{5.0e3}{m/s})^2/[2(\qty{9.82}{m/s^2})(\qty{6.37e6}{m})] = 0.200$, so
+$r\sub{max} = R\sub{E}/0.800 = 1.25\,R\sub{E}$: the probe rises to the height
+$0.25\,R\sub{E} = \qty{1590}{km}$. With a constant $g$ we would have found $h = v_0^2/2g =
+\qty{1270}{km}$ \textup{(4.14)}, 20\% too low: as the probe rises, gravity weakens and slows it down
+less. For a slow probe the two answers agree: if $x = v_0^2/2gR\sub{E}$ is small,
+$r\sub{max} - R\sub{E} = R\sub{E}\,x/(1 - x) \approx R\sub{E}\,x = v_0^2/2g$.
+\end{example}
+
+%......................................................................
+\subsubsection*{Escape speed}
+
+How fast must a body be thrown to leave the Earth for good? It needs $E \geq 0$. The smallest such
+speed at the surface, the \textbf{escape speed}, gives $E = 0$: $\frac12 mv\sub{esc}^2 -
+GM\sub{E}m/R\sub{E} = 0$, so
+\begin{keyresult}
+\begin{equation}\label{eq:vesc}
+  v\sub{esc} = \sqrt{\frac{2GM\sub{E}}{R\sub{E}}} = \sqrt{2gR\sub{E}} .
+\end{equation}
+\end{keyresult}
+For the Earth this is
+\[
+  v\sub{esc} = \sqrt{\frac{2(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})}{\qty{6.37e6}{m}}}
+  = \qty{1.12e4}{m/s} = \qty{11.2}{km/s} ,
+\]
+about \qty{40000}{km/h}. The same formula with the numbers of the Moon gives \qty{2.37}{km/s}. The
+escape speed does not depend on the mass of the body, and, since energy is a scalar, not on the
+direction in which it is thrown either, as long as its path does not hit the ground (we ignore the
+air, which would slow a real body down enormously, and the rotation of the Earth). The energy needed
+is $GM\sub{E}/R\sub{E} = \qty{6.3e7}{J}$ for each kilogram, more than the chemical energy stored in a
+kilogram of gasoline.
+
+Read backwards, \eqref{eq:vesc} tells us something else: a body that falls to the Earth from rest
+very far away arrives with the speed $v\sub{esc}$. This is why meteoroids, small bodies from space,
+enter the atmosphere at speeds of at least \qty{11}{km/s} (and up to about \qty{70}{km/s}, since they
+also move relative to the Earth to begin with), and why they glow as shooting stars.
+
+\begin{aside}
+\textbf{Why the Moon has no air.} The molecules of a gas move in all directions with a spread of
+speeds; for the nitrogen molecules of the air at room temperature a typical speed is about
+\qty{500}{m/s}, and a few molecules are much faster. A molecule moving upward from the top of an
+atmosphere faster than the escape speed is lost to space. A rough rule is that a body keeps a gas for
+billions of years only if its escape speed is at least about six times the typical speed of the
+molecules of that gas. The Earth, at \qty{11.2}{km/s}, keeps its nitrogen and oxygen, although it
+slowly loses the lightest and fastest gases, hydrogen and helium. The Moon, at \qty{2.37}{km/s},
+with a sunlit surface hotter than boiling water, cannot keep any gas for long, and it has no
+atmosphere.
+\end{aside}
+
+%----------------------------------------------------------------------
+\subsection{The motion of satellites}\label{sec:satellites}
+
+In the Week~2 notes a projectile followed a parabola, because we treated the ground as flat and $g$
+as constant. Newton asked what happens if we fire a projectile horizontally from a high mountain,
+faster and faster, taking the round shape of the Earth into account. He drew the answer in his
+\emph{Treatise of the System of the World} (published in 1728, after his death); our version is
+Figure~\ref{fig:cannon}. A slow projectile falls to the ground near the mountain. A faster one goes
+farther, and since the surface of the Earth curves away beneath it, it lands farther still. At one
+particular speed, it falls exactly as fast as the surface curves away, and it never lands: it goes
+around the Earth on a circle and comes back to the mountain from behind. Faster still, it moves on an
+ellipse, and above a certain speed it never comes back.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.50\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.55]
+  % Earth of radius 1, mountain top at r0 = 1.15
+  \fill[fzaux!12] (0,0) circle (1);
+  \draw[thick,fzgray!90!black] (0,0) circle (1);
+  \fill[fzgray!55] (-0.2,0.98) -- (0,1.15) -- (0.2,0.98) -- cycle;
+  \fill (0,0) circle (0.6pt);
+  % trajectories r(phi) = r0 k^2/(1 + (k^2-1) cos phi), phi measured clockwise from the top
+  \draw[orbit,fzcomp] plot[domain=0:20.78,samples=30] ({90-\x}:{1.15*0.3025/(1+(0.3025-1)*cos(\x))});
+  \draw[orbit,fzcomp] plot[domain=0:36.18,samples=40] ({90-\x}:{1.15*0.5625/(1+(0.5625-1)*cos(\x))});
+  \draw[orbit,fzcomp] plot[domain=0:60.98,samples=50] ({90-\x}:{1.15*0.7744/(1+(0.7744-1)*cos(\x))});
+  \draw[orbit] (0,0) circle (1.15);
+  \draw[orbit,fzaux] plot[domain=0:360,samples=150] ({90-\x}:{1.15*1.44/(1+(1.44-1)*cos(\x))});
+  \draw[orbit,fzboard,densely dashed] plot[domain=0:118,samples=80] ({90-\x}:{1.15*2/(1+cos(\x))});
+  \node[fzcomp] at (0.62,1.0) {$A$};
+  \node[fzcomp] at (0.86,0.83) {$B$};
+  \node[fzcomp] at (1.05,0.45) {$C$};
+  \node[fzvec] at (-1.0,0.45) {$D$};
+  \node[fzaux] at (-1.1,-1.9) {$E$};
+  \node[fzboard] at (1.95,-1.2) {$F$};
+  \draw[velo] (0,1.15) -- (0.45,1.15);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\caption{Newton's cannon. A projectile is fired horizontally from the top of a (very) high mountain.
+The slower ones ($A$, $B$, $C$) fall back to the ground. At the right speed the projectile goes
+around the Earth on a circle ($D$); faster, on an ellipse ($E$). At $\sqrt2$ times the speed of the
+circle it escapes along a parabola ($F$) and never comes back. The paths $A$, $B$, $C$ are pieces
+of ellipses too, cut short by the ground.}\label{fig:cannon}
+\end{minipage}
+\end{figure}
+
+What is that particular speed for a body that skims the surface? Draw a horizontal line from a
+point on the surface. A distance $x$ along it, the surface of the Earth has dropped below the line by
+$\sqrt{R\sub{E}^2 + x^2} - R\sub{E} \approx x^2/2R\sub{E}$ (binomial approximation again). For
+$x = \qty{7.9}{km}$ this is $(\qty{7.9e3}{m})^2/(2\times\qty{6.37e6}{m}) = \qty{4.9}{m}$, which is
+just how far a body falls from rest in the first second, $\frac12 g(\qty{1}{s})^2$. So a body that
+moves horizontally at \qty{7.9}{km/s} falls \qty{4.9}{m} in each second while the ground drops away
+by \qty{4.9}{m}: it keeps falling without ever getting closer to the ground. This is what the Week~4
+notes meant by saying that the Space Station ``keeps missing the Earth''.
+
+%......................................................................
+\subsubsection*{Circular orbits}
+
+Consider a satellite of mass $m$ on a circular orbit of radius $r$ around the Earth (measured from
+the center of the Earth), with the speed $v$. The only force on it is the gravity of the Earth,
+which points toward the center of the circle, and it must supply the centripetal force of
+Section~6.4: $GM\sub{E}m/r^2 = mv^2/r$. So
+\begin{keyresult}
+\begin{equation}\label{eq:vcirc}
+  v = \sqrt{\frac{GM\sub{E}}{r}} , \qquad T = \frac{2\pi r}{v} = \frac{2\pi r^{3/2}}{\sqrt{GM\sub{E}}}
+  \qquad \text{(circular orbit).}
+\end{equation}
+\end{keyresult}
+The speed and the period do not depend on the mass of the satellite: a satellite and a screw that
+has come loose from it move on the same orbit, side by side. The farther out the orbit, the slower
+the satellite moves, and the longer its period, $T \propto r^{3/2}$. For an orbit just above the
+surface ($r \approx R\sub{E}$, ignoring the air), $v = \sqrt{gR\sub{E}} = \qty{7.9}{km/s}$, the speed
+we found above, and $T = 2\pi R\sub{E}/v = \qty{5060}{s} = \qty{84}{min}$. We will meet these
+84~minutes twice more in this chapter.
+
+\begin{example}[The International Space Station]\exlabel{ex:iss}
+\setlength{\parskip}{0.5em plus 0.1em}%
+The Space Station orbits about \qty{400}{km} above the surface. Find its speed, its period, and the
+apparent weight of an astronaut of mass $m$ on board.
+
+The radius of the orbit is $r = \qty{6.37e6}{m} + \qty{0.40e6}{m} = \qty{6.77e6}{m}$, so by
+\eqref{eq:vcirc}
+\[
+  v = \sqrt{\frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})}{\qty{6.77e6}{m}}} = \qty{7.67}{km/s} ,
+  \qquad T = \frac{2\pi(\qty{6.77e6}{m})}{\qty{7.67e3}{m/s}} = \qty{5550}{s} = \qty{92}{min} ,
+\]
+in agreement with the \qty{7.7}{km/s} of the Week~4 notes. The station goes around the Earth about
+16 times a day.
+
+The astronaut moves on the same circle with the same speed. Two forces could act on her: her weight
+$mg(r)$, toward the center of the Earth, where $g(r) = GM\sub{E}/r^2 = \qty{8.7}{m/s^2}$, and the
+push $n$ of the floor, away from the center. Newton's second law toward the center gives
+$mg(r) - n = mv^2/r$. But by \eqref{eq:vcirc}, $v^2/r = GM\sub{E}/r^2 = g(r)$, so $n = 0$. The
+floor does not need to push on her: her apparent weight is zero, exactly as in the freely falling
+elevator of Section~6.1, although her weight is 89\% of what it is on the ground. She and the station
+fall around the Earth together, with the same acceleration $g(r)$, whatever their masses.
+\end{example}
+
+\begin{example}[A geostationary orbit]\exlabel{ex:geo}
+\setlength{\parskip}{0.5em plus 0.1em}%
+Television and weather satellites are often put on an orbit on which they stay above the same point
+of the equator, so that a dish antenna on the ground can point at them without moving. Find the
+radius of this orbit.
+
+The satellite must go around the Earth once while the Earth turns once relative to the stars,
+$T = \qty{8.62e4}{s}$, in the same direction (eastward). Solving \eqref{eq:vcirc} for $r$,
+\[
+  r = \Bigl(\frac{GM\sub{E}T^2}{4\pi^2}\Bigr)^{1/3}
+  = \Bigl(\frac{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.97e24}{kg})(\qty{8.62e4}{s})^2}{4\pi^2}\Bigr)^{1/3}
+  = \qty{4.22e7}{m} ,
+\]
+about $6.6\,R\sub{E}$, or \qty{35800}{km} above the surface; the satellite moves at
+$2\pi r/T = \qty{3.07}{km/s}$. The orbit must also lie in the plane of the equator. The plane of
+every orbit passes through the center of the Earth (the force always points there), so a satellite
+on a tilted orbit spends half of each day north of the equator and half south of it, and cannot stay
+above one point. There is just one such orbit, and the satellites on it are spaced along a single
+ring above the equator. (The idea was popularized by the writer Arthur C. Clarke in 1945, twenty years
+before the first commercial geostationary satellite.)
+\end{example}
+
+%......................................................................
+\subsubsection*{The energy of a satellite}
+
+On a circular orbit, \eqref{eq:vcirc} gives the kinetic energy $K = \frac12 mv^2 = GM\sub{E}m/2r$,
+and the potential energy is $U = -GM\sub{E}m/r$ \eqref{eq:Ur}. The total energy is
+\begin{keyresult}
+\begin{equation}\label{eq:Ecirc}
+  K = \frac{GM\sub{E}m}{2r} , \qquad U = -\frac{GM\sub{E}m}{r} , \qquad
+  E = K + U = -\frac{GM\sub{E}m}{2r} \qquad \text{(circular orbit).}
+\end{equation}
+\end{keyresult}
+So $E = -K = \frac12 U$. The energy is negative, as it must be for a bound body, and it is larger
+(closer to zero) for a larger orbit, while the kinetic energy is smaller. This has a surprising
+consequence. A satellite in a low orbit grazes the thin upper atmosphere, and air drag does negative
+work on it, which lowers its energy $E$. A lower $E$ means a smaller $r$, by \eqref{eq:Ecirc}, and a
+smaller $r$ means a \emph{larger} speed. So drag makes a satellite speed up! Because the decrease is
+slow, the orbit remains very nearly a circle at every moment, and \eqref{eq:Ecirc} tells us how the
+energy is shared: when $E$ decreases by $\Delta$, $K = -E$ increases by $\Delta$, and $U = 2E$
+decreases by $2\Delta$. The satellite slowly spirals inward; along the spiral the force of gravity
+has a small component along the velocity, and its positive work, $2\Delta$, is twice the energy that
+drag takes away. This is why the Space Station must be boosted by rocket engines from time to time,
+and why old satellites in low orbits eventually fall back and burn up in the atmosphere.
+
+\begin{example}[The energy to launch a satellite]\exlabel{ex:launch}
+\setlength{\parskip}{0.5em plus 0.1em}%
+How much work must be done on a satellite of mass $m = \qty{1000}{kg}$ to take it from rest on the
+ground to a circular orbit at the height of the Space Station, $r = \qty{6.77e6}{m}$? How much of it
+goes into lifting the satellite, and how much into its speed? Ignore the air and the rotation of the
+Earth.
+
+At the start $E_1 = -GM\sub{E}m/R\sub{E}$; on the orbit $E_2 = -GM\sub{E}m/2r$ \eqref{eq:Ecirc}. The
+work needed is $W = E_2 - E_1 = GM\sub{E}m\,(1/R\sub{E} - 1/2r)$. With
+$GM\sub{E} = \qty{3.98e14}{m^3/s^2}$,
+\[
+  W = (\qty{3.98e14}{m^3/s^2})(\qty{1000}{kg})\Bigl(\frac{1}{\qty{6.37e6}{m}} - \frac{1}{\qty{1.354e7}{m}}\Bigr)
+  = \qty{3.3e10}{J} .
+\]
+The increase of potential energy is $GM\sub{E}m\,(1/R\sub{E} - 1/r) = \qty{3.7e9}{J}$, only 11\% of the
+total; the kinetic energy on the orbit, $GM\sub{E}m/2r = \qty{2.9e10}{J}$, is the other 89\%. Going up
+is the easy part: the hard part of reaching orbit is reaching the speed. This is why rockets are
+launched eastward, the way the Earth turns, and from sites as close to the equator as possible: there
+the ground already moves at \qty{464}{m/s} (Week~2 notes), 6\% of the orbital speed. A real rocket
+needs far more energy than $W$, since it must also lift and accelerate its own fuel and most of the
+energy of the fuel goes into the exhaust (Section~9.4).
+\end{example}
+
+%----------------------------------------------------------------------
+\subsection{Kepler's laws and the motion of planets}\label{sec:kepler}
+
+Long before Newton, the motion of the planets had been described with great accuracy. The Danish
+astronomer Tycho Brahe (1546--1601) measured the positions of the planets for over twenty years,
+without a telescope but far more precisely than anyone before him. His assistant Johannes Kepler
+(1571--1630) spent years fitting these data, those for Mars above all, and found three rules, which
+we now call \textbf{Kepler's laws}. He published the first two in 1609 and the third in 1619:
+\begin{enumerate}
+\item Each planet moves on an ellipse, with the Sun at one focus.
+\item The line from the Sun to a planet sweeps out equal areas in equal times.
+\item The squares of the periods of the planets are proportional to the cubes of the semi-major
+  axes of their orbits.
+\end{enumerate}
+Kepler found these laws from observation, without knowing why they hold. Newton showed that all three
+follow from his laws of motion and his law of gravitation; this was the great success of the
+\emph{Principia}. In this section we see how, as far as we can at the level of this course.
+
+%......................................................................
+\subsubsection*{The ellipse}
+
+An \textbf{ellipse} is the set of points $P$ whose distances $r$ and $r'$ from two fixed points $S$
+and $S'$, the \emph{foci}, add up to a constant, which we call $2a$ (Figure~\ref{fig:ellipse}a):
+$r + r' = 2a$. (To draw one, tie the ends of a string of length $2a$ to two pins and keep the string
+taut with a pencil.) The longest diameter of the ellipse passes through both foci; its half, $a$, is
+the \textbf{semi-major axis}. The shortest diameter, perpendicular to it through the center, has the
+half-length $b$, the \textbf{semi-minor axis}. The distance from the center to each focus is written
+$ea$, where the number $e$, between 0 and 1, is the \textbf{eccentricity}: it measures how far the
+ellipse is from a circle. At the end of the minor axis, $r = r' = a$, and the right triangle formed
+with the center and a focus gives $a^2 = b^2 + (ea)^2$, so
+\begin{equation}\label{eq:b}
+  b = a\sqrt{1 - e^2} .
+\end{equation}
+For $e = 0$ the two foci coincide with the center and the ellipse is a circle of radius $a$; as $e$
+approaches 1 the ellipse becomes longer and thinner. A planet with the Sun at the focus $S$ is
+nearest to the Sun at the end of the major axis beyond $S$, the \textbf{perihelion}, and farthest at
+the other end, the \textbf{aphelion}. From the figure, their distances from the Sun are
+\begin{equation}\label{eq:rpra}
+  r_p = a - ea = a(1 - e) , \qquad r_a = a + ea = a(1 + e) , \qquad r_p + r_a = 2a .
+\end{equation}
+So $a$ is also the average of the smallest and largest distances from the Sun.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % (a) the geometry: a = 2.6, e = 0.6, b = 2.08, ea = 1.56
+  \begin{scope}
+    \draw[thick,fzvec] (0,0) ellipse (2.6 and 2.08);
+    \draw[densely dotted,fzgray] (-2.6,0) -- (2.6,0);
+    \draw[densely dotted,fzgray] (0,-2.08) -- (0,2.08);
+    \fill (0,0) circle (1pt);
+    \coordinate (S) at (1.56,0);
+    \coordinate (S2) at (-1.56,0);
+    \coordinate (P) at (-1.099,1.885);
+    \shade[ball color=fzyellow] (S) circle (0.13);
+    \fill (S2) circle (1.4pt);
+    \node[below=2pt] at (1.56,-0.1) {$S$};
+    \node[below=2pt] at (S2) {$S'$};
+    \draw[thick] (S) -- node[pos=0.45,above right=-2pt]{$r$} (P);
+    \draw[thick] (S2) -- node[pos=0.5,left]{$r'$} (P);
+    \fill[fzaux] (P) circle (1.8pt);
+    \node[above left=-1pt] at (P) {$P$};
+    \draw[dim] (0,-2.45) -- node[below]{$a$} (2.6,-2.45);
+    \draw[dim] (0,-0.32) -- node[below]{$ea$} (1.56,-0.32);
+    \draw[dim] (0.18,0) -- node[pos=0.6,right]{$b$} (0.18,2.08);
+    \draw[densely dotted,fzgray] (0,2.08) -- (1.56,0);
+    \node[above] at (0.98,0.95) {$a$};
+    \node[right=1pt] at (2.6,0.25) {perihelion};
+    \node[left=1pt] at (-2.6,0.25) {aphelion};
+    \node at (0,-3.15) {(a)};
+  \end{scope}
+  % (b) equal areas in equal times
+  \begin{scope}[xshift=8.2cm]
+    \coordinate (S) at (1.56,0);
+    \fill[fzyellow!45] (S) -- plot[domain=-50.65:50.65,samples=40] ({2.6*cos(\x)},{2.08*sin(\x)}) -- cycle;
+    \fill[fzyellow!45] (S) -- plot[domain=164.89:195.11,samples=20] ({2.6*cos(\x)},{2.08*sin(\x)}) -- cycle;
+    \draw[thick,fzvec] (0,0) ellipse (2.6 and 2.08);
+    \draw[fzgray!90!black] (S) -- ({2.6*cos(50.65)},{2.08*sin(50.65)});
+    \draw[fzgray!90!black] (S) -- ({2.6*cos(-50.65)},{2.08*sin(-50.65)});
+    \draw[fzgray!90!black] (S) -- ({2.6*cos(164.89)},{2.08*sin(164.89)});
+    \draw[fzgray!90!black] (S) -- ({2.6*cos(195.11)},{2.08*sin(195.11)});
+    \shade[ball color=fzyellow] (S) circle (0.13);
+    \node[below=2pt] at (1.56,-0.1) {$S$};
+    \node at (2.08,0) {$A_1$};
+    \node at (-2.0,0) {$A_2$};
+    \draw[velo] (2.6,0) -- (2.6,0.95) node[right]{$\vec{v}_p$};
+    \draw[velo] (-2.6,0) -- (-2.6,-0.42) node[left]{$\vec{v}_a$};
+    \node at (0,-3.15) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) An ellipse with the semi-major axis $a$, the semi-minor axis $b$ and the eccentricity
+$e = 0.6$. For every point $P$ on it, $r + r' = 2a$. A planet's orbit has the Sun at one focus, $S$.
+(b) Kepler's second law: the two shaded areas $A_1$ and $A_2$ are equal, so the planet covers the
+long arc near the perihelion in the same time as the short arc near the aphelion. The velocities at
+the perihelion and the aphelion are drawn in proportion, $v_p/v_a = r_a/r_p = 4$.}\label{fig:ellipse}
+\end{figure}
+
+The orbits of the planets are much less eccentric than the ellipses of Figure~\ref{fig:ellipse}. For
+the Earth $e = 0.0167$: drawn to scale, its orbit could not be told from a circle, although the Sun
+would be visibly off center, by $ea = \qty{2.5e9}{m}$. For Mars $e = 0.093$, and for Mercury, the
+most eccentric of the planets, $e = 0.206$. Comets can have very eccentric orbits: for Halley's comet
+$e = 0.967$.
+
+%......................................................................
+\subsubsection*{The first law}
+
+Where do the ellipses come from? Newton proved in the \emph{Principia} that a body attracted toward
+a fixed point by a force inversely proportional to the square of its distance moves on a
+\emph{conic section} with that point at a focus: an ellipse if its energy \eqref{eq:Egrav} is
+negative, a parabola if it is zero, and a branch of a hyperbola if it is positive. The proof solves
+the equation of motion in polar coordinates, and you will see it in a later mechanics course; here
+we accept the result. It covers everything in Figure~\ref{fig:cannon}. The projectile $F$, with
+$E = 0$, escapes along a parabola; a faster one would leave on a hyperbola, as the space probes that
+swing past a planet do (the gravitational slingshot of the Week~7 notes). The bound projectiles move
+on ellipses with the center of the Earth at one focus, and this includes $A$, $B$ and $C$: the
+``parabolas'' of the Week~2 notes are really small pieces of very long ellipses, which we could not
+tell apart from parabolas as long as $g$ was constant. Conversely, Newton showed that if the orbits
+are ellipses with the Sun at a focus, the force must fall off as $1/r^2$. Kepler's first law is the
+signature of the inverse-square law.
+
+%......................................................................
+\subsubsection*{The second law}
+
+The second law holds for every central force, not only for gravity. The force of the Sun on a planet
+points toward the Sun, along $-\vec{r}$, where $\vec{r}$ is the position of the planet measured from
+the Sun. So its torque about the Sun is $\vec{r}\times\vec{F} = \vec{0}$, and the angular momentum
+$\vec{L} = m\vec{r}\times\vec{v}$ of the planet about the Sun is constant \textup{(11.6)}. Two things
+follow. First, $\vec{r}$ is always perpendicular to the constant vector $\vec{L}$, so the planet
+stays in one plane, the plane through the Sun perpendicular to $\vec{L}$: every orbit is flat. Second,
+in a short time $\dd t$ the planet moves by $\vec{v}\,\dd t$, and the line from the Sun sweeps out a
+thin triangle with the sides $\vec{r}$ and $\vec{v}\,\dd t$. Its area is half the magnitude of their
+vector product, $\dd A = \frac12|\vec{r}\times\vec{v}|\,\dd t$, so
+\begin{keyresult}
+\begin{equation}\label{eq:arealaw}
+  \dv{A}{t} = \frac12|\vec{r}\times\vec{v}| = \frac{L}{2m} = \text{constant} .
+\end{equation}
+\end{keyresult}
+This is Kepler's second law, as we found it in the aside on the \emph{Kepler's Laws} simulation in
+Section~11.2 of the Week~9 notes.
+
+At the perihelion and at the aphelion the velocity is perpendicular to the line from the Sun
+(Figure~\ref{fig:ellipse}b), so there $L = mr_pv_p = mr_av_a$ by \textup{(11.2)}, and
+\begin{equation}\label{eq:rpvp}
+  r_pv_p = r_av_a , \qquad \frac{v_p}{v_a} = \frac{r_a}{r_p} = \frac{1 + e}{1 - e} .
+\end{equation}
+A planet moves fastest at the perihelion and slowest at the aphelion. For the Earth the ratio is
+$1.0167/0.9833 = 1.034$: its speed varies between \qty{30.3}{km/s} in early January, when it is at its
+perihelion, and \qty{29.3}{km/s} in early July. One consequence can be seen on the calendar. The Earth
+covers the half of its orbit that contains the perihelion faster, so the half-year from the September
+equinox to the March equinox, winter in the northern hemisphere, lasts about 179 days, while the
+other half lasts about 186 days.
+
+%......................................................................
+\subsubsection*{The energy of an elliptical orbit}
+
+We can now find the energy of a planet on an ellipse, using only the conservation of energy and of
+angular momentum. Let $M$ be the mass of the Sun, and write the energy \eqref{eq:Egrav} at the
+perihelion and at the aphelion:
+\[
+  \tfrac12 v_p^2 - \frac{GM}{r_p} = \tfrac12 v_a^2 - \frac{GM}{r_a} , \qquad v_a = \frac{r_p}{r_a}\,v_p ,
+\]
+where we divided by $m$ and used \eqref{eq:rpvp}. Putting the second equation into the first and
+solving for $v_p^2$ (multiply by $2r_a^2$ and collect the terms; the factor $r_a^2 - r_p^2 = (r_a -
+r_p)(r_a + r_p)$ appears on both sides),
+\begin{equation}\label{eq:vp}
+  v_p^2 = \frac{2GMr_a}{r_p(r_p + r_a)} .
+\end{equation}
+The energy per unit mass is then
+\[
+  \frac{E}{m} = \tfrac12 v_p^2 - \frac{GM}{r_p} = \frac{GMr_a}{r_p(r_p + r_a)} - \frac{GM}{r_p}
+  = \frac{GM(r_a - r_p - r_a)}{r_p(r_p + r_a)} = -\frac{GM}{r_p + r_a} ,
+\]
+and since $r_p + r_a = 2a$ \eqref{eq:rpra},
+\begin{keyresult}
+\begin{equation}\label{eq:Eellipse}
+  E = -\frac{GMm}{2a} \qquad \text{(elliptical orbit).}
+\end{equation}
+\end{keyresult}
+For a circle, $a = r$, this is \eqref{eq:Ecirc}, as it should be. The energy depends only on the
+semi-major axis, not on the eccentricity: all orbits with the same $a$ have the same energy. Writing
+$E = \frac12 mv^2 - GMm/r$ at any point of the orbit, \eqref{eq:Eellipse} also gives the speed at any
+distance $r$ from the Sun:
+\begin{equation}\label{eq:visviva}
+  v^2 = GM\Bigl(\frac{2}{r} - \frac{1}{a}\Bigr) .
+\end{equation}
+
+%......................................................................
+\subsubsection*{The third law}
+
+For a circular orbit of radius $r$ around the Sun, \eqref{eq:vcirc} with $M\sub{Sun}$ in place of
+$M\sub{E}$ gives $T^2 = 4\pi^2r^3/GM\sub{Sun}$. For an ellipse, the same holds with $r$ replaced by the
+semi-major axis $a$. We can show this with what we already have. The area of an ellipse is $\pi ab$
+(a circle of radius $a$ squeezed by the factor $b/a$ in one direction), and by the second law the
+line from the Sun sweeps it out at the constant rate $L/2m$, so the period is $T = \pi ab/(L/2m)$. At
+the perihelion, $(L/m)^2 = r_p^2v_p^2 = 2GMr_pr_a/(r_p + r_a)$ by \eqref{eq:vp}, and by
+\eqref{eq:rpra} and \eqref{eq:b}, $r_pr_a = a^2(1 - e^2) = b^2$ and $r_p + r_a = 2a$. So
+$L/m = b\sqrt{GM/a}$, and
+\begin{keyresult}
+\begin{equation}\label{eq:kepler3}
+  T = \frac{2\pi ab}{b\sqrt{GM/a}} = \frac{2\pi a^{3/2}}{\sqrt{GM}} , \qquad
+  \frac{T^2}{a^3} = \frac{4\pi^2}{GM} .
+\end{equation}
+\end{keyresult}
+The ratio $T^2/a^3$ is the same for all the planets, since it depends only on the mass of the Sun:
+this is Kepler's third law. If we measure $a$ in units of the semi-major axis of the Earth's orbit
+(the \emph{astronomical unit}, AU) and $T$ in years, the Earth has $T^2/a^3 = 1$, and so does every
+other planet: $T^2 = a^3$. Table~\ref{tab:planets} shows how well this holds. Like the first two
+laws, \eqref{eq:kepler3} applies to every system of bodies orbiting one heavy body: to the moons of
+Jupiter, with the mass of Jupiter in place of the Sun's, and to the satellites of the Earth.
+
+\begin{table}[ht]
+\centering
+\caption{Kepler's third law for the six planets known in Kepler's time: the semi-major axis $a$ in
+astronomical units, the period $T$ in years, and the eccentricity $e$ of each orbit.}\label{tab:planets}
+\begin{tabular}{lcccc}
+  \toprule
+  Planet & $a$ (AU) & $T$ (years) & $e$ & $T^2/a^3$ \\
+  \midrule
+  Mercury & 0.387 & 0.241 & 0.206 & 1.002 \\
+  Venus & 0.723 & 0.615 & 0.007 & 1.001 \\
+  Earth & 1.000 & 1.000 & 0.017 & 1.000 \\
+  Mars & 1.524 & 1.881 & 0.093 & 1.000 \\
+  Jupiter & 5.203 & 11.86 & 0.049 & 0.999 \\
+  Saturn & 9.537 & 29.46 & 0.057 & 1.001 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Newton's form of the third law.} So far we have kept the Sun fixed. In fact the Sun and a
+planet both move, around their common center of mass. In Section~9.2.4 of the Week~7 notes we reduced
+the motion of two bodies to that of one: the relative position $\vec{r} = \vec{r}_1 - \vec{r}_2$
+obeys $\vec{F}_{\on{2}{1}} = \mu\,\dd^2\vec{r}/\dd t^2$ \textup{(9.37)}, with the reduced mass
+$\mu = m_1m_2/(m_1 + m_2)$ \textup{(9.38)}. With the force \eqref{eq:newtonvec} this gives
+\[
+  \frac{\dd^2\vec{r}}{\dd t^2} = -\frac{Gm_1m_2}{\mu\,r^2}\,\uvec{r} = -\frac{G(m_1 + m_2)}{r^2}\,\uvec{r} ,
+\]
+the equation of motion of a body around a \emph{fixed} body of mass $m_1 + m_2$. So all our results
+hold for the relative motion if we replace $M$ by the total mass $M + m$; in particular
+\begin{equation}\label{eq:kepler3newton}
+  T^2 = \frac{4\pi^2a^3}{G(M + m)} ,
+\end{equation}
+where $a$ is now the semi-major axis of the relative orbit. For the planets the correction is
+small: even for Jupiter, the heaviest, $m/M = \num{9.5e-4}$, which changes $T$ by 0.05\%. But it is
+not zero. The center of mass of the Sun and Jupiter is $(\qty{7.78e11}{m})(\num{9.5e-4}) =
+\qty{7.4e8}{m}$ from the center of the Sun, just outside its surface (compare the center of mass of
+the Earth and the Moon, inside the Earth, in Section~9.2.1), and the Sun moves around it once every
+12~years. Astronomers detect planets around other stars by such small wobbles of the stars. For two
+stars that orbit each other, a \emph{binary star}, \eqref{eq:kepler3newton} gives their total mass
+from the measured $T$ and $a$; this is how the masses of stars are measured.
+
+\begin{example}[The mass of the Sun]
+\setlength{\parskip}{0.5em plus 0.1em}%
+The Earth goes around the Sun once a year, $T = \qty{3.16e7}{s}$, on a nearly circular orbit of
+radius $a = \qty{1.50e11}{m}$. Find the mass of the Sun.
+
+The Earth's mass is only $\num{3e-6}$ of the Sun's, so we may neglect it in
+\eqref{eq:kepler3newton} and use \eqref{eq:kepler3}:
+\[
+  M\sub{Sun} = \frac{4\pi^2a^3}{GT^2} = \frac{4\pi^2(\qty{1.50e11}{m})^3}{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{3.16e7}{s})^2}
+  = \qty{2.00e30}{kg} ,
+\]
+in agreement with Table~\ref{tab:constants} to within our rounding. The method is the same for any
+body that has a satellite: the period and the size of the orbit give the mass of the central body.
+This is how the masses of the Sun and of the planets with moons were first found, and how, in
+Section~\ref{sec:blackholes}, we will weigh a black hole.
+\end{example}
+
+\begin{example}[A comet]\exlabel{ex:comet}
+\setlength{\parskip}{0.5em plus 0.1em}%
+A comet goes around the Sun with the period $T = 76$~years, and at its perihelion it is
+$r_p = 0.59$~AU from the Sun, where $\qty{1}{AU} = \qty{1.50e11}{m}$. (These are, roughly, the numbers
+of Halley's comet.) Find the semi-major axis, the aphelion distance and the eccentricity of its orbit,
+and its speeds at the perihelion and the aphelion.
+
+With $a$ in AU and $T$ in years, Kepler's third law reads $T^2 = a^3$, so
+$a = 76^{2/3} = 17.9$~AU $= \qty{2.69e12}{m}$. By \eqref{eq:rpra}, $r_a = 2a - r_p = 35.2$~AU, beyond
+the orbit of Neptune (30~AU), and $e = 1 - r_p/a = 0.967$. By \eqref{eq:visviva} at the perihelion,
+$r_p = \qty{8.85e10}{m}$, with $GM\sub{Sun} = \qty{1.33e20}{m^3/s^2}$,
+\[
+  v_p = \sqrt{GM\sub{Sun}\Bigl(\frac{2}{r_p} - \frac{1}{a}\Bigr)}
+  = \sqrt{(\qty{1.33e20}{m^3/s^2})\Bigl(\frac{2}{\qty{8.85e10}{m}} - \frac{1}{\qty{2.69e12}{m}}\Bigr)}
+  = \qty{54}{km/s} ,
+\]
+and by \eqref{eq:rpvp}, $v_a = v_p\,r_p/r_a = (\qty{54}{km/s})/60 = \qty{0.91}{km/s}$. The comet
+rushes through the inner solar system in a few months, sixty times faster than it crawls around its
+aphelion, where it spends most of its 76 years. (The term $1/a$ is small here: near the Sun, the comet
+moves almost as fast as a body on a parabola, which would have $v = \sqrt{2GM\sub{Sun}/r_p}$.)
+\end{example}
+
+%----------------------------------------------------------------------
+\subsection{Spherical mass distributions}\label{sec:spheres}
+
+Since the Week~3 notes we have treated the Earth as if all its mass were at its center, and so far in
+this chapter we have done the same for the Sun and the Moon. Now we justify this. We first find the
+gravitational effect of a thin, uniform spherical shell; any body whose density depends only on the
+distance from its center, as is very nearly true for the Earth, the Sun and the Moon, can be built
+from such shells, one inside another, like the layers of an onion. Newton proved both parts of the
+following result in the \emph{Principia}.
+
+\begin{keyresult}
+\textbf{The shell theorem.} A uniform thin spherical shell of mass $M$ attracts a particle
+\emph{outside} it as if all of its mass were at its center. On a particle \emph{inside} it, the shell
+exerts no net gravitational force at all.
+\end{keyresult}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % (a) P outside
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (4.4,0);
+    \draw[thick,fzgray!90!black,fill=fzgray!8] (O) circle (1.8);
+    \coordinate (Q) at (55:1.8);
+    \coordinate (Q2) at (-55:1.8);
+    % the ring, seen obliquely, and its width
+    \fill[fzyellow!60,opacity=0.9] (1.032,0) ellipse (0.28 and 1.474);
+    \draw[thick,fzcomp] (1.032,0) ellipse (0.28 and 1.474);
+    \draw[thick,fzcomp!70] (0.86,0) ellipse (0.26 and 1.586);
+    \draw[densely dotted,fzgray] (O) -- (P);
+    \draw[thick] (O) -- node[pos=0.55,above left=-2pt]{$R$} (Q);
+    \draw[thick,fzaux] (Q) -- node[pos=0.5,above=1pt]{$s$} (P);
+    \draw[thick,fzaux] (Q2) -- (P);
+    \draw (0.55,0) arc (0:55:0.55);
+    \node at (27:0.8) {$\theta$};
+    \fill (O) circle (1.4pt) node[below left]{$O$};
+    \fill (P) circle (2pt) node[right=2pt]{$P$, $m$};
+    \draw[dim] (0,-2.15) -- node[below]{$r$} (4.4,-2.15);
+    \node at (2.2,-2.95) {(a)};
+  \end{scope}
+  % (b) P inside
+  \begin{scope}[xshift=8.4cm]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (0.95,0);
+    \draw[thick,fzgray!90!black,fill=fzgray!8] (O) circle (1.8);
+    \coordinate (Q) at (125:1.8);
+    \fill[fzyellow!60,opacity=0.9] (-1.032,0) ellipse (0.28 and 1.474);
+    \draw[thick,fzcomp] (-1.032,0) ellipse (0.28 and 1.474);
+    \draw[densely dotted,fzgray] (-1.8,0) -- (1.8,0);
+    \draw[thick] (O) -- node[pos=0.5,below left=-2pt]{$R$} (Q);
+    \draw[thick,fzaux] (Q) -- node[pos=0.5,above right=-2pt]{$s$} (P);
+    \draw (0.45,0) arc (0:125:0.45);
+    \node at (62:0.68) {$\theta$};
+    \fill (O) circle (1.4pt) node[below]{$O$};
+    \fill (P) circle (2pt) node[below=1pt]{$P$};
+    \node at (0,-2.95) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{A thin spherical shell of radius $R$, cut into rings. The ring at the angle $\theta$ from
+the line $OP$ (yellow) has the radius $R\sin\theta$ and the width $R\,\dd\theta$, and all its points
+are at the same distance $s$ from the particle at $P$. (a) $P$ outside the shell, at the distance $r$
+from its center $O$. (b) $P$ inside the shell.}\label{fig:ring}
+\end{figure}
+
+\subsubsection*{The proof, by rings}
+
+Let the shell have the mass $M$ and the radius $R$, and put a particle of mass $m$ at the point $P$,
+at the distance $r$ from the center $O$ of the shell (Figure~\ref{fig:ring}). It is easier to add up
+potential energies, which are numbers, than forces, which are vectors, so we find the potential
+energy of the particle and the shell first, and the force from it at the end. (Potential energies of
+several bodies add, just as their forces do: the work of a sum of forces is the sum of their works.)
+
+Cut the shell into thin rings around the line $OP$. The ring at the angle $\theta$ from $OP$ has the
+radius $R\sin\theta$, the circumference $2\pi R\sin\theta$ and the width $R\,\dd\theta$, so its area
+is $2\pi R^2\sin\theta\,\dd\theta$. The mass of the shell is spread evenly over its area $4\pi R^2$,
+so the ring has the mass
+\[
+  \dd M = M\,\frac{2\pi R^2\sin\theta\,\dd\theta}{4\pi R^2} = \frac{M}{2}\,\sin\theta\,\dd\theta .
+\]
+(Check: $\int_0^\pi \sin\theta\,\dd\theta = 2$, so the rings add up to $M$.) Every point of the ring is
+at the same distance $s$ from $P$, and by the law of cosines in the triangle $OPQ$,
+\begin{equation}\label{eq:cosines}
+  s^2 = R^2 + r^2 - 2Rr\cos\theta .
+\end{equation}
+So the whole ring contributes the potential energy $\dd U = -Gm\,\dd M/s$. Now comes the trick: we use
+$s$ instead of $\theta$ as the variable. Differentiating \eqref{eq:cosines} with $R$ and $r$ fixed,
+$2s\,\dd s = 2Rr\sin\theta\,\dd\theta$, so $\sin\theta\,\dd\theta = s\,\dd s/Rr$, and
+\[
+  \dd U = -\frac{Gm}{s}\,\frac{M}{2}\,\frac{s\,\dd s}{Rr} = -\frac{GMm}{2Rr}\,\dd s .
+\]
+The distance $s$ has cancelled. As $\theta$ goes from 0 to $\pi$, $s$ goes from its smallest value,
+$|r - R|$, to its largest, $r + R$, and the total is $U = -(GMm/2Rr)\times(\text{change of } s)$.
+
+\emph{Outside the shell}, $r > R$: $s$ goes from $r - R$ to $r + R$, it changes by $2R$, and
+\begin{equation}\label{eq:shellout}
+  U = -\frac{GMm}{2Rr}\,(2R) = -\frac{GMm}{r} \qquad (r > R).
+\end{equation}
+This is the potential energy \eqref{eq:Ur} of the particle and a single particle of mass $M$ at $O$.
+By symmetry, the force on $m$ points along the line $PO$, and its radial component is
+$F_r = -\dd U/\dd r = -GMm/r^2$, the force of a particle of mass $M$ at the center.
+
+\emph{Inside the shell}, $r < R$: $s$ goes from $R - r$ to $R + r$, it changes by $2r$, and
+\begin{equation}\label{eq:shellin}
+  U = -\frac{GMm}{2Rr}\,(2r) = -\frac{GMm}{R} \qquad (r < R).
+\end{equation}
+This does not depend on $r$: the potential energy is the same everywhere inside the shell, so
+$F_r = -\dd U/\dd r = 0$, and the shell exerts no net force anywhere inside it. Both parts of the
+theorem are proved.
+
+The second part has a simple picture, which is Newton's own. From a point $P$ inside the shell, draw
+a narrow double cone; it cuts out two small patches of the shell, on opposite sides of $P$. The
+areas of the patches, and so their masses, are proportional to the squares of their distances from
+$P$, while their pulls on $P$ go as their masses divided by the squares of these distances. So the
+two pulls are equal and opposite: the nearer patch pulls with a smaller mass from a shorter distance.
+Pairing all the patches this way, the pulls cancel.
+
+\subsubsection*{Solid spheres}
+
+A solid sphere whose density depends only on the distance from its center is a set of nested thin
+shells, each uniform. For a particle outside the sphere, each shell acts as if its mass were at the
+center, and so does the whole sphere:
+\begin{keyresult}
+A body whose density depends only on the distance from its center attracts a particle outside it as
+if all of its mass $M$ were at its center: $U = -GMm/r$ and $F_g = GMm/r^2$ for $r \geq R$.
+\end{keyresult}
+This is what we have used since the Week~3 notes. It holds even though the Earth is much denser at its
+center than near its surface: the density may change from shell to shell. Applying the result to
+each body in turn, two such spherical bodies attract each other as if they were particles at their
+centers, as we assumed for the Sun, the Earth and the Moon. It is also why the center of mass of the
+Earth--Moon system in the Week~7 notes could be found by treating both bodies as particles at their
+centers. (The Earth is not exactly spherical, as we will see in the next section, and the small
+deviations of its field from $GM\sub{E}/r^2$ must be taken into account for the orbits of
+satellites; for our purposes they do not matter.)
+
+Inside a solid sphere, at the distance $r < R$ from its center, the shells outside $r$ exert no net
+force, by the second part of the theorem, and the shells inside $r$ act as a particle of their total
+mass $M(r)$ at the center. So the field at the distance $r$ has the magnitude $g(r) = GM(r)/r^2$.
+For a \emph{uniform} sphere the mass inside the radius $r$ is $M(r) = M\,r^3/R^3$ (the ratio of the
+volumes), and
+\begin{keyresult}
+\begin{equation}\label{eq:ginside}
+  g(r) = \frac{GM}{R^3}\,r = g\sub{s}\,\frac{r}{R} \qquad (r \leq R,\ \text{uniform sphere}),
+\end{equation}
+\end{keyresult}
+where $g\sub{s} = GM/R^2$ is the value at the surface. The field grows in proportion to $r$, from
+zero at the center to $g\sub{s}$ at the surface, and outside it falls off as $1/r^2$
+(Figure~\ref{fig:gr}a). At the center the pulls of all the parts of the sphere cancel. For the real
+Earth, whose density increases toward the center, $g$ does not decrease at once as we go down: it
+even grows a little, to about \qty{10.7}{m/s^2} at the boundary of the core, \qty{2900}{km} deep,
+and then falls to zero at the center.
+
+The potential energy inside a uniform sphere follows from the force. The radial component of the
+force is $F_r = -mg(r) = -GMmr/R^3$, and $U$ must join the outside value $-GMm/R$ at the surface, so
+by \textup{(8.11)}
+\begin{equation}\label{eq:Uinside}
+  U(r) = -\frac{GMm}{R} - \int_R^r F_r\,\dd r' = -\frac{GMm}{R} + \frac{GMm}{2R^3}\,(r^2 - R^2)
+  = -\frac{GMm}{2R^3}\,(3R^2 - r^2) \qquad (r \leq R).
+\end{equation}
+This is the dotted curve of Figure~\ref{fig:Ur}, also shown in Figure~\ref{fig:gr}b: a parabola with
+its lowest point at the center, where $U = -\frac32 GMm/R$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{axis}[name=ga,width=7.2cm,height=5.2cm,axis lines=middle,xmin=0,xmax=4.3,ymin=0,ymax=1.25,
+    xlabel={$r$},ylabel={$g(r)$},xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},
+    yticklabels={$g\sub{s}$},
+    every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+    every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},clip=false]
+  \addplot[densely dotted,fzgray] coordinates {(1,0) (1,1)};
+  \addplot[very thick,fzaux,domain=0:1,samples=2] {x};
+  \addplot[very thick,fzaux,domain=1:4.1,samples=80] {1/x^2};
+  \node[fzaux,anchor=west] at (axis cs:0.12,0.62) {$\propto r$};
+  \node[fzaux,anchor=south west] at (axis cs:1.8,0.33) {$\propto 1/r^2$};
+  \node at (axis cs:2.1,-0.38) {(a)};
+\end{axis}
+\begin{axis}[at={(ga.east)},anchor=west,xshift=1.2cm,width=7.2cm,height=5.2cm,axis lines=middle,
+    xmin=0,xmax=4.3,ymin=-1.7,ymax=0.2,
+    xlabel={$r$},ylabel={$U(r)$},xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={-1,-1.5},
+    yticklabels={$-\frac{GMm}{R}$,$-\frac{3GMm}{2R}$},
+    every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+    every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},
+    x tick label style={anchor=south,yshift=2pt},clip=false]
+  \addplot[densely dotted,fzgray] coordinates {(1,0) (1,-1)};
+  \addplot[very thick,fzvec,domain=0:1,samples=40] {-(3-x^2)/2};
+  \addplot[very thick,fzvec,domain=1:4.1,samples=80] {-1/x};
+  \node at (axis cs:2.1,-2.08) {(b)};
+\end{axis}
+\end{tikzpicture}
+\caption{(a) The gravitational field of a uniform sphere of radius $R$: inside, it grows in proportion
+to the distance $r$ from the center \eqref{eq:ginside}; outside, it falls off as $1/r^2$, as if all
+the mass were at the center. (b) The potential energy of a particle of mass $m$ and the sphere: a
+parabola inside \eqref{eq:Uinside}, $-GMm/r$ outside. The two pieces join smoothly at the surface,
+where the slope of $U$, which is the force, has the same value on both sides.}\label{fig:gr}
+\end{figure}
+
+\subsubsection*{A tunnel through the Earth}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[fzaux!10] (0,0) circle (1.9);
+  \draw[thick,fzgray!90!black] (0,0) circle (1.9);
+  \fill[white] (-1.766,-0.82) rectangle (1.766,-0.58);
+  \draw[thick,fzgray!90!black] (-1.71,-0.82) -- (1.71,-0.82);
+  \draw[thick,fzgray!90!black] (-1.81,-0.58) -- (1.81,-0.58);
+  \fill (0,0) circle (1.3pt) node[above]{$O$};
+  \coordinate (B) at (1.05,-0.7);
+  \coordinate (M) at (0,-0.7);
+  \draw[densely dotted,fzgray] (0,0) -- (M);
+  \draw[densely dotted,fzgray] (0,0) -- (B);
+  \draw[force] (B) -- ($(B)!0.7!(0,0)$) node[above right=-2pt]{$\vec{F}$};
+  \draw[comp,fzcomp!80,->,thick,dashed] (B) -- ++(-0.735,0);
+  \node[fzcomp,below] at (0.62,-0.85) {$F_x$};
+  \fill[fzboard] (B) circle (2.4pt);
+  \draw[dim] (0,-1.15) -- node[below]{$x$} (1.05,-1.15);
+  \node[right] at (1.9,0.6) {Earth};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\caption{A straight frictionless tunnel through a uniform Earth. At the distance $x$ from the middle
+of the tunnel, the gravitational force $\vec{F}$ points toward the center $O$, with a magnitude
+proportional to the distance from $O$. Its component along the tunnel, $F_x = -(mg/R\sub{E})\,x$, is
+the force of a spring; the walls balance the rest.}\label{fig:tunnel}
+\end{minipage}
+\end{figure}
+
+Imagine a straight tunnel through a uniform Earth, with no air and no friction, and a body dropped into
+it from rest at the surface (Figure~\ref{fig:tunnel}). At the position $\vec{r}$ from the center, the
+body is pulled toward the center with the force $\vec{F} = -(GM\sub{E}m/R\sub{E}^3)\,\vec{r}$, by
+\eqref{eq:ginside}. Let $x$ be the distance of the body from the middle of the tunnel, the point of the
+tunnel nearest the center. The position $\vec{r}$ is the sum of a fixed vector from $O$ to the middle
+of the tunnel, perpendicular to it, and $x$ along the tunnel, so the component of the force along the
+tunnel is
+\begin{equation}\label{eq:tunnel}
+  F_x = -\frac{GM\sub{E}m}{R\sub{E}^3}\,x = -\frac{mg}{R\sub{E}}\,x ,
+\end{equation}
+with $g = GM\sub{E}/R\sub{E}^2$; the walls of the tunnel balance the perpendicular component. This is
+Hooke's law, with the spring constant $k = mg/R\sub{E}$. In the example ``A body on a spring'' of the
+Week~6 notes (Section~8.2), we found that such a force gives \emph{simple harmonic motion}, an
+oscillation $x = A\sin\omega t$ with $\omega = \sqrt{k/m}$, here
+\[
+  \omega = \sqrt{\frac{g}{R\sub{E}}} , \qquad T = 2\pi\sqrt{\frac{R\sub{E}}{g}}
+  = 2\pi\sqrt{\frac{\qty{6.37e6}{m}}{\qty{9.82}{m/s^2}}} = \qty{5060}{s} = \qty{84}{min} .
+\]
+The body falls through the tunnel, comes to rest at the other end after 42~minutes, falls back, and
+keeps oscillating. Neither the mass of the body nor the length of the tunnel enters: a tunnel along a
+diameter, from Istanbul to the Pacific Ocean, and a short one between two nearby cities would both take
+42~minutes, if there were no friction. Along a diameter the body passes the center at the speed
+$\omega R\sub{E} = \sqrt{gR\sub{E}} = \qty{7.9}{km/s}$.
+
+These are the 84~minutes and the \qty{7.9}{km/s} of a satellite skimming the surface
+(Section~\ref{sec:satellites}). This is no coincidence: the shadow, on a diameter, of a body moving
+uniformly on a circle performs simple harmonic motion with the same period. The next topic, periodic
+motion, studies such oscillations in detail, and this is one of its examples.
+
+%----------------------------------------------------------------------
+\subsection{Apparent weight and the Earth's rotation}\label{sec:rotation}
+
+The value $GM\sub{E}/R\sub{E}^2 = \qty{9.82}{m/s^2}$ that we found in Section~\ref{sec:weight} is
+not quite what we measure. The measured acceleration of free fall at sea level ranges from about
+\qty{9.78}{m/s^2} at the equator to \qty{9.83}{m/s^2} at the poles (Week~2 notes). Part of the reason
+is the rotation of the Earth, which the Week~3 notes mentioned in Section~5.2, when we asked whether our
+classroom is an inertial frame. Now we work it out. In this section we call the gravitational
+acceleration of Newton's law $\vec{g}_0$, to keep it apart from the $\vec{g}$ we measure: at the
+surface $\vec{g}_0$ points toward the center of the Earth, with the magnitude
+$g_0 = GM\sub{E}/R\sub{E}^2 = \qty{9.82}{m/s^2}$.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.50\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\lam{40}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at ({2.3*cos(\lam)},{2.3*sin(\lam)});
+  \fill[fzaux!8] (O) circle (2.3);
+  \draw[thick,fzgray!90!black] (O) circle (2.3);
+  \draw[densely dashed,fzgray] (-2.6,0) -- (2.6,0) node[right,black]{equator};
+  \draw[thick] (0,-2.6) -- (0,2.75);
+  \draw[->,thick,fzvec] (-0.3,2.55) arc (200:340:0.32 and 0.12);
+  \node[fzvec,right] at (0.32,2.55) {$\omega$};
+  \draw[densely dotted,fzgray] (O) -- (P);
+  \draw[densely dashed,fzgray] (0,{2.3*sin(\lam)}) -- (P);
+  \node[above,fzgray!80!black] at (0.8,{2.3*sin(\lam)}) {$R\sub{E}\cos\lambda$};
+  \draw (0.7,0) arc (0:\lam:0.7);
+  \node at ({\lam/2}:0.95) {$\lambda$};
+  % vectors at P (rotation effect exaggerated)
+  \coordinate (G0) at ($(P)!1.55cm!(O)$);
+  \coordinate (G) at ($(G0)+(0.48,0)$);
+  \draw[force,fzaux] (P) -- (G0) node[below right=-2pt]{$\vec{g}_0$};
+  \draw[->,thick,fzcomp] (G0) -- (G) node[right]{$-\vec{a}$};
+  \draw[->,very thick,fzboard] (P) -- (G) node[pos=0.55,right=1pt]{$\vec{g}$};
+  \draw[densely dotted,thick,fzboard] (P) -- ($(P)!-0.45!(G)$);
+  \fill (P) circle (1.8pt) node[above right=-1pt]{$P$};
+  \fill (O) circle (1.2pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\caption{A body at rest at the point $P$ on the rotating Earth, at the latitude $\lambda$. It moves on
+a circle of radius $R\sub{E}\cos\lambda$ about the axis, so it has an acceleration $\vec{a}$ toward
+the axis. The effective field $\vec{g} = \vec{g}_0 - \vec{a}$ is slightly smaller than the
+gravitational field $\vec{g}_0$ and does not point exactly at the center of the Earth; a plumb line
+hangs along it (dotted). The effect of the rotation is greatly exaggerated.}\label{fig:rotating}
+\end{minipage}
+\end{figure}
+
+Consider a body of mass $m$ hanging from a spring scale, or a plumb line, at rest relative to the
+ground at the latitude $\lambda$ (Figure~\ref{fig:rotating}). Seen from an inertial frame, it is not
+at rest: it goes around the axis of the Earth once every $\qty{8.62e4}{s}$, with
+$\omega = 2\pi/\qty{8.62e4}{s} = \qty{7.29e-5}{rad/s}$, on a circle of radius $R\sub{E}\cos\lambda$.
+So it has the centripetal acceleration $\vec{a}$, of magnitude $a = \omega^2R\sub{E}\cos\lambda$
+\textup{(4.25)}, toward the axis. Two forces act on it: gravity, $m\vec{g}_0$, and the pull $\vec{T}$
+of the spring or the string. Newton's second law, $m\vec{g}_0 + \vec{T} = m\vec{a}$, gives
+\[
+  \vec{T} = -m(\vec{g}_0 - \vec{a}) .
+\]
+The scale shows the magnitude of $\vec{T}$, and the string hangs along it. So everything happens as if
+gravity were replaced by the \textbf{effective gravitational field}
+\begin{keyresult}
+\begin{equation}\label{eq:geff}
+  \vec{g} = \vec{g}_0 - \vec{a} , \qquad a = \omega^2R\sub{E}\cos\lambda ,
+\end{equation}
+\end{keyresult}
+and the apparent weight of the body, the reading of the scale, is $mg$. This is the elevator of
+Section~6.1 again, $n = m(g + a_y)$: the ground under our feet is an ``elevator'' that is always
+accelerating toward the axis of the Earth. The same $\vec{g}$ is also the acceleration, relative to
+the ground, with which a body released from rest starts to fall: it is the $g$ we measure.
+
+\emph{At the poles}, $\cos\lambda = 0$, $\vec{a} = \vec{0}$, and $g = g_0 = \qty{9.82}{m/s^2}$.
+\emph{At the equator}, $\vec{a}$ points straight toward the center, along $\vec{g}_0$, with the
+magnitude $\omega^2R\sub{E} = (\qty{7.29e-5}{rad/s})^2(\qty{6.37e6}{m}) = \qty{0.034}{m/s^2}$, the
+number of \textup{(5.3)}. So at the equator
+\[
+  g = g_0 - \omega^2R\sub{E} = \qty{9.82}{m/s^2} - \qty{0.034}{m/s^2} = \qty{9.79}{m/s^2} ,
+\]
+0.35\% less than at the poles. Between them, only the component of $\vec{a}$ along the radius,
+$a\cos\lambda = \omega^2R\sub{E}\cos^2\lambda$, changes the magnitude to first order, so
+$g \approx g_0 - \omega^2R\sub{E}\cos^2\lambda$. In Istanbul, at $\lambda \approx \ang{41}$
+($\cos\ang{41} \approx 0.755$, so $\cos^2\ang{41} \approx 0.570$), this gives
+$g \approx \qty{9.82}{m/s^2} - (0.570)(\qty{0.034}{m/s^2}) = \qty{9.80}{m/s^2}$.
+
+The measured difference between the poles and the equator, about \qty{0.052}{m/s^2}, is larger than
+the \qty{0.034}{m/s^2} that the rotation gives directly. The rest comes from the shape of the Earth,
+which is itself a result of the rotation. Over millions of years the Earth behaves like a slowly
+flowing fluid, and it has settled into the shape whose surface is everywhere perpendicular to the
+effective field $\vec{g}$, as the surface of the sea is. Because $\vec{g}$ tilts toward the equator,
+this shape is a slightly flattened sphere: the equatorial radius, \qty{6378}{km}, is \qty{21}{km}
+larger than the polar radius, so a body on the equator is farther from the center. (This equatorial
+bulge is what the Sun and the Moon pull on in the precession of the Earth's axis of Section~11.9 of
+the Week~9 notes.)
+
+\emph{The direction of a plumb line.} Except at the poles and on the equator, $\vec{a}$ has a
+component perpendicular to $\vec{g}_0$, of magnitude $a\sin\lambda = \omega^2R\sub{E}\sin\lambda
+\cos\lambda$, which points toward the equator. So $\vec{g}$, and a plumb line with it, does not point
+exactly at the center of the Earth (Figure~\ref{fig:rotating}). The angle between them is about
+$\omega^2R\sub{E}\sin\lambda\cos\lambda/g$; in Istanbul ($\sin\ang{41} \approx 0.656$) this is
+$(\qty{0.034}{m/s^2})(0.656)(0.755)/(\qty{9.8}{m/s^2}) = \qty{1.7e-3}{rad}$, about \ang{0.1}. Small
+as it is, this is what ``vertical'' means for a builder: walls are built along plumb lines, not along
+lines to the center of the Earth.
+
+Finally, the measured $g$ also changes from place to place for reasons we have already met: it is
+smaller on mountains \eqref{eq:gheight-approx}, and it is slightly larger above dense rocks underground
+and smaller above light ones, which geologists use to search for ores, oil and salt deposits.
+Satellites have mapped these small differences over the whole Earth.
+
+\begin{example}[How fast would the Earth have to spin?]
+\setlength{\parskip}{0.5em plus 0.1em}%
+How short would the day have to be for bodies on the equator to float?
+
+On the equator $g = g_0 - \omega^2R\sub{E}$ becomes zero when $\omega^2R\sub{E} = g_0$, that is,
+$\omega = \sqrt{g_0/R\sub{E}}$, and the period of rotation would be
+\[
+  T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{R\sub{E}}{g_0}} = \qty{5060}{s} = \qty{84}{min} .
+\]
+Once more 84 minutes: a body at rest on the equator would then move with the speed of a satellite
+skimming the surface, and it would be in orbit, apparently weightless, like the astronaut of
+Example~\ref{ex:iss}. The real day, \qty{23}{h}\,\qty{56}{min}, is 17 times longer, so
+$\omega^2R\sub{E}$ is $17^2 \approx 290$ times smaller than $g_0$: that is the 0.35\% we found.
+\end{example}
+
+%----------------------------------------------------------------------
+\subsection{Black holes}\label{sec:blackholes}
+
+The escape speed \eqref{eq:vesc}, $v\sub{esc} = \sqrt{2GM/R}$, grows if we squeeze the same mass into
+a smaller sphere. In 1783 John Michell, the same Michell who designed the torsion balance of
+Section~\ref{sec:newtonlaw}, asked what would happen if a star were so compact that its escape speed
+exceeded the speed of light, and in 1796 Pierre-Simon Laplace asked the same question. Light could not
+leave such a star, and it would be dark. Setting $v\sub{esc} = c$ gives the radius at which this
+would happen,
+\begin{keyresult}
+\begin{equation}\label{eq:schwarzschild}
+  R\sub{S} = \frac{2GM}{c^2} .
+\end{equation}
+\end{keyresult}
+For the Sun,
+\[
+  R\sub{S} = \frac{2(\qty{6.674e-11}{N.m^2/kg^2})(\qty{1.99e30}{kg})}{(\qty{3.00e8}{m/s})^2}
+  = \qty{2.95e3}{m} ,
+\]
+about \qty{3}{km}, compared with its actual radius of \qty{696000}{km}. For the Earth $R\sub{S}$ is
+\qty{8.9}{mm}: the whole Earth would have to be squeezed into a marble.
+
+This Newtonian argument is \emph{not} correct physics, and we must say so clearly. It treats light as
+a Newtonian particle with the kinetic energy $\frac12 mc^2$ that slows down as it climbs, which it is
+not (the speed of light is always $c$, by the special theory of relativity), and it uses Newton's law
+of gravitation where gravity is far too strong for it: this is the third limit of Newtonian mechanics
+in Section~5.5 of the Week~3 notes. The correct theory is Einstein's general theory of relativity
+(1915). In 1916 Karl Schwarzschild found the exact solution of Einstein's equations outside a
+spherical mass, and it contains a special radius at exactly $2GM/c^2$, now called the
+\textbf{Schwarzschild radius}. The Newtonian argument gives the right formula by a lucky coincidence;
+the physics behind it is different. According to general relativity, if a body is compressed inside
+its Schwarzschild radius, nothing can stop it from collapsing further, and nothing that is inside the
+sphere of radius $R\sub{S}$, not even light, can ever get out. This sphere is the \textbf{event
+horizon}, and the object is a \textbf{black hole} (a name made popular by John Wheeler in 1967).
+Events inside the horizon can never be seen from outside.
+
+Far from the horizon, a black hole attracts like any other body of the same mass: outside a
+spherical body, only its total mass counts (Section~\ref{sec:spheres}). If the Sun were replaced by a
+black hole of the same mass, the Earth would go on moving on the same orbit, in the dark and the cold.
+Black holes do not suck in everything around them; only what comes close is in danger.
+
+Black holes form when the core of a very massive star collapses at the end of its life, leaving black
+holes of a few to a few tens of solar masses. At the centers of galaxies there are
+\emph{supermassive} black holes, of millions to billions of solar masses. Since a black hole emits no
+light, the evidence for them is indirect, but today it is very strong:
+\begin{itemize}
+\item \emph{Stars orbiting Sagittarius~A*.} Since the 1990s, two teams, led by Reinhard Genzel and
+  Andrea Ghez, have followed with infrared telescopes the stars near the center of our galaxy, about
+  26\,000 light-years away. They move on Kepler ellipses around an invisible point, called
+  Sagittarius~A*, and Kepler's third law gives its mass (Example~\ref{ex:sgr}). Genzel and Ghez shared
+  the Nobel Prize in Physics in 2020, with Roger Penrose, who had shown that black holes are an
+  unavoidable prediction of general relativity.
+\item \emph{Images of the horizon.} The Event Horizon Telescope, a network of radio telescopes across
+  the Earth that works as one telescope the size of the Earth, published in 2019 an image of the
+  black hole at the center of the galaxy M87, of about six billion solar masses, and in 2022 an image
+  of Sagittarius~A*. Both show a bright ring of light around a dark center, of the size that general
+  relativity predicts for the measured mass.
+\item \emph{Gravitational waves.} On 14 September 2015 the two LIGO detectors in the United States
+  recorded gravitational waves, tiny ripples in space and time predicted by general relativity, from
+  two black holes of about 36 and 29 solar masses that spiraled into each other and merged, about
+  1.3 billion light-years away. The merger left a black hole of about 62 solar masses; the missing
+  three solar masses were radiated as gravitational waves, by $E = mc^2$ about \qty{5e47}{J}, in a
+  fraction of a second. Many more such mergers have been observed since.
+\end{itemize}
+
+\begin{example}[Weighing the black hole at the center of our galaxy]\exlabel{ex:sgr}
+\setlength{\parskip}{0.5em plus 0.1em}%
+The star S2 goes around Sagittarius~A* on an ellipse with a period of 16~years and a semi-major axis
+of about 1000~AU (\qty{1.5e14}{m}). Find the mass of Sagittarius~A* and its Schwarzschild radius.
+
+The star's mass is negligible compared with the black hole's, so by \eqref{eq:kepler3}, with
+$T = 16(\qty{3.16e7}{s}) = \qty{5.06e8}{s}$,
+\[
+  M = \frac{4\pi^2a^3}{GT^2} = \frac{4\pi^2(\qty{1.5e14}{m})^3}{(\qty{6.674e-11}{N.m^2/kg^2})(\qty{5.06e8}{s})^2}
+  = \qty{7.8e36}{kg} ,
+\]
+about 4 million times the mass of the Sun. (In units of AU, years and solar masses,
+\eqref{eq:kepler3newton} reads $T^2 = a^3/M$, and $1000^3/16^2 = \num{3.9e6}$.) By
+\eqref{eq:schwarzschild} its Schwarzschild radius is $R\sub{S} = 2GM/c^2 = \qty{1.2e10}{m}$, about 17
+times the radius of the Sun, or 0.08~AU. At its closest approach S2 comes within about 120~AU of the
+center, so the whole mass of 4 million suns is packed into a region smaller than our solar system.
+No cluster of stars could be so dense and stay invisible; a black hole is the only known explanation.
+\end{example}
+
+%======================================================================
+\section*{About these notes}
+These notes are not original. They draw heavily on the books listed in the Week~1 notes, on Walter Lewin's 8.01x Classical Mechanics lectures at MIT, and on the Dynamics and Relativity courses taught at different times by Stephen Siklos and David Tong at the University of Cambridge. They are not official course notes of FIZ~101: they are written only to help the students of Mehmet \"Ozkan's section. Istanbul Technical University and its Department of Physics Engineering bear no responsibility for them.
+
+\end{document}
