@@ -102,7 +102,7 @@
     {n:9,title:"SU(2) and the double cover",notes:"notes/GT_W9.pdf",lec:"Pauli matrices, su(2) ≅ so(3) as algebras. The two-to-one map SU(2) → SO(3). SU(2) as a 3-sphere.",read:"Zee IV.5, IV.4"},
     {n:10,title:"Irreducible representations of su(2)",notes:"notes/GT_W10.pdf",quiz:3,quizUrl:"quizzes/quiz3.html",quizWhen:"Wednesday 9 Dec, 13:30",lec:"Finite-dimensional irreps from the algebra: Casimir, J₃, ladder operators, highest weight, dimension 2j + 1. Integer and half-integer j and the double cover.",read:"Zee IV.2"},
     {n:11,title:"Tensor products and Clebsch–Gordan",quiz:4,quizUrl:"quizzes/quiz4.html",quizWhen:"Wednesday 16 Dec, 13:30",lec:"Tensor products of su(2) irreps. The Clebsch–Gordan decomposition j₁ ⊗ j₂ via characters and weights; ½ ⊗ ½ = 0 ⊕ 1 in detail.",read:"Zee IV.3, ★ Bünemann Ch. 10"},
-    {n:12,title:"Lie algebras and SU(3)",lec:"Structure constants, the Jacobi identity, Cartan generators, weights. SU(3): Gell-Mann matrices, T₃ and T₈, weight diagrams of 3, 3̄ and 8. The Eightfold Way as a picture.",read:"Zee V.2, selected VI.1, lecture notes"},
+    {n:12,title:"Lie algebras and SU(3)",quiz:5,quizUrl:"quizzes/quiz5.html",quizWhen:"Wednesday 23 Dec, 13:30",lec:"Structure constants, the Jacobi identity, Cartan generators, weights. SU(3): Gell-Mann matrices, T₃ and T₈, weight diagrams of 3, 3̄ and 8. The Eightfold Way as a picture.",read:"Zee V.2, selected VI.1, lecture notes"},
     {n:13,title:"Noether and the Lorentz algebra",lec:"Rotations and angular momentum, translations and momentum. The Lorentz algebra: [J, J], [J, K], [K, K]; A = (J + iK)/2 and B = (J − iK)/2 give su(2) ⊕ su(2). Synthesis.",read:"Zee III.3, selected VII.2, lecture notes"}
   ];
   var hwN=0;
