@@ -44,7 +44,8 @@
 \newcommand{\poolproblem}[3]{\par\vspace{1.1em}\needspace{5\baselineskip}\refstepcounter{poolprob}\label{#1}%
   \expandafter\gdef\csname title@#1\endcsname{#2}%
   \noindent{\bfseries \thepoolprob. #2}%
-  \if\relax\detokenize{#3}\relax\else\hfill{\small\textsf{#3}}\fi\par\vspace{0.1em}}
+  \if\relax\detokenize{#3}\relax\else
+    {\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\textsf{#3}}\parfillskip=0pt\par}\fi\par\vspace{0.1em}}
 % \solution{label}
 \newcommand{\solution}[1]{\par\vspace{1.2em}\needspace{5\baselineskip}%
   \noindent{\bfseries \ref{#1}. \csname title@#1\endcsname}\par\vspace{0.1em}}
