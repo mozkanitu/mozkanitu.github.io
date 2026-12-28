@@ -1,0 +1,747 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=2.3cm,bottom=2.6cm,left=2.5cm,right=2.5cm,headsep=0.6cm,footskip=1.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{needspace}
+\titlespacing*{\section}{0pt}{1.6em}{0.3em}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,
+  pdftitle={FZT 203E Final problem pool},pdfauthor={Mehmet Özkan}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\ex}{e_x}
+\newcommand{\ey}{e_y}
+\newcommand{\ez}{e_z}
+\newcommand{\bs}{\boldsymbol{\sigma}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1 \mid #2\rangle}
+\newcommand{\pket}[1]{\lvert #1\rangle_p}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\dn}{{\downarrow}}
+
+% Solutions are kept out of this public file. The instructor copy defines
+% \withsolutions and loads GT_final_pool_solutions.tex (not published).
+\makeatletter
+\newcounter{poolprob}
+% \poolproblem{label}{title}{source}
+\newcommand{\poolproblem}[3]{\par\vspace{1.1em}\needspace{5\baselineskip}\refstepcounter{poolprob}\label{#1}%
+  \expandafter\gdef\csname title@#1\endcsname{#2}%
+  \noindent{\bfseries \thepoolprob. #2}%
+  \if\relax\detokenize{#3}\relax\else
+    {\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\textsf{#3}}\parfillskip=0pt\par}\fi\par\vspace{0.1em}}
+% \solution{label}
+\newcommand{\solution}[1]{\par\vspace{1.2em}\needspace{5\baselineskip}%
+  \noindent{\bfseries \ref{#1}. \csname title@#1\endcsname}\par\vspace{0.1em}}
+\makeatother
+\newcommand{\pr}[1]{Problem~\ref{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small FZT 203E $\cdot$ Final problem pool\ifdefined\withsolutions\ $\cdot$ instructor copy with solutions, not for distribution\fi}
+\fancyfoot[R]{\small\thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{1.5em}
+
+\setlist[enumerate,1]{label=\textbf{(\alph*)},leftmargin=2.2em,itemsep=0.35em,topsep=0.2em}
+\setlist[itemize]{label=$\bullet$,itemsep=0.25em,topsep=0.2em}
+
+\begin{document}
+{\small FZT 203E $\cdot$ Theory of Groups in Physics $\cdot$ Fall 2026 \hfill Istanbul Technical University\\
+Instructor: Prof.\ Mehmet Özkan}
+
+\vspace{0.9em}
+{\LARGE\bfseries Final problem pool}\ifdefined\withsolutions\hfill{\large\bfseries Instructor copy}\fi
+
+\vspace{0.5em}
+The 35 problems below continue the midterm problem pool. They cover the material after the midterm up to the end of tensor products and Clebsch--Gordan coefficients: the lecture notes of Week 6 and of Weeks 8--11. There are no problems on point groups (Week 7). Problems~\ref{ps41}, \ref{ps42}, \ref{ps43}, \ref{ps44} and \ref{ps45} are the problems of Problem Set 4.\ifdefined\withsolutions\ The solutions start on page~\pageref{solutions}.\fi
+
+Justify every answer; a correct answer without reasoning earns partial or no credit.
+
+\section*{\large Conventions}
+These are the conventions of the lecture notes and of the problem sets.
+\begin{itemize}
+  \item Products are read right to left, so in $gh$ the element $h$ acts first. Vectors are columns, and rotations are active: the vector moves while the coordinate axes stay fixed. A representation is a homomorphism $D\colon G \to GL(d, \C)$, $D(gh) = D(g)D(h)$, finite dimensional over $\C$ unless stated otherwise. For a finite group with $N$ elements and classes $C_i$ of $n_i$ elements, the multiplicity of the irreducible representation with character $\chi_\alpha$ in a representation with character $\chi$ is $m_\alpha = \frac1N\sum_i n_i\,\chi_\alpha(C_i)^*\chi(C_i)$.
+  \item The vertices of a regular $n$-gon are labelled $1, \dots, n$ counterclockwise, $r$ is the counterclockwise rotation by $2\pi/n$, and $s$ is the reflection in the axis through vertex 1 and the centre, so $srs = r^{-1}$. The permutation representation on the vertices is $P(g)e_j = e_{g(j)}$.
+  \item For $D_3$, with vertex 1 on the positive $x$-axis, and for $D_4$, with vertices $1, 2, 3, 4$ at $(1, 1)$, $(-1, 1)$, $(-1, -1)$, $(1, -1)$ as in Week 6, so that $r = (1234)$ and $s = (24)$, the character tables are
+  \[
+    \begin{array}{c|ccc}
+      D_3 & e & r, r^2 & s, rs, r^2 s \\ \hline
+      A_1 & 1 & 1 & 1 \\
+      A_2 & 1 & 1 & -1 \\
+      E & 2 & -1 & 0
+    \end{array}
+    \qquad\quad
+    \begin{array}{c|ccccc}
+      D_4 & e & r^2 & r, r^3 & rs, r^3 s & s, r^2 s \\ \hline
+      A_1 & 1 & 1 & 1 & 1 & 1 \\
+      A_2 & 1 & 1 & 1 & -1 & -1 \\
+      B_1 & 1 & 1 & -1 & 1 & -1 \\
+      B_2 & 1 & 1 & -1 & -1 & 1 \\
+      E & 2 & -2 & 0 & 0 & 0
+    \end{array}
+  \]
+  In this position of the square, $s$ is the reflection in the line $y = x$, and $E$ is given by
+  \[
+    D_E(r) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad D_E(s) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+  \]
+  For $D_3$, $D_E(r) = R(120^\circ)$ and $D_E(s) = F$, with the matrices below.
+  \item In the plane, the counterclockwise rotation by $\theta$, its generator and the reflection in the $x$-axis are
+  \[
+    R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} = e^{\theta T}, \qquad
+    T = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad
+    F = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+  \]
+  Since $T^2 = -I$, $e^{\theta T} = \cos\theta\, I + \sin\theta\, T$. The group $O(2)$ consists of the rotations $R(\theta)$ and the reflections $R(\theta)F$. The one-dimensional representations of $SO(2)$ are $\chi_m(R(\theta)) = e^{im\theta}$ with $m \in \Z$.
+  \item In space, $T(a)$ is the antisymmetric matrix with $T(a)v = a \times v$ for $a \in \R^3$, so $T(a) = a_xT_x + a_yT_y + a_zT_z$ with $[T_x, T_y] = T_z$ and cyclically. For a unit vector $n$, $R_n(\theta) = e^{\theta T(n)}$ is the rotation by $\theta$ about $n$, following the right-hand rule, and
+  \begin{gather*}
+    R_n(\theta) = I + \sin\theta\, T(n) + (1 - \cos\theta)\, T(n)^2, \\
+    \tr R_n(\theta) = 1 + 2\cos\theta, \qquad R_n(\theta) - R_n(\theta)^T = 2\sin\theta\, T(n).
+  \end{gather*}
+  For $R \in SO(3)$, $R\,T(a)R^{-1} = T(Ra)$.
+  \item Rotations act on functions of $x = (x, y, z)^T$ by $[D(R)f](x) = f(R^{-1}x)$, with $D(R)D(S) = D(RS)$. The Week 8 notes write $U(R)$ for this operator. Here $U$ always stands for an element of $SU(2)$. The generators are $L = -i\, x \times \nabla$, so $L_z = -i(x\partial_y - y\partial_x)$ and cyclically, and $L_\pm = L_x \pm iL_y$. On a finite-dimensional space of functions that every $D(R)$ maps into itself, $D(R_n(\theta)) = e^{-i\theta\, n\cdot L}$, and a subspace is invariant under all rotations exactly when $L_x$, $L_y$ and $L_z$ map it into itself.
+  \item With the Pauli matrices $\sigma_x$, $\sigma_y$, $\sigma_z$ and $a \cdot \bs = a_x\sigma_x + a_y\sigma_y + a_z\sigma_z$,
+  \begin{gather*}
+    (a\cdot\bs)(b\cdot\bs) = (a\cdot b)\,I + i\,(a \times b)\cdot\bs, \\
+    U_n(\theta) = e^{-i\theta\, n\cdot\bs/2} = \cos\tfrac\theta2\, I - i\sin\tfrac\theta2\; n\cdot\bs .
+  \end{gather*}
+  The map $\Phi\colon SU(2) \to SO(3)$ is defined by $U(a\cdot\bs)U^\dagger = (\Phi(U)a)\cdot\bs$. It is a homomorphism onto $SO(3)$ with kernel $\{I, -I\}$, and $\Phi(U_n(\theta)) = R_n(\theta)$. The two elements $U$ and $-U$ are the lifts of the rotation $\Phi(U)$. If $\psi \in \C^2$ and $r_i = \psi^\dagger\sigma_i\psi$, then $\psi\psi^\dagger = \frac12(\psi^\dagger\psi\, I + r\cdot\bs)$, and $\psi \mapsto U\psi$ gives $r \mapsto \Phi(U)r$.
+  \item The spin-$j$ representation $V_j$ of $SU(2)$, $j = 0, \frac12, 1, \frac32, \dots$, has the orthonormal basis $\ket{m}$ (also written $\ket{j, m}$) with $m = j, j - 1, \dots, -j$, and
+  \[
+    J_z\ket{m} = m\ket{m}, \qquad J_\pm\ket{m} = \sqrt{(j \mp m)(j \pm m + 1)}\;\ket{m \pm 1}, \qquad J_\pm = J_x \pm iJ_y .
+  \]
+  On $V_j$, $J^2 = J_x^2 + J_y^2 + J_z^2 = j(j + 1)I$. The matrices of the group are $D^{(j)}(U_n(\theta)) = e^{-i\theta\, n\cdot\bJ}$, with $D^{(j)}(-I) = (-1)^{2j}I$ and
+  \[
+    D^{(j)}(U)\,(v\cdot\bJ)\,D^{(j)}(U)^{-1} = (\Phi(U)v)\cdot\bJ \qquad \text{for } v \in \R^3 .
+  \]
+  The character depends only on the angle $\theta$,
+  \[
+    \chi_j(\theta) = \sum_{m=-j}^{j} e^{-im\theta} = \frac{\sin\bigl((2j + 1)\theta/2\bigr)}{\sin(\theta/2)} .
+  \]
+  Where $\sin(\theta/2) = 0$, as at $\theta = 2\pi$, use the sum.
+  Units are chosen so that $\hbar = 1$ unless $\hbar$ is written.
+  \item On $V_{j_1} \otimes V_{j_2}$ the generators are $J_i = J_{1i} + J_{2i}$, with $J_{1i} = A_i \otimes I$ and $J_{2i} = I \otimes B_i$, where $A_i$ and $B_i$ are the spin-$j_1$ and spin-$j_2$ matrices. The product basis is $\pket{m_1, m_2} = \ket{j_1, m_1} \otimes \ket{j_2, m_2}$, and the coupled basis is $\ket{J, M}$. For spin one-half, $\ket{\up} = \ket{\frac12, \frac12}$ and $\ket{\dn} = \ket{\frac12, -\frac12}$. An overall sign of the kets of one ladder is a convention. Unless stated otherwise we use the Condon--Shortley choice: the term of $\ket{J, J}$ with the largest $m_1$ has a positive coefficient. For $\frac12 \otimes \frac12$ this gives $\ket{0, 0} = (\pket{\up\dn} - \pket{\dn\up})/\sqrt2$, the negative of the ket in the notes.
+  \item The 24 rotations of a cube with vertices $(\pm1, \pm1, \pm1)$ form the group $O \cong S_4$ (Problem Set 2, Problem 5). It is used only in Problems~\ref{ps42} and~\ref{ps43}, which are homework problems. Its classes are the identity $e$, the 6 quarter-turns $C_4$ about the three face axes, the 3 half-turns $C_2$ about the face axes, the 8 turns $C_3$ by $\pm 120^\circ$ about the four body diagonals, and the 6 half-turns $C_2'$ about the axes through midpoints of opposite edges. Its character table is
+  \[
+    \begin{array}{c|ccccc}
+      & e & 6\,C_4 & 3\,C_2 & 8\,C_3 & 6\,C_2' \\ \hline
+      A_1 & 1 & 1 & 1 & 1 & 1 \\
+      A_2 & 1 & -1 & 1 & 1 & -1 \\
+      E & 2 & 0 & 2 & -1 & 0 \\
+      T_1 & 3 & 1 & -1 & 0 & -1 \\
+      T_2 & 3 & -1 & -1 & 0 & 1
+    \end{array}
+  \]
+  \item You may use the results of the lectures and of the earlier problem sets, among them Schur's lemma, the orthonormality of irreducible characters, the fact that $\sum_\alpha d_\alpha^2 = N$ for a finite group, the classification of the representations $V_j$, the splitting of every representation of $SU(2)$ into them, and the Clebsch--Gordan series $V_{j_1} \otimes V_{j_2} \simeq V_{j_1 + j_2} \oplus V_{j_1 + j_2 - 1} \oplus \dots \oplus V_{|j_1 - j_2|}$. You do not have to remember values of sines and cosines: every problem gives the ones it needs. The most common ones are
+  \[
+    \renewcommand{\arraystretch}{1.25}
+    \begin{array}{c|cccccc}
+      \theta & 30^\circ & 45^\circ & 60^\circ & 90^\circ & 120^\circ & 180^\circ \\ \hline
+      \cos\theta & \frac{\sqrt3}{2} & \frac{1}{\sqrt2} & \frac12 & 0 & -\frac12 & -1 \\
+      \sin\theta & \frac12 & \frac{1}{\sqrt2} & \frac{\sqrt3}{2} & 1 & \frac{\sqrt3}{2} & 0
+    \end{array}
+  \]
+\end{itemize}
+
+%======================================================================
+\needspace{14\baselineskip}
+\section*{\large Part A. Character tables in practice (Week 6)}
+
+\poolproblem{pentagon}{The pentagon: the character table of $D_5$}{}
+The five carbon atoms of a cyclopentadienyl ring C$_5$H$_5$ sit at the vertices of a regular pentagon. Its symmetry group in the plane is $D_5$, with $r^5 = s^2 = e$ and $srs = r^{-1}$. Use
+\[
+  c_1 = 2\cos 72^\circ = \tfrac{\sqrt5 - 1}{2} \approx 0.618, \qquad c_2 = 2\cos 144^\circ = -\tfrac{\sqrt5 + 1}{2} \approx -1.618,
+\]
+which satisfy $c_1 + c_2 = c_1c_2 = -1$.
+\begin{enumerate}
+  \item Use $r^{-j}(r^k s)\,r^j = r^{k - 2j}s$ to show that all five reflections form one class, and find all classes of $D_5$. How many inequivalent irreducible representations are there, and what are their dimensions?
+  \item Find all one-dimensional representations of $D_5$ from the relations.
+  \item For $l = 1, 2$ let $D_l(r) = R(2\pi l/5)$ and $D_l(s) = F$. Show that this defines a representation of $D_5$, find its character, and show that $D_1$ and $D_2$ are irreducible and inequivalent. Write the character table of $D_5$.
+  \item Find the character of the permutation representation $P$ on the five vertices, and decompose $P$.
+  \item An electron hops between neighbouring atoms of the ring, so its energies are the eigenvalues of $H = -t\,\bigl(P(r) + P(r)^{-1}\bigr)$ with $t > 0$. Show that $H$ commutes with every $P(g)$, and that on a copy of $D_l$ in $P$ it is a multiple of the identity. Find the energies and their degeneracies. Each state can hold two electrons, one with spin up and one with spin down. The neutral ring has five such electrons. Why does the ring readily take up one more?
+\end{enumerate}
+
+\poolproblem{d6}{A direct product: the character table of $D_6$ and benzene}{}
+\begin{enumerate}
+  \item Let $D$ be an irreducible representation of a finite group $G$ with character $\chi$, and let $\epsilon\colon K \to \C^\times$ be a one-dimensional representation of a finite group $K$. Show that $D'(g, k) = \epsilon(k)D(g)$ is an irreducible representation of $G \times K$ and find its character. For $K = \Z_2 = \{e, z\}$ with $\epsilon(z) = \pm 1$, show that this gives all irreducible representations of $G \times \Z_2$.
+  \item Write the character table of $\Z_2 \times \Z_2$.
+  \item $D_6 = H \times Z$ with $H = \{e, r^2, r^4, s, r^2 s, r^4 s\} \cong D_3$ and $Z = \{e, r^3\}$ (Midterm pool, Problem 11). The classes of $D_6$ are $\{e\}$, $\{r, r^5\}$, $\{r^2, r^4\}$, $\{r^3\}$, $\{s, r^2 s, r^4 s\}$ and $\{rs, r^3 s, r^5 s\}$. Write one element of each class as $hz$ with $h \in H$ and $z \in Z$, and use (a) to write the character table of $D_6$. Write $A_1^\pm$, $A_2^\pm$, $E^\pm$ for the representations, where $\pm$ is the sign of $r^3$. Which row is the action of $D_6$ on the plane? (Use $\cos 60^\circ = \frac12$.)
+  \item The six carbon atoms of benzene sit at the vertices $1, \dots, 6$ of a regular hexagon, with $r = (123456)$ and $s = (26)(35)$. Find the character of the permutation representation $P$ on the vertices, and decompose it.
+  \item The energies of the $\pi$ electrons are the eigenvalues of $H = -t\,\bigl(P(r) + P(r)^{-1}\bigr)$. Show that on a copy of an irreducible representation of dimension $d$ and character $\chi$ the energy is $-2t\,\chi(r)/d$, and find all energies with their degeneracies. The molecule is now stretched so that only the symmetries $\{e, r^3, s, r^3 s\}$ remain. Which degeneracies does this smaller symmetry still require?
+\end{enumerate}
+
+\poolproblem{triangle}{Three coupled oscillators and projection operators}{}
+Three equal masses $M$ sit at the corners $1, 2, 3$ of an equilateral triangle and can move only up and down, with displacements $q_1, q_2, q_3$. Each is held by a spring of constant $k_0$ and coupled to the two others by springs of constant $k$:
+\[
+  M\ddot q_1 = -k_0q_1 - k(q_1 - q_2) - k(q_1 - q_3), \qquad \text{and cyclically}.
+\]
+Write this as $\ddot q = -Hq$. The permutation representation of $D_3 \cong S_3$ on the corners is $P$, with $r = (123)$ and $s = (23)$.
+\begin{enumerate}
+  \item Show that $HP(g) = P(g)H$ for every $g \in D_3$. Decompose $P$ with characters, and use Schur's lemma to find how many different frequencies the system has at most.
+  \item For a representation $D$ of a finite group of order $N$, the matrix $\Pi_\alpha = \frac{d_\alpha}{N}\sum_g \chi_\alpha(g)^*D(g)$ projects onto the sum of all copies of the irreducible representation $\alpha$ in $D$. Compute $\Pi_{A_1}$, $\Pi_{A_2}$ and $\Pi_E$ for $D = P$ in terms of the identity $I$ and the matrix $\mathbf{1}$ whose nine entries are all 1. Check that $\Pi_E^2 = \Pi_E$ and that the three projectors add up to $I$.
+  \item Show that $H = \omega_A^2\,\Pi_{A_1} + \omega_E^2\,\Pi_E$, and find $\omega_A$ and $\omega_E$.
+  \item At $t = 0$ the masses are at rest and only the first is displaced, $q(0) = (a, 0, 0)^T$. Use the projectors to find $q(t)$. For weak coupling the two frequencies are close, and the motion wanders slowly between the masses. Show that the slowly changing amplitude of mass 1 never falls below $a/3$. How is this different for two equal coupled oscillators?
+  \item The spring under mass 1 is replaced by a slightly stiffer one. Which symmetry is left? Decompose $P$ for the smaller group. Which frequency stays exactly the same, and why?
+\end{enumerate}
+
+\poolproblem{rectangle}{The square stretched into a rectangle}{}
+Four equal masses $M$ sit at the vertices of a square, placed as in the Conventions, and move only up and down, with displacements $q_1, \dots, q_4$. The square is now stretched along the $x$-axis. Each mass is held by a spring $k_0$. The pairs $(1, 2)$ and $(3, 4)$ along the horizontal sides are coupled with strength $k_1$, the pairs $(2, 3)$ and $(4, 1)$ along the vertical sides with $k_2$, and the diagonal pairs $(1, 3)$ and $(2, 4)$ with $\kappa$, so that
+\[
+  M\ddot q_1 = -k_0q_1 - k_1(q_1 - q_2) - k_2(q_1 - q_4) - \kappa(q_1 - q_3),
+\]
+and similarly for the other masses. For $k_1 = k_2$ this is the square of the lectures.
+\begin{enumerate}
+  \item Show that the symmetry group of the rectangle is $V = \{e, r^2, rs, r^3 s\} \cong \Z_2 \times \Z_2$. Write its character table. Label the irreducible representations $\Gamma_{\epsilon\epsilon'}$ by their values $\epsilon$ on $rs$ and $\epsilon'$ on $r^3 s$.
+  \item Restrict each of the five irreducible representations of $D_4$ to $V$ and decompose it. What does your result say about a twofold degenerate frequency of the square when the square is stretched?
+  \item Decompose the permutation representation $P$ of $V$ on the four masses, directly and by restricting $P \simeq A_1 \oplus B_2 \oplus E$.
+  \item Explain why the vectors
+  \[
+    \begin{array}{ll}
+      u_A = \frac12(1, 1, 1, 1)^T, & u_B = \frac12(1, -1, 1, -1)^T, \\[2pt]
+      u_x = \frac12(1, -1, -1, 1)^T, & u_y = \frac12(1, 1, -1, -1)^T
+    \end{array}
+  \]
+  must be normal modes of the rectangle for all values of $k_0$, $k_1$, $k_2$ and $\kappa$, and find the four frequencies.
+  \item At $t = 0$ the masses are at rest at $q(0) = a(1, 0, -1, 0)^T$. Show that in the square the masses 2 and 4 never move. In a slightly stretched square, the frequencies $\omega_x$ and $\omega_y$ of $u_x$ and $u_y$ are slightly different. Show that the slowly changing amplitude of masses 1 and 3 then goes from $a$ down to zero, while that of masses 2 and 4 grows from zero to $a$, and find the time at which this happens for the first time. (Use $\cos A + \cos B = 2\cos\frac{A + B}{2}\cos\frac{A - B}{2}$ and $\cos B - \cos A = 2\sin\frac{A + B}{2}\sin\frac{A - B}{2}$.)
+\end{enumerate}
+
+\poolproblem{squaremol}{Vibrations of a square molecule in its plane}{}
+Four equal atoms of mass $m$ sit at the vertices $v_1, \dots, v_4$ of a square, placed as in the Conventions. Each atom can move in the plane, with displacement $u_j \in \R^2$. An element $g \in D_4$ carries atom $j$ to atom $g(j)$ and turns its displacement, which defines the representation $\Gamma$ on the eight-dimensional space of displacements,
+\[
+  \bigl(\Gamma(g)u\bigr)_{g(j)} = D_E(g)\,u_j .
+\]
+\begin{enumerate}
+  \item Show that $\chi_\Gamma(g)$ is the number of atoms with $g(j) = j$ times $\chi_E(g)$. Find $\chi_\Gamma$ on the five classes, and decompose $\Gamma$.
+  \item Let $M$ be a real $2 \times 2$ matrix and $u_j = Mv_j$. Show that $\Gamma(g)$ takes this displacement to the one with the matrix $D_E(g)MD_E(g)^{-1}$. Show that
+  \[
+    I, \qquad T = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad
+    F = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad
+    X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+  \]
+  each span an invariant line, name the irreducible representation on each, and describe the four motions in words. Which of them is not a vibration?
+  \item The translations $u_1 = u_2 = u_3 = u_4 = c$ carry $E$. Show that the displacements $u_j = (-1)^{j+1}c$ with $c \in \R^2$ also carry $E$, and that they are orthogonal to the translations and to all the displacements in (b). Conclude that the vibrations are $A_1 \oplus B_1 \oplus B_2 \oplus E$. How many different vibration frequencies can there be at most, and what are their degeneracies if no two of them coincide by accident?
+  \item In a simple model each side of the square is a spring of constant $k$ and each diagonal a spring of constant $\kappa$. For small displacements a spring between atoms $i$ and $j$ is stretched by $n\cdot(u_i - u_j)$, where $n$ is the unit vector from $j$ to $i$. For a mode with displacements $u_j$ this gives
+  \[
+    \omega^2 = \frac{\sum_{\text{springs}} k_{ij}\bigl[n\cdot(u_i - u_j)\bigr]^2}{m\sum_j |u_j|^2} .
+  \]
+  Find $\omega^2$ for each of the vibrations.
+  \item Two of the frequencies in (d) are equal although they belong to different irreducible representations. Does the symmetry of the square require this? What happens to the vibrations for $\kappa = 0$, and what does it mean for a square frame made of four hinged rods?
+\end{enumerate}
+
+\poolproblem{elastic}{Symmetric matrices and the elastic constants of a crystal sheet}{}
+A small deformation of a thin flat sheet is described by its strain, a real symmetric $2 \times 2$ matrix
+\[
+  \varepsilon = \begin{pmatrix} \varepsilon_{xx} & \varepsilon_{xy} \\ \varepsilon_{xy} & \varepsilon_{yy} \end{pmatrix}.
+\]
+If the sheet is turned or reflected by $D$, the strain becomes $D\varepsilon D^T$. The elastic energy per unit area $W(\varepsilon)$ is a quadratic form in the three components of $\varepsilon$. A crystal with symmetry group $G$ has $W(D(g)\varepsilon D(g)^T) = W(\varepsilon)$ for every $g \in G$.
+\begin{enumerate}
+  \item Let $D$ be a representation of a finite group by real orthogonal $d \times d$ matrices. It acts on all $d \times d$ matrices by $X \mapsto D(g)XD(g)^T$. Show that the symmetric and the antisymmetric matrices are invariant subspaces, and that their characters are
+  \[
+    \chi_S(g) = \tfrac12\bigl(\chi(g)^2 + \chi(g^2)\bigr), \qquad \chi_\Lambda(g) = \tfrac12\bigl(\chi(g)^2 - \chi(g^2)\bigr),
+  \]
+  where $\chi$ is the character of $D$. (Hint: for one fixed $g$ you may use an orthonormal basis $w_a$ of $\C^d$ with $D(g)w_a = \lambda_aw_a$, and the matrices $w_aw_b^T \pm w_bw_a^T$.)
+  \item Take $D = D_E$ of $D_4$ and then $D = D_E$ of $D_3$. Find $\chi_S$ and $\chi_\Lambda$ in both cases, and decompose the representations on the symmetric and on the antisymmetric matrices.
+  \item Show that $\varepsilon_{xx} + \varepsilon_{yy}$, $\varepsilon_{xx} - \varepsilon_{yy}$ and $\varepsilon_{xy}$ each change at most by a sign under $D_4$, with three different sets of signs. Conclude that a sheet with the symmetry $D_4$ has exactly three elastic constants,
+  \[
+    W = \tfrac12c_1(\varepsilon_{xx} + \varepsilon_{yy})^2 + \tfrac12c_2(\varepsilon_{xx} - \varepsilon_{yy})^2 + \tfrac12c_3(2\varepsilon_{xy})^2 .
+  \]
+  \item Show that under $D_3$ the pair $(\varepsilon_{xx} - \varepsilon_{yy},\, 2\varepsilon_{xy})$ carries $E$, and conclude that a sheet whose symmetries include $D_3$, such as graphene, has only two elastic constants, with $c_2 = c_3$. Show that its energy does not change under any rotation of the plane.
+  \item The sheet is stretched by a small fraction $\eta$ along the unit vector $n$, so that $\varepsilon = \eta\,nn^T$. Find $W$ for $D_4$ with $n = (1, 0)^T$, along a side of the square cells, and with $n = \frac{1}{\sqrt2}(1, 1)^T$, along a diagonal. Which experiment could tell a square crystal from a triangular one?
+\end{enumerate}
+
+%======================================================================
+\needspace{14\baselineskip}
+\section*{\large Part B. Rotations: $SO(2)$, $SO(3)$ and the algebra $so(3)$ (Week 8)}
+
+\poolproblem{ps41}{Rotations of the plane and the Hall effect}{Problem Set 4, Problem 1}
+\begin{enumerate}
+  \item Let $\chi$ be a one-dimensional representation of $SO(2)$ that depends smoothly on the angle, and write $f(\theta) = \chi(R(\theta))$. Show that $f(\theta + \varphi) = f(\theta)f(\varphi)$ and $f(0) = 1$, and that $f'(\theta) = \kappa f(\theta)$ with $\kappa = f'(0)$. Deduce that $f(\theta) = e^{\kappa\theta}$, and use $R(2\pi) = I$ to show that $\kappa = im$ with $m \in \Z$. Thus the one-dimensional representations of $SO(2)$ are $\chi_m(R(\theta)) = e^{im\theta}$, labelled by the integers. Show that $U_z(\theta) \mapsto e^{-i\theta/2}$ is a representation of the group of all matrices $U_z(\theta) \in SU(2)$. Why is $R(\theta) \mapsto e^{-i\theta/2}$ not a representation of $SO(2)$?
+  \item Show that a real $2 \times 2$ matrix $M$ commutes with every $R(\theta)$ exactly when $MT = TM$, and that this holds exactly when $M = aI + bT$ with real $a$ and $b$. Find $(aI + bT)^{-1}$ for $a^2 + b^2 \ne 0$. Show that $FTF^{-1} = -T$, and deduce that only the multiples of $I$ commute with every element of $O(2)$. No real line is invariant under all the rotations $R(\theta)$, yet the matrices $aI + bT$ with $b \ne 0$ commute with all of them. Explain why this does not contradict Schur's lemma. (Hint: find how $R(\theta)$ and $aI + bT$ act on the complex vectors $(1, -i)^T$ and $(1, i)^T$. Which $\chi_m$ appear?)
+  \item In the Drude model of a metal, a conduction electron of charge $q$ and mass $m$ is pushed by the electric and magnetic fields and slowed down by collisions, which act like a friction force $-mv/\tau$, where $\tau$ is the mean time between collisions:
+  \[
+    m\frac{dv}{dt} = q(E + v \times B) - \frac{m}{\tau}v.
+  \]
+  Take a thin metal film in the $xy$-plane, a magnetic field $B\ez$ perpendicular to it, and in-plane $E$ and $v$. Show that the in-plane velocity obeys
+  \[
+    \frac{dv}{dt} = \frac{q}{m}E - \Bigl(\frac{1}{\tau}I + \omega_c T\Bigr)v, \qquad \omega_c = \frac{qB}{m},
+  \]
+  where $v$ and $E$ now stand for $(v_x, v_y)^T$ and $(E_x, E_y)^T$. For $E = 0$, show that $v(t) = e^{-t/\tau}R(-\omega_c t)\,v(0)$, and describe the motion. Seen from the positive $z$-axis, in which sense does an electron ($q = -e$) circle when $B > 0$?
+  \item A constant $E$ drives a steady current with the current density $J = Nqv$, where $N$ is the number of conduction electrons per unit volume. Show that $E = \rho J$ with the resistivity matrix
+  \[
+    \rho = \frac{m}{Nq^2}\Bigl(\frac{1}{\tau}I + \omega_c T\Bigr),
+  \]
+  whose off-diagonal entries are $\pm B/(Nq)$, independent of $\tau$. This is the Hall effect, which measures the density and the sign of the charge carriers in a metal or a semiconductor. Use (b) to invert $\rho$, and find the angle between $J$ and $E$. Write $\rho(B)$ for the resistivity in the field $B$. Show that $F\rho(B)F^{-1} = \rho(-B)$, and use (b) to explain why the term proportional to $T$ must vanish when $B = 0$. (The mirror image of a circular orbit runs the other way.)
+\end{enumerate}
+
+
+\poolproblem{multipole}{Multipole magnets and the functions $(x + iy)^n$}{}
+Rotations of the plane act on functions by $[D(R)f](x) = f(R^{-1}x)$. Let $\zeta = x + iy$ and $\bar\zeta = x - iy$.
+\begin{enumerate}
+  \item Show that $D(R(\theta))\zeta^n = e^{-in\theta}\zeta^n$ and $D(R(\theta))\bar\zeta^n = e^{in\theta}\bar\zeta^n$ for $n = 0, 1, 2, \dots$ Which of the representations $\chi_m$ of $SO(2)$ do they carry?
+  \item Show that $\re\zeta^n$ and $\im\zeta^n$, $n \ge 1$, satisfy $(\partial_x^2 + \partial_y^2)f = 0$, and that $D(R(\theta))$ has the matrix $R(n\theta)$ in the basis $(\re\zeta^n, \im\zeta^n)$.
+  \item In the beam pipe of a particle accelerator the magnetic field is $B = \nabla\psi$, where $\psi(x, y)$ satisfies $(\partial_x^2 + \partial_y^2)\psi = 0$. A magnet with $2n$ poles, alternately north and south, has $\psi = g\im\zeta^n$: $n = 1$ is a dipole, $n = 2$ a quadrupole and $n = 3$ a sextupole. Find $B$ for the quadrupole. A particle of charge $q > 0$ flies through it along $\ez$ with speed $v$. Show that the force $q\,v\ez \times B$ pushes the particle towards the axis in one direction and away from it in the other. Through which smallest angle must a $2n$-pole magnet be turned to reverse its field?
+  \item A real quadrupole is not perfect, but it is usually built so that a turn by $90^\circ$ exactly reverses its field. Write its potential as $\psi = \sum_{n \ge 1}(a_n\zeta^n + a_n^*\bar\zeta^n)$. Show that only $n = 2, 6, 10, \dots$ can appear. (This is why the first error of a well-built quadrupole is a 12-pole field.) What are the corresponding numbers for a sextupole?
+  \item For $SO(2)$ the sum over the group in the multiplicity formula becomes an integral, $m_k = \frac{1}{2\pi}\int_0^{2\pi}\chi_k(\theta)^*\chi(\theta)\,d\theta$. Find the character of $SO(2)$ on the space of homogeneous polynomials of degree $n$ in $x$ and $y$, and decompose it. (Hint: the functions $\zeta^{n-l}\bar\zeta^{\,l}$ form a basis.) Which of the pieces consist of solutions of $(\partial_x^2 + \partial_y^2)f = 0$?
+\end{enumerate}
+
+\poolproblem{axis}{Turning a telescope: axis, angle and the order of rotations}{}
+\begin{enumerate}
+  \item Show that
+  \[
+    R = \frac13\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}
+  \]
+  is a rotation, and find its axis and its angle. (Use $\cos 60^\circ = \frac12$ and $\sin 60^\circ = \frac{\sqrt3}{2}$.)
+  \item Let $A = R_x(90^\circ)$ and $B = R_y(90^\circ)$. Find the axis and the angle of $AB$ and of $BA$. (Use $\cos 120^\circ = -\frac12$ and $\sin 120^\circ = \frac{\sqrt3}{2}$.)
+  \item Show that for any two rotations $A$ and $B$ the products $AB$ and $BA$ have the same angle, and that if $n$ is an axis of $AB$, then $Bn$ is an axis of $BA$. Check this on (b).
+  \item A telescope is turned by a small angle $t$ about the $x$-axis and by $t$ about the $y$-axis. Show that the two orders of these rotations differ by
+  \[
+    R_y(t)R_x(t) - R_x(t)R_y(t) = -t^2\,T_z + (\text{terms of order } t^3).
+  \]
+  The telescope points along the unit vector $u$ before the two rotations. Show that, to this order, the two final directions differ by an angle of at most $t^2$, and say for which $u$ the difference is largest and for which it vanishes. Find the largest value in seconds of arc for $t = 1^\circ = 0.01745$ rad. (One radian is $206\,265$ seconds of arc.) Can it be ignored if the telescope must point with an accuracy of $0.1$ seconds of arc?
+  \item The telescope points along the unit vector $u$ and must be turned to the unit vector $w \ne \pm u$. Many rotations $R$ have $Ru = w$. Show that for each of them, with axis $n$ and angle $\theta \in [0, \pi]$,
+  \[
+    u\cdot w = \cos\theta + (1 - \cos\theta)(n\cdot u)^2 .
+  \]
+  Deduce that the angle of $R$ is at least the angle between $u$ and $w$, and find the axis of the rotation with the smallest angle.
+\end{enumerate}
+
+\poolproblem{ps42}{Half-turns, crystal axes and the classes of $SO(3)$}{Problem Set 4, Problem 2}
+\begin{enumerate}
+  \item Use Rodrigues' formula to show that the half-turn about the unit vector $a$ is $R_a(\pi) = 2aa^T - I$, and that $R_{-a}(\pi) = R_a(\pi)$. Let $b$ be a second unit vector at the angle $\alpha$ to $a$, with $0 < \alpha < \pi/2$, and let $n = a \times b/|a \times b|$. Show that $R_b(\pi)R_a(\pi)$ fixes $n$, that its trace is $1 + 2\cos 2\alpha$, and that
+  \[
+    R_b(\pi)R_a(\pi) - \bigl(R_b(\pi)R_a(\pi)\bigr)^T = 2\sin 2\alpha\; T(n).
+  \]
+  (Hint: check that $ba^T - ab^T = T(a \times b)$.) Conclude that $R_b(\pi)R_a(\pi) = R_n(2\alpha)$. Two half-turns about axes at the angle $\alpha$ make a rotation by $2\alpha$ about the axis perpendicular to both, just as two reflections in lines at the angle $\alpha$ make a rotation of the plane by $2\alpha$.
+  \item The flat molecule BF$_3$ has its boron atom at the origin and its three fluorine atoms in the $xy$-plane at $120^\circ$ from each other, the first on the positive $x$-axis. Number the bonds counterclockwise as seen from the positive $z$-axis. The molecule is symmetric under the half-turns about the three B--F bonds. Why can (a) be used although the bonds are at $120^\circ$? Find the product of the half-turns about bonds 1 and 2, in both orders, and conclude that the molecule is symmetric under $R_z(\pm 2\pi/3)$. More generally, explain why a molecule with half-turn axes along $\ex$ and along $(\cos\frac{\pi}{n}, \sin\frac{\pi}{n}, 0)^T$, $n \ge 3$, also has an $n$-fold axis along $\ez$.
+  \item Show that $S e^A S^{-1} = e^{SAS^{-1}}$ for every square matrix $A$ and invertible $S$. Use $R\,T(n)R^{-1} = T(Rn)$ to deduce that $R\,R_n(\theta)R^{-1} = R_{Rn}(\theta)$ for $R \in SO(3)$. Conjugation carries the axis along and keeps the angle. Show that $R_n(\theta) = R_{-n}(2\pi - \theta)$, and that for any two unit vectors $n$ and $n'$ some half-turn maps $n$ to $n'$. Conclude that two rotations are conjugate in $SO(3)$ exactly when their angles, taken in $[0, \pi]$, are equal. So the classes of $SO(3)$ are labelled by an angle $\theta \in [0, \pi]$. In the cube group $O$, the half-turns about face axes and those about edge axes form two different classes. Explain why they are conjugate in $SO(3)$ but not in $O$.
+  \item In a crystal the atoms repeat on a lattice, the set of points $n_1a_1 + n_2a_2 + n_3a_3$ with $n_1, n_2, n_3 \in \Z$, where $a_1$, $a_2$, $a_3$ are linearly independent. Suppose that a rotation $R$ maps the lattice to itself. Show that the matrix of $R$ in the basis $(a_1, a_2, a_3)$ has integer entries, and deduce that $1 + 2\cos\theta$ is an integer. Conclude that the angle $\theta \in [0, \pi]$ of $R$ is $0$, $60^\circ$, $90^\circ$, $120^\circ$ or $180^\circ$ (use $\cos 60^\circ = \frac12$, $\cos 90^\circ = 0$, $\cos 120^\circ = -\frac12$ and $\cos 180^\circ = -1$), so a crystal can only have 2-, 3-, 4- and 6-fold axes. In 1982 Dan Shechtman found an aluminium--manganese alloy with the symmetry of an icosahedron, including 5-fold axes. Explain why its atoms cannot sit on a lattice. (Such quasicrystals are ordered without being periodic, and their discovery was recognized by the 2011 Nobel Prize in Chemistry.)
+\end{enumerate}
+
+
+\poolproblem{angvel}{Angular velocity, rotating frames and Foucault's pendulum}{}
+The orientation of a rigid body at time $t$ is a rotation $R(t) \in SO(3)$ that depends smoothly on $t$: the point of the body that was at $x_0$ is at $x(t) = R(t)x_0$.
+\begin{enumerate}
+  \item Show that $\dot RR^T$ is antisymmetric. Deduce that there is a vector $\omega(t)$ with $\dot R = T(\omega)R$ and that every point of the body moves with the velocity $\dot x = \omega \times x$.
+  \item Show that if $R(t) = R_2(t)R_1(t)$, then $\omega = \omega_2 + R_2\,\omega_1$. A tilted spinning top has $R(t) = R_z(\alpha t)R_x(\beta)R_z(st)$ with constant $\alpha$, $\beta$ and $s$. Find $\omega(t)$, describe its two contributions, and show that $|\omega|^2 = \alpha^2 + s^2 + 2\alpha s\cos\beta$.
+  \item Let $\omega$ be constant and $R(t) = e^{tT(\omega)}$. An observer who turns with this rotation describes a particle at $x(t)$ by the coordinates $y(t)$ with $x = R(t)y$. Show that
+  \[
+    \dot x = R\,(\dot y + \omega \times y), \qquad \ddot x = R\,\bigl(\ddot y + 2\omega \times \dot y + \omega \times (\omega \times y)\bigr).
+  \]
+  Write Newton's equation $m\ddot x = f$ for the rotating observer and identify the Coriolis force and the centrifugal force. (Hint: $T(\omega)$ commutes with $R(t)$.)
+  \item A long pendulum swings with a small amplitude at the latitude $\lambda$ on the rotating Earth. Its horizontal displacement $y \in \R^2$, seen from above, obeys
+  \[
+    \ddot y = -\omega_0^2\,y - 2\Omega\,T\dot y, \qquad \Omega = \omega_E\sin\lambda,
+  \]
+  where $T$ is the generator of the rotations of the plane and $\omega_E$ the angular velocity of the Earth. (The very small centrifugal force is left out.) Put $y(t) = R(-\Omega t)\,u(t)$ and show that $\ddot u = -(\omega_0^2 + \Omega^2)u$. Conclude that the pendulum swings in a plane that turns with the angular velocity $-\Omega$.
+  \item How long does a full turn of this plane take in Istanbul, where $\sin\lambda = 0.656$? The Earth turns once in $23.9$ hours. In which sense does the plane turn, seen from above? What happens at the equator?
+\end{enumerate}
+
+\poolproblem{e2}{Motions of the plane: another group with three generators}{}
+A motion of the plane turns it and then shifts it, $x \mapsto R(\theta)x + b$ with $b \in \R^2$. Write it as the $3 \times 3$ matrix
+\[
+  M(\theta, b) = \begin{pmatrix} R(\theta) & b \\ 0 & 1 \end{pmatrix}, \qquad
+  M(\theta, b)\begin{pmatrix} x \\ 1 \end{pmatrix} = \begin{pmatrix} R(\theta)x + b \\ 1 \end{pmatrix}.
+\]
+\begin{enumerate}
+  \item Show that $M(\theta, b)M(\varphi, c) = M(\theta + \varphi, R(\theta)c + b)$, and that these matrices form a group. Find the inverse of $M(\theta, b)$. Show that the translations $M(0, b)$ form a normal subgroup.
+  \item Find the three generators: $J$ from $M(\theta, 0)$, and $P_x$, $P_y$ from $M(0, b)$ with $b$ along the axes. Show that
+  \[
+    [J, P_x] = P_y, \qquad [J, P_y] = -P_x, \qquad [P_x, P_y] = 0,
+  \]
+  and compare with the commutators of $so(3)$.
+  \item Show that every motion with $R(\theta) \ne I$ is a rotation about exactly one fixed point $a$. Find $a$ for $\theta = 90^\circ$ and $b = (2, 0)^T$.
+  \item A small robot can only roll forward and backward and turn on the spot. In its own frame these motions are generated by $P_x$ and $J$. Show that
+  \[
+    M(\theta, 0)\,M(0, d\,e_1)\,M(-\theta, 0)\,M(0, -d\,e_1) = M\bigl(0,\, d\,(R(\theta)e_1 - e_1)\bigr), \qquad e_1 = (1, 0)^T,
+  \]
+  so four allowed motions shift the robot without turning it. Find the shift for $d = 2$ m and $\theta = 10^\circ$ (use $\cos 10^\circ = 0.985$ and $\sin 10^\circ = 0.174$), and compare it with the prediction $\theta d\,[J, P_x]$ of the Lie algebra.
+  \item We live on a sphere, not on a plane. Near the north pole of a sphere of radius $\rho$, a small rotation about the $y$-axis moves the pole along $\ex$, and one about the $x$-axis moves it along $-\ey$. Put $J' = T_z$, $P'_x = T_y/\rho$ and $P'_y = -T_x/\rho$. Find the three commutators, and show that they become those of (b) for $\rho \to \infty$. Interpret the difference.
+\end{enumerate}
+
+\poolproblem{tensors}{What rotational symmetry says about a matrix}{}
+The inertia tensor of a rigid body about its centre is the real symmetric matrix $\mathcal I = \int (|x|^2I - xx^T)\,dm$, and its angular momentum is $\mathcal I\omega$.
+\begin{enumerate}
+  \item The body is turned by $R \in SO(3)$. Show that its inertia tensor becomes $R\,\mathcal I R^T$. Conclude that if $R$ maps the body to itself, then $\mathcal I$ commutes with $R$.
+  \item Let $M$ be a complex $3 \times 3$ matrix that commutes with every rotation. Show that $M$ commutes with $T_x$, $T_y$ and $T_z$, and deduce, without using Schur's lemma, that $\ex$, $\ey$ and $\ez$ are eigenvectors of $M$. Conclude that $M = \lambda I$. Which theorem gives the same result at once, and which property of the vector representation does it use?
+  \item Use (b) to show that the inertia tensor of a ball or a spherical shell is $\lambda I$ with $\lambda = \frac23\int|x|^2dm$. Find $\lambda$ for a uniform ball and for a thin shell of mass $M$ and radius $a$.
+  \item Let $M$ be a real $3 \times 3$ matrix that commutes with $R_z(\theta)$ for one angle $\theta$ with $\sin\theta \ne 0$. Show that
+  \[
+    M = \begin{pmatrix} a & -b & 0 \\ b & a & 0 \\ 0 & 0 & c \end{pmatrix}.
+  \]
+  (You may use from \pr{ps41}(b) that a real $2 \times 2$ matrix that commutes with $T$ has the form $aI + bT$.) What does this say about the inertia tensor of a propeller with three equal blades? Why does the argument fail for a propeller with two blades?
+  \item In a magnetic field $B$ the current density in a metal is $\sigma(B)E$ with a real $3 \times 3$ matrix $\sigma(B)$. The metal itself has no preferred direction, so $\sigma(RB) = R\,\sigma(B)R^T$ for every rotation $R$. Show that for $B$ along $\ez$ the matrix $\sigma(B)$ has the form in (d). Use the half-turn about $\ex$ to show that $a$ and $c$ do not change when $B$ is reversed, while $b$ changes its sign. Write the term of first order in $B$ as a cross product.
+\end{enumerate}
+
+\poolproblem{ps43}{Quadrupoles and the d orbitals in a cubic crystal}{Problem Set 4, Problem 3}
+Let $V$ be the six-dimensional space of quadratic functions of $x = (x, y, z)^T$, with basis $x^2$, $y^2$, $z^2$, $xy$, $yz$, $zx$. Rotations act on it by $[D(R)f](x) = f(R^{-1}x)$. This is the three-dimensional version of Midterm pool, Problem 23.
+\begin{enumerate}
+  \item Show that every $D(R)$, $R \in SO(3)$, maps $V$ into $V$. Show that $\nabla^2[D(R)f] = D(R)[\nabla^2 f]$ for every smooth $f$. (Hint: write $g(x) = f(Mx)$ with $M = R^{-1}$, use the chain rule and $MM^T = I$.) Deduce that the space $\HH$ of functions $f \in V$ with $\nabla^2 f = 0$ is invariant under all rotations. Show that $\dim\HH = 5$, and that $V = \C r^2 \oplus \HH$ with $r^2 = x^2 + y^2 + z^2$. (Far from a charge distribution, the quadrupole part of its electrostatic potential is $f(x)/r^5$ with $f \in \HH$. This is why a quadrupole has five independent components, not six.)
+  \item The operators $L_z$ and $L_\pm$ obey the product rule, for example $L_-(fg) = (L_-f)g + f(L_-g)$, since they are first-order differential operators. With $u_\pm = x \pm iy$, they act on the coordinates by
+  \[
+    \begin{array}{lll}
+      L_z u_+ = u_+, & L_z z = 0, & L_z u_- = -u_-, \\[2pt]
+      L_+ u_+ = 0, & L_+ z = -u_+, & L_+ u_- = 2z, \\[2pt]
+      L_- u_+ = -2z, & L_- z = u_-, & L_- u_- = 0.
+    \end{array}
+  \]
+  Check the last line. Show that $f_2 = (x + iy)^2$ lies in $\HH$, with $L_z f_2 = 2f_2$ and $L_+f_2 = 0$. Apply $L_-$ repeatedly to $f_2$, and show that up to nonzero factors you find
+  \[
+    (x + iy)^2, \qquad z(x + iy), \qquad 2z^2 - x^2 - y^2, \qquad z(x - iy), \qquad (x - iy)^2
+  \]
+  and then zero. Show that $L_+$ takes each of these functions back to a nonzero multiple of the one before it. Conclude, as in Week 10, that $\HH$ is an irreducible representation of $SO(3)$, equivalent to $V_2$.
+  \item In many crystals a transition-metal ion sits at the centre of an octahedron of six identical neighbours at $(\pm d, 0, 0)$, $(0, \pm d, 0)$ and $(0, 0, \pm d)$, whose rotation group is the cube group $O$. The five d orbitals of the ion have the angular shapes of the functions in $\HH$. Show that the character of $\HH$ on $R_z(\theta)$ is $1 + 2\cos\theta + 2\cos 2\theta$, and use \pr{ps42}(c) to explain why it has this value on every rotation by $\theta$. Find the character on the five classes of $O$ (use $\cos 90^\circ = 0$, $\cos 120^\circ = \cos 240^\circ = -\frac12$, $\cos 180^\circ = -1$ and $\cos 360^\circ = 1$), and decompose $\HH$ into irreducible representations of $O$. Show that $\HH_T = \spn(xy, yz, zx)$ and $\HH_E = \spn(x^2 - y^2,\, 2z^2 - x^2 - y^2)$ are invariant under $O$, and identify the irreducible representation on each. (Hint: every rotation of the cube sends each of $x$, $y$, $z$ to plus or minus one of $x$, $y$, $z$. For the quarter-turn about the $z$-axis, $R^{-1}(x, y, z)^T = (y, -x, z)^T$.)
+  \item Leave the spin of the electrons aside. The energies of the five d orbitals are the eigenvalues of a linear operator $K$ on $\HH$. For a free ion, $K$ commutes with $D(R)$ for every $R \in SO(3)$. In the crystal it commutes with $D(R)$ only for $R \in O$. Use Schur's lemma to show that the five d orbitals of a free ion share one energy, and that in the crystal $K$ is a multiple of the identity on $\HH_E$ and on $\HH_T$, so the level can split into a pair and a triplet but no further. Show that every function in $\HH_T$ vanishes at the positions of the six neighbours, while those in $\HH_E$ do not all vanish there. Negatively charged neighbours repel the electrons. Which orbitals have their lobes directed towards the neighbours, and which of the two levels do you therefore expect to lie higher? Can this order be deduced from symmetry alone? (The energy difference between them sets the colour of many transition-metal compounds.)
+\end{enumerate}
+
+
+%======================================================================
+\needspace{14\baselineskip}
+\section*{\large Part C. $SU(2)$ and the double cover (Week 9)}
+
+\poolproblem{compose}{Composing rotations with $2 \times 2$ matrices}{}
+\begin{enumerate}
+  \item Show that
+  \[
+    U = \begin{pmatrix} \frac{\sqrt3}{2} - \frac{2i}{5} & -\frac{3i}{10} \\[3pt] -\frac{3i}{10} & \frac{\sqrt3}{2} + \frac{2i}{5} \end{pmatrix}
+  \]
+  belongs to $SU(2)$, write it as $a_0I - ia\cdot\bs$, and find the axis and the angle of the rotation $\Phi(U)$. What is its other lift? (Use $\cos 30^\circ = \frac{\sqrt3}{2}$ and $\sin 30^\circ = \frac12$.)
+  \item Show that $(b_0I - ib\cdot\bs)(a_0I - ia\cdot\bs) = c_0I - ic\cdot\bs$ with
+  \[
+    c_0 = a_0b_0 - a\cdot b, \qquad c = a_0b + b_0a + b \times a .
+  \]
+  Deduce that the rotation by $\alpha$ about $n$ followed by the rotation by $\beta$ about $m$ is a rotation by an angle $\gamma$ with
+  \[
+    \cos\tfrac\gamma2 = \cos\tfrac\alpha2\cos\tfrac\beta2 - (n\cdot m)\sin\tfrac\alpha2\sin\tfrac\beta2 .
+  \]
+  \item Find the axis and the angle of a quarter-turn about $\ex$ followed by a quarter-turn about $\ez$, and of the same two rotations in the opposite order. (Use $\cos 45^\circ = \sin 45^\circ = \frac{1}{\sqrt2}$.)
+  \item Two rotations by the same angle $\alpha$, $0 \le \alpha \le 180^\circ$, about perpendicular axes follow each other. For which $\alpha$ is the result a rotation by $120^\circ$? Show that for small $\alpha$ the total angle is $\gamma \approx \sqrt2\,\alpha$, and explain this with the Lie algebra. (Use $\cos x \approx 1 - \frac{x^2}{2}$.)
+  \item Show that $\Phi(U)$ and $\Phi(V)$ commute exactly when $UV = VU$ or $UV = -VU$. Show that $UV = -VU$ holds exactly when both are lifts of half-turns, about perpendicular axes. Which pairs of rotations in $SO(3)$ commute?
+\end{enumerate}
+
+\poolproblem{cover}{The covering map, traces and conjugacy classes}{}
+\begin{enumerate}
+  \item Compute $U\sigma_xU^\dagger$, $U\sigma_yU^\dagger$ and $U\sigma_zU^\dagger$ for
+  \[
+    U = U_y(\theta) = \begin{pmatrix} \cos\frac\theta2 & -\sin\frac\theta2 \\[2pt] \sin\frac\theta2 & \cos\frac\theta2 \end{pmatrix},
+  \]
+  and read off the matrix $\Phi(U)$. Check that it is $R_y(\theta)$. (Use $\cos^2\frac\theta2 - \sin^2\frac\theta2 = \cos\theta$ and $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$.)
+  \item Show that $\tr\Phi(U) = (\tr U)^2 - 1$ for every $U \in SU(2)$. Why must the right-hand side be the same for $U$ and $-U$?
+  \item The rotation $R$ of \pr{axis}(a) has the axis $\frac{1}{\sqrt3}(1, 1, 1)^T$ and the angle $60^\circ$. Find its two lifts as $2 \times 2$ matrices and check (b). (Use $\cos 30^\circ = \frac{\sqrt3}{2}$ and $\sin 30^\circ = \frac12$.)
+  \item Show that two elements of $SU(2)$ are conjugate in $SU(2)$ exactly when they have the same trace. Conclude that the classes of $SU(2)$ are labelled by an angle $\theta \in [0, 2\pi]$. For which $U$ is $U$ conjugate to $-U$? What does your answer mean for the rotation $\Phi(U)$?
+  \item Show that each of the following is a representation of $SU(2)$, and decide with the matrix $-I$ which of them are also representations of $SO(3)$: $\psi \mapsto U^*\psi$ on $\C^2$, where $U^*$ is the complex conjugate matrix; and, on the complex $2 \times 2$ matrices, $X \mapsto UX$, $X \mapsto UXU^\dagger$ and $X \mapsto UXU^T$. In each of the last two cases find a matrix $X \ne 0$ that does not change under any $U$.
+\end{enumerate}
+
+\poolproblem{ps44}{Spin one-half in a magnetic field}{Problem Set 4, Problem 4}
+\begin{enumerate}
+  \item Show that the two lifts of the half-turn $R_a(\pi)$ are $-i\,a\cdot\bs$ and $+i\,a\cdot\bs$. With $a$, $b$, $n$ and $\alpha$ as in \pr{ps42}(a), show that
+  \[
+    U_b(\pi)U_a(\pi) = -U_n(2\alpha),
+  \]
+  and use $\Phi$ to obtain the result of \pr{ps42}(a) without multiplying $3 \times 3$ matrices. What happened to the minus sign? Now let $a$ and $b$ be perpendicular. Show that the half-turns $R_a(\pi)$ and $R_b(\pi)$ commute, while their lifts anticommute, $U_a(\pi)U_b(\pi) = -U_b(\pi)U_a(\pi)$.
+  \item The state of a particle of spin one-half is a spinor $\psi(t) \in \C^2$ with $\psi^\dagger\psi = 1$. In a constant magnetic field $B$ it obeys the Schr\"odinger equation, which you may take as given,
+  \[
+    \frac{d\psi}{dt} = \frac{i\gamma}{2}\,(B\cdot\bs)\,\psi,
+  \]
+  where $\gamma$ is the gyromagnetic ratio of the particle. Show that $\psi(t) = U_{\hat b}(-\gamma|B|t)\,\psi(0)$ with $\hat b = B/|B|$. The direction of the spin is the unit vector $r$ with $r_i = \psi^\dagger\sigma_i\psi$. Show that $r(t) = R_{\hat b}(-\gamma|B|t)\,r(0)$ and that
+  \[
+    \frac{dr}{dt} = \gamma\, r \times B,
+  \]
+  which is the equation of motion of a classical magnetic moment. Describe the motion for $\gamma > 0$. For protons, $\gamma/2\pi = 42.58$\,MHz/T. Find the frequency $\gamma|B|/2\pi$ of this precession in a $1.5$\,T MRI scanner and in the magnetic field of the Earth, about $50\,\mu$T.
+  \item In a neutron interferometer, a beam of neutrons with spinor $\psi$ is split into two halves that travel along different paths and are then recombined. On one path the neutrons cross a magnetic field that turns their spin by the angle $\theta$ about an axis $n$, so the recombined state is $\frac12\bigl(\psi + U_n(\theta)\psi\bigr)$. The detector counts the fraction $I(\theta) = \bigl|\frac12(\psi + U_n(\theta)\psi)\bigr|^2$ of the neutrons, where $|\phi|^2 = \phi^\dagger\phi$. Show that
+  \[
+    I(\theta) = \cos^2\frac{\theta}{4}
+  \]
+  for every $\psi$ and $n$. What is the period of $I(\theta)$? Show that at $\theta = 2\pi$ no neutrons are counted, although the spins on the two paths then point in the same direction $r$. Which property of $SU(2)$ does this experiment measure? For neutrons $|\gamma|/2\pi = 29.16$\,MHz/T. Find the field $B$ that gives $\theta = 4\pi$ for neutrons with the speed $2200$\,m/s if the field region is $1.0$\,cm long. (Two groups performed this experiment in 1975 and found the period you have calculated.)
+  \item Show that $U_x(\pi)U_z(\varphi)U_x(\pi)^{-1} = U_z(-\varphi)$, and compare it with the relation $srs^{-1} = r^{-1}$ in $D_n$. Deduce that
+  \[
+    U_z(\varphi)\,U_x(\pi)\,U_z(\varphi) = U_x(\pi) \qquad \text{for every } \varphi.
+  \]
+  In an MRI scanner the spins of many protons start with $r = \ey$ in a field along $\ez$ whose strength differs slightly from place to place. After a time $t$ they have turned by different angles $\varphi$ and no longer point in the same direction, so the radio signal they emit together fades away. At the time $t$ a short pulse turns every spin by $\pi$ about $\ex$. Show that at the time $2t$ all the spins point in the same direction again, and find this direction. (This is the spin echo, discovered by Erwin Hahn in 1950.)
+\end{enumerate}
+
+
+\poolproblem{light}{Polarized light and wave plates}{}
+A light wave that travels along the $z$-axis has the electric field $E_x = \re(\psi_1e^{-i\omega t})$, $E_y = \re(\psi_2e^{-i\omega t})$ at a fixed point, with complex amplitudes $\psi = (\psi_1, \psi_2)^T$. We take $\psi^\dagger\psi = 1$. A common phase of $\psi_1$ and $\psi_2$ only shifts the time, so the state of polarization is described by the unit vector $r$ with $r_i = \psi^\dagger\sigma_i\psi$, the Stokes vector. This is classical optics, but the mathematics is that of a spinor. Useful formulas: $\cos^2\alpha - \sin^2\alpha = \cos 2\alpha$ and $2\sin\alpha\cos\alpha = \sin 2\alpha$.
+\begin{enumerate}
+  \item Find $r$ for light that is linearly polarized at the angle $\alpha$ to the $x$-axis, $\psi = (\cos\alpha, \sin\alpha)^T$, and for the two circular polarizations $\psi = \frac{1}{\sqrt2}(1, \pm i)^T$. Show that $\psi$ and $\chi$ with $\chi^\dagger\psi = 0$, such as horizontal and vertical polarization, have opposite Stokes vectors.
+  \item A polarizer that lets the polarization $\chi$ pass transmits the fraction $|\chi^\dagger\psi|^2$ of the intensity. Show that this fraction is $\frac12(1 + r_\chi\cdot r_\psi)$. (Hint: $|\chi^\dagger\psi|^2 = \tr(\chi\chi^\dagger\psi\psi^\dagger)$.) Which law do you find for two linear polarizations at the angles $\alpha$ and $\beta$?
+  \item Some sugar solutions turn the direction of every linear polarization by the same angle $\alpha$, $\psi \mapsto R(\alpha)\psi$ with the $2 \times 2$ rotation matrix $R(\alpha)$. Show that $R(\alpha) = U_y(2\alpha)$. What does the solution do to the Stokes vector, and what does it do to circularly polarized light?
+  \item A wave plate is a crystal in which light polarized along one direction, the axis of the plate, runs ahead of light polarized at right angles to it. With the axis along $x$ it acts, up to a common phase, as
+  \[
+    W = \begin{pmatrix} e^{-i\delta/2} & 0 \\ 0 & e^{i\delta/2} \end{pmatrix} = U_z(\delta).
+  \]
+  Show that a plate whose axis is turned by $\alpha$ acts as $U_m(\delta)$ with $m = (\sin 2\alpha, 0, \cos 2\alpha)^T$. What does a quarter-wave plate, $\delta = 90^\circ$, with its axis at $\alpha = 45^\circ$ do to horizontally polarized light? (Use $\cos 45^\circ = \sin 45^\circ = \frac{1}{\sqrt2}$.)
+  \item Show that a half-wave plate, $\delta = 180^\circ$, with its axis at the angle $\alpha$ turns linear polarization at the angle $\beta$ into linear polarization at the angle $2\alpha - \beta$. Two half-wave plates stand one behind the other, with their axes at $\alpha_1$ and $\alpha_2$. What do they do together to linearly polarized light?
+\end{enumerate}
+
+\poolproblem{belt}{The belt trick: a full turn is not nothing, two full turns are}{}
+A closed loop of rotations is a continuous family $R(t) \in SO(3)$, $0 \le t \le 2\pi$, with $R(0) = R(2\pi) = I$. Its lift is the continuous family $U(t) \in SU(2)$ with $\Phi(U(t)) = R(t)$ and $U(0) = I$. You may take for granted that the lift exists, that it is unique, and that it changes continuously when the loop is changed continuously.
+\begin{enumerate}
+  \item Show that the lift of a closed loop ends at $U(2\pi) = I$ or at $U(2\pi) = -I$. Find the lift and its end point for one full turn, $R(t) = R_z(t)$, and for two full turns, $R(t) = R_z(2t)$.
+  \item Suppose that a loop is deformed continuously, through closed loops, into the loop that stays at $I$ for all $t$. Show that the end point of its lift cannot jump during the deformation, and conclude that one full turn cannot be deformed into no turn at all.
+  \item For $0 \le \lambda \le 1$ let $n_\lambda = (\sin\pi\lambda, 0, \cos\pi\lambda)^T$ and
+  \[
+    R_\lambda(t) = R_{n_\lambda}(t)\,R_z(t), \qquad 0 \le t \le 2\pi .
+  \]
+  Show that this is a closed loop for every $\lambda$. Which loops are $R_0$ and $R_1$? Conclude that two full turns can be deformed into no turn at all. What is the end point of the lift of $R_\lambda$?
+  \item Halfway through the deformation, at $\lambda = \frac12$, the axis $n_\lambda$ is $\ex$. Use the formula of \pr{compose}(b) to find the angle of the rotation $R_{1/2}(t)$ at $t = 90^\circ$ and at $t = 180^\circ$. (Use $\cos 45^\circ = \frac{1}{\sqrt2}$, $\cos 60^\circ = \frac12$ and $\cos 90^\circ = 0$.)
+  \item One end of a belt is fixed to a wall, and the buckle at the other end is turned by $4\pi$ about the direction of the belt. The orientation of the belt at the distance $t$ along it, compared with an untwisted belt, is then a loop of rotations as in (a). Explain why the twist can be removed by moving the buckle around without turning it, and why this is impossible after a single turn by $2\pi$. What does the end point of the lift do to a spinor?
+\end{enumerate}
+
+\poolproblem{cyclic}{Lifting the rotations of a wheel}{}
+Let $C_n = \{I, \rho, \rho^2, \dots, \rho^{n-1}\} \subset SO(3)$ with $\rho = R_z(2\pi/n)$, $n \ge 2$, and let $Q = U_z(2\pi/n)$.
+\begin{enumerate}
+  \item Show that $Q^n = -I$, and that all lifts of the elements of $C_n$ form the cyclic group $\widetilde C_n = \{I, Q, Q^2, \dots, Q^{2n-1}\}$ of order $2n$.
+  \item We ask whether one lift of each rotation can be chosen so that the products still agree: is there a homomorphism $s\colon C_n \to SU(2)$ with $\Phi(s(g)) = g$ for every $g \in C_n$? Show that there is one when $n$ is odd, and none when $n$ is even. (Hint: $s(\rho)$ is $Q$ or $-Q$.)
+  \item Show that $-I$ is the only element of order two in $SU(2)$. Deduce that no homomorphism $s\colon SO(3) \to SU(2)$ satisfies $\Phi(s(R)) = R$ for every $R$. So the signs cannot be avoided by a clever choice.
+  \item Find the $2n$ one-dimensional representations of $\widetilde C_n$. Which of them are also representations of $C_n$? Which two appear when $\widetilde C_n$ acts on the spinors $\C^2$?
+  \item In an experiment, a series of equal magnetic pulses acts on a neutron. Each pulse turns its spin by the angle $2\pi p/q$ about the $z$-axis, where $p$ and $q$ are positive integers without a common divisor. After how many pulses does the vector $r$ of every neutron come back for the first time? After how many pulses does every spinor $\psi$ come back? Treat even and odd $p$ separately, and give the numbers for turns by $120^\circ$ and by $240^\circ$.
+\end{enumerate}
+
+%======================================================================
+\needspace{14\baselineskip}
+\section*{\large Part D. The irreducible representations of $su(2)$ (Week 10)}
+
+\poolproblem{ladder}{Climbing the ladder}{}
+Let $J_x$, $J_y$, $J_z$ be Hermitian matrices on a finite-dimensional space $V \ne 0$ with $[J_x, J_y] = iJ_z$ and cyclically. In (a)--(c) do not use the formulas for $V_j$ from the Conventions.
+\begin{enumerate}
+  \item Show that $[J_z, J_\pm] = \pm J_\pm$ and $J_\mp J_\pm = J^2 - J_z^2 \mp J_z$. Let $\ket{v}$ be a unit vector with $J_z\ket{v} = m\ket{v}$ and $J^2\ket{v} = \lambda\ket{v}$. Show that $J_\pm\ket{v}$ is zero or an eigenvector of $J_z$ with eigenvalue $m \pm 1$, and that
+  \[
+    \|J_\pm\ket{v}\|^2 = \lambda - m(m \pm 1).
+  \]
+  \item Let $V$ be irreducible, so that $J^2 = \lambda I$. Let $j$ be the largest and $b$ the smallest eigenvalue of $J_z$ that is reached from $j$ by lowering. Show that $\lambda = j(j + 1) = b(b - 1)$, deduce that $b = -j$, and conclude that $2j$ is a nonnegative integer.
+  \item Someone claims to have found Hermitian matrices with these commutators for which the largest eigenvalue of $J_z$ is $\frac54$. Compute $\|J_-\ket{v}\|^2$ step by step down the ladder, and find the step at which the claim leads to a contradiction.
+  \item Write $J_z$, $J_-$ and $J_x$ for $j = \frac32$ as $4 \times 4$ matrices in the basis $\ket{\frac32}, \ket{\frac12}, \ket{-\frac12}, \ket{-\frac32}$. Without solving an equation of degree four, find the eigenvalues of $J_x$. (Hint: some rotation turns $\ez$ into $\ex$.)
+  \item In the experiment of Stern and Gerlach (1922), a beam of atoms passes through a magnetic field whose strength changes along the $z$-axis, and atoms with different $m$ are pushed apart. A beam of silver atoms splits into two. Which $j$ do the atoms have? Why was this impossible to understand as long as the angular momentum was thought to come only from the motion of the electron in space, described by functions of $x$, $y$ and $z$? What would you see for a beam of atoms with $j = \frac32$?
+\end{enumerate}
+
+\poolproblem{spinone}{Spin one, rotated}{}
+\begin{enumerate}
+  \item From the ladder formulas, write $J_z$, $J_+$, $J_-$, $J_x$ and $J_y$ for $j = 1$ as matrices in the basis $\ket{1}, \ket{0}, \ket{-1}$. Check $[J_x, J_y] = iJ_z$ and $J^2 = 2I$.
+  \item Explain why $J_y$ has the eigenvalues $1, 0, -1$, and deduce that $J_y^3 = J_y$. Sum the exponential series to show that
+  \[
+    e^{-i\theta J_y} = I - i\sin\theta\,J_y - (1 - \cos\theta)\,J_y^2 .
+  \]
+  Compare with Rodrigues' formula.
+  \item Show that
+  \[
+    D^{(1)}(U_y(\theta)) = \begin{pmatrix}
+      \frac{1 + \cos\theta}{2} & -\frac{\sin\theta}{\sqrt2} & \frac{1 - \cos\theta}{2} \\[3pt]
+      \frac{\sin\theta}{\sqrt2} & \cos\theta & -\frac{\sin\theta}{\sqrt2} \\[3pt]
+      \frac{1 - \cos\theta}{2} & \frac{\sin\theta}{\sqrt2} & \frac{1 + \cos\theta}{2}
+    \end{pmatrix}.
+  \]
+  \item Particles of spin one are prepared in the state $\ket{1}$. A second magnet then measures the component $n\cdot\bJ$ of the spin along the direction $n = (\sin\theta, 0, \cos\theta)^T$. You may take as given that the result $m'$ has the probability $|\braket{n, m'}{1}|^2$, where $\ket{n, m'}$ is the unit eigenvector of $n\cdot\bJ$ with eigenvalue $m'$. Show that $\ket{n, m'} = D^{(1)}(U_y(\theta))\ket{m'}$, and find the three probabilities for a general $\theta$, for $\theta = 90^\circ$ and for $\theta = 60^\circ$. (Use $\cos 90^\circ = 0$, $\sin 90^\circ = 1$, $\cos 60^\circ = \frac12$ and $\sin 60^\circ = \frac{\sqrt3}{2}$.)
+  \item Repeat (d) for particles prepared in the state $\ket{0}$. Show that in this state $\bra{0}n\cdot\bJ\ket{0} = 0$ for every direction $n$, and that a half-turn about $\ey$ takes $\ket{0}$ to $-\ket{0}$. In the vector representation $\ket{0}$ is the vector $\ez$. Does the state $\ket{0}$ single out a direction?
+\end{enumerate}
+
+\poolproblem{rotor}{The rotational spectrum of carbon monoxide}{}
+A molecule made of two atoms behaves like a rigid rod that turns freely. Its state is a function on the directions of space, and the space of states is $V_0 \oplus V_1 \oplus V_2 \oplus \cdots$, with each integer $j$ once. Its energy is $H = hB\,J^2$ with $B = \hbar/(4\pi\mathcal I)$, where $\mathcal I$ is the moment of inertia and $h = 2\pi\hbar = 6.626 \times 10^{-34}$\,J\,s Planck's constant.
+\begin{enumerate}
+  \item Show that $H$ commutes with $J_x$, $J_y$ and $J_z$. Find the energy levels and their degeneracies, and explain the degeneracies with Schur's lemma. Why does no half-integer $j$ appear?
+  \item The molecule can go from the level $j$ to the level $j - 1$ and emit a photon of frequency $(E_j - E_{j-1})/h$. Show that these frequencies are $2B$, $4B$, $6B$, \dots{} For CO the first lines are at $115.3$, $230.5$ and $345.8$\,GHz. Find $B$, the moment of inertia, and the distance $d$ between the two nuclei from $\mathcal I = \mu d^2$ with $\mu = 1.14 \times 10^{-26}$\,kg. (The line at $115.3$\,GHz is how astronomers map the cold gas of our galaxy.)
+  \item In a gas at the temperature $\mathcal T$ the number of molecules in the level $j$ is proportional to $(2j + 1)\,e^{-E_j/k\mathcal T}$. Explain the factor $2j + 1$. In an interstellar cloud at $10$\,K, $hB/k\mathcal T = 0.277$. Which of the levels $j = 0, 1, 2$ holds the most molecules? (Use $e^{-0.553} = 0.575$ and $e^{-1.66} = 0.190$.)
+  \item An electric field along $\ez$ changes the energy. In a simplified model, $H' = hB\,J^2 + \epsilon J_z^2$ with $\epsilon > 0$. Find the energies for $j = 2$ and their degeneracies. Which rotations still commute with $H'$?
+  \item Show that $D^{(j)}(U_x(\pi))$ takes $\ket{m}$ to a multiple of $\ket{-m}$, and use this to explain the degeneracies that are left in (d). (Hint: find $D\,J_zD^{-1}$ for $D = D^{(j)}(U_x(\pi))$.) Would a term $\epsilon' J_z$ remove them?
+\end{enumerate}
+
+\poolproblem{ps45}{Why the levels of a half-integer spin in a crystal come in pairs}{Problem Set 4, Problem 5}
+An ion of spin $j$ sits in a crystal, and its surroundings do not change under the half-turns about the $x$-, $y$- and $z$-axes. Its energies are the eigenvalues of a Hermitian matrix $H$ on $V_j$ that commutes with
+\[
+  X = D^{(j)}\bigl(U_x(\pi)\bigr) \qquad \text{and} \qquad Y = D^{(j)}\bigl(U_y(\pi)\bigr).
+\]
+You may take this as the definition of $H$.
+\begin{enumerate}
+  \item Use \pr{ps44}(a) to show that $XY = (-1)^{2j}\,YX$. Let $W \subseteq V_j$ be the space of all eigenvectors of $H$ with a given energy, together with the zero vector. Show that $X$ and $Y$ map $W$ into itself. For half-integer $j$, take the determinant of $XY = -YX$ on $W$ to show that $\dim W$ is even. Thus every energy level of a half-integer spin is at least twofold degenerate, however complicated $H$ is.
+  \item Let $H = aJ_z^2 + b(J_x^2 - J_y^2)$ with real $a$ and $b$. Show that $H$ commutes with $X$ and $Y$. (Hint: use the formula for $D^{(j)}(U)\,(v\cdot\bJ)\,D^{(j)}(U)^{-1}$ in the Conventions to find $XJ_iX^{-1}$ and $YJ_iY^{-1}$.) Show that $J_x^2 - J_y^2 = \frac12(J_+^2 + J_-^2)$. For $j = 1$, write $H$ as a matrix in the basis $\ket{1}$, $\ket{0}$, $\ket{-1}$, and find its three energies. When are they all different, and why does this not contradict (a)? The nitrogen-vacancy centre in diamond is a system with $j = 1$. In a perfect crystal it has $b = 0$, and it absorbs microwaves of the frequency $a/h = 2.87$\,GHz, where $h$ is Planck's constant. Weak strain in the crystal makes $b \ne 0$, with $|b| < a$. Assume that microwaves can take the system from its lowest level to both of the others. What happens to the absorption line? (This is how such centres are used as tiny sensors.)
+  \item The Cr$^{3+}$ ions that give ruby its colour have $j = \frac32$. For the same $H$, write the $4 \times 4$ matrix in the basis $\ket{\frac32}$, $\ket{\frac12}$, $\ket{-\frac12}$, $\ket{-\frac32}$, show that it splits into two $2 \times 2$ blocks, and find the energies
+  \[
+    \tfrac54 a \pm \sqrt{a^2 + 3b^2},
+  \]
+  each twofold degenerate unless $a = b = 0$, in agreement with (a). A magnetic field along $\ez$ adds a term $-\beta J_z$ to $H$, with $\beta$ proportional to the field. Show that this term does not commute with $X$, so the argument of (a) no longer applies. Find the four energies for $b = 0$ and $a \ne 0$, and conclude that a weak field splits both pairs.
+  \item The lifts of the identity and of the three half-turns form the quaternion group
+  \[
+    Q = \{\pm I,\ \pm U_x(\pi),\ \pm U_y(\pi),\ \pm U_z(\pi)\}
+  \]
+  of Midterm pool, Problem 32. Its five classes are $\{I\}$, $\{-I\}$, $\{\pm U_x(\pi)\}$, $\{\pm U_y(\pi)\}$ and $\{\pm U_z(\pi)\}$, and it has five irreducible representations. Four are one-dimensional, with $-I \mapsto 1$, and the fifth is the defining one, with the character $(2, -2, 0, 0, 0)$. Use $\chi_j(\theta)$ to find the character of $V_j$ on these classes. Show that for half-integer $j$, $V_j$ is the sum of $j + \frac12$ copies of the two-dimensional representation, and explain (a) again with this result. Show that for integer $j$ only one-dimensional representations appear, and that the trivial one appears $\frac14\bigl(2j + 1 + 3(-1)^j\bigr)$ times. For $j = 2$, which functions in $\HH$ of \pr{ps43} are these?
+\end{enumerate}
+
+
+\poolproblem{harmonic}{Polynomials in $x$, $y$, $z$ and the oscillator in space}{}
+Let $\PP_n$ be the space of homogeneous polynomials of degree $n$ in $x$, $y$, $z$ with complex coefficients. Rotations act on it by $[D(R)f](x) = f(R^{-1}x)$. Put $u_\pm = x \pm iy$. You may use the action of $L_z$ and $L_\pm$ on $u_+$, $z$, $u_-$ given in \pr{ps43}(b), and the product rule.
+\begin{enumerate}
+  \item Show that the monomials $u_+^{\,a}\,u_-^{\,b}\,z^c$ with $a + b + c = n$ form a basis of $\PP_n$ of eigenvectors of $L_z$ with the eigenvalues $a - b$, and that $\dim\PP_n = \frac12(n + 1)(n + 2)$.
+  \item For $m \ge 0$ find the number $d_m$ of these monomials with $a - b = m$. The number of copies of $V_\ell$ in $\PP_n$ is $d_\ell - d_{\ell + 1}$ (why?). Conclude that
+  \[
+    \PP_n \simeq V_n \oplus V_{n-2} \oplus V_{n-4} \oplus \cdots,
+  \]
+  ending with $V_0$ or $V_1$, and check the dimensions for $n = 3$ and $n = 4$.
+  \item Show that $L_+(x + iy)^\ell = 0$. Use Schur's lemma to show that $\nabla^2f = 0$ for every $f$ in the copy of $V_\ell$ that contains $(x + iy)^\ell$. (Hint: $\nabla^2\colon \PP_\ell \to \PP_{\ell - 2}$ commutes with rotations. Which representations does $\PP_{\ell - 2}$ contain?) Find a top vector for each of the other pieces of $\PP_n$.
+  \item For $\ell = 3$ apply $L_-$ three times to $(x + iy)^3$. Show that, up to constant factors, the results are $z(x + iy)^2$, $(x + iy)(4z^2 - x^2 - y^2)$ and $2z^3 - 3z(x^2 + y^2)$.
+  \item A particle in the potential $\frac12m\omega^2(x^2 + y^2 + z^2)$ has the energies $E_n = \hbar\omega(n + \frac32)$, and the states with the energy $E_n$ transform under rotations like $\PP_n$. Find the degeneracy and the values of $\ell$ for $n = 0, 1, 2, 3$. Which of these degeneracies does the rotation symmetry explain, and which not? In the simplest model of the atomic nucleus, protons fill these levels, with two protons (spin up and down) in each state. Which numbers of protons fill all levels up to $n = 0, 1, 2$? (Helium, oxygen and calcium nuclei have such closed shells and are especially stable.)
+\end{enumerate}
+
+\poolproblem{schwinger}{The hidden $SU(2)$ of the oscillator in the plane}{}
+A quantum particle in the plane potential $\frac12m\omega^2(x^2 + y^2)$ has one state for each pair of integers $a, b \ge 0$, with $a$ quanta of oscillation along $x$ and $b$ along $y$, and with the energy $\hbar\omega(a + b + 1)$. Represent this state by the monomial $u^av^b$ in two variables $u$ and $v$, and let
+\[
+  J_z = \tfrac12(u\partial_u - v\partial_v), \qquad J_+ = u\partial_v, \qquad J_- = v\partial_u, \qquad \mathcal N = u\partial_u + v\partial_v .
+\]
+\begin{enumerate}
+  \item Show that $[J_z, J_\pm] = \pm J_\pm$ and $[J_+, J_-] = 2J_z$, and that $\mathcal N$ commutes with $J_z$ and $J_\pm$. What do $\mathcal N$ and $J_+$ do to the state $u^av^b$, in terms of the quanta?
+  \item Let $W_n$ be the space of states with $a + b = n$. Find its dimension, its top vector and the eigenvalues of $J_z$, and show that $W_n$ is the irreducible representation $V_{n/2}$. What is the degeneracy of the energy level?
+  \item The group acts by $[D(U)f](u, v) = f\bigl((u, v)U\bigr)$, where $(u, v)U$ is the row vector $(u, v)$ times the matrix $U$. A rotation of the plane by $\alpha$ turns oscillations along $x$ and $y$ into each other, $u \mapsto \cos\alpha\,u + \sin\alpha\,v$ and $v \mapsto -\sin\alpha\,u + \cos\alpha\,v$. Show that it acts as $D(U_y(2\alpha))$. Deduce that the angular momentum of the particle in the plane, the generator $L$ of $D(U_y(2\alpha)) = e^{-i\alpha L}$, is $L = 2J_y$, and find its eigenvalues on $W_n$.
+  \item The potential is symmetric under all rotations and reflections of the plane. Explain why this symmetry $O(2)$ alone could only explain degeneracies of one and two, so that the larger symmetry $SU(2)$ is needed.
+  \item Use the action on $W_2$ with the basis $u^2$, $\sqrt2\,uv$, $v^2$ to find the matrix $D^{(1)}(U_y(\theta))$, and compare it with \pr{spinone}(c). (Use $\cos^2\frac\theta2 = \frac{1 + \cos\theta}{2}$, $\sin^2\frac\theta2 = \frac{1 - \cos\theta}{2}$ and $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$.)
+\end{enumerate}
+
+\poolproblem{classical}{How classical is a large spin?}{}
+Write $\langle A\rangle = \bra{\psi}A\ket{\psi}$ for the mean value of a Hermitian matrix $A$ in the state given by the unit vector $\ket{\psi}$.
+\begin{enumerate}
+  \item Show that in the state $\ket{j, m}$
+  \[
+    \langle J_x\rangle = \langle J_y\rangle = 0, \qquad \langle J_x^2\rangle = \langle J_y^2\rangle = \tfrac12\bigl[j(j + 1) - m^2\bigr].
+  \]
+  \item A classical vector of length $\sqrt{j(j + 1)}$ whose $z$-component is $m$ makes the angle $\vartheta$ with the $z$-axis, where $\cos\vartheta = m/\sqrt{j(j + 1)}$. Show that this angle is never zero for $j > 0$. Find it for $m = j$ with $j = \frac12$, $1$ and $100$. (Use $\cos 54.7^\circ = 0.577$, $\cos 45^\circ = \frac{1}{\sqrt2}$ and $\cos 5.7^\circ = 0.995$.)
+  \item Let $U \in SU(2)$ and $n = \Phi(U)\ez$, and let $\ket{n} = D^{(j)}(U)\ket{j, j}$. Show that $\langle v\cdot\bJ\rangle = j\,v\cdot n$ in the state $\ket{n}$ for every $v \in \R^3$. So the mean value of $\bJ$ is a vector of length $j$ along $n$. Show that a component $v\cdot\bJ$ with a unit vector $v \perp n$ has $\langle(v\cdot\bJ)^2\rangle = j/2$. How does the ratio of this spread, $\sqrt{j/2}$, to the length $j$ behave for large $j$?
+  \item Realize $V_j$ on the homogeneous polynomials of degree $2j$ in $u$ and $v$, with $[D(U)f](u, v) = f((u, v)U)$ as in \pr{schwinger}, so that $\ket{j, j}$ is $u^{2j}$. Show that for $n$ at the angle $\theta$ from $\ez$
+  \[
+    |\braket{j, j}{n}|^2 = \Bigl(\cos\frac\theta2\Bigr)^{4j}.
+  \]
+  (Hint: distinct monomials are orthogonal. The first column of $U$ is a spinor whose vector is $n$.) Evaluate this for $\theta = 10^\circ$ with $j = \frac12$ and with $j = 1000$. (Use $\cos^2 5^\circ = 0.9924$ and $0.9924^{2000} \approx 2 \times 10^{-7}$.)
+  \item A spinning bicycle wheel has the moment of inertia $0.1$\,kg\,m$^2$ and the angular velocity $10$\,rad/s. Estimate $j$ from $L \approx \hbar j$ with $\hbar = 1.05 \times 10^{-34}$\,J\,s, and estimate the smallest possible uncertainty of the direction of its axis.
+\end{enumerate}
+
+%======================================================================
+\needspace{14\baselineskip}
+\section*{\large Part E. Tensor products and Clebsch--Gordan coefficients (Week 11)}
+
+\poolproblem{tensor}{Tensor products: columns, matrices, characters}{}
+Write a vector of $\C^2 \otimes \C^2$ as $\sum_{i,a}X_{ia}\,e_i \otimes f_a$ with the $2 \times 2$ array $X$, or as the column $(X_{11}, X_{12}, X_{21}, X_{22})^T$.
+\begin{enumerate}
+  \item Show that a nonzero vector is a product $v \otimes w$ exactly when $\det X = 0$. Which of $\frac15(1, 2, 2, 4)^T$, $\frac{1}{\sqrt2}(1, 0, 0, 1)^T$ and $\frac{1}{\sqrt2}(0, 1, -1, 0)^T$ are products? Write those that are as $v \otimes w$. (States of two particles that are not products are called entangled.)
+  \item Show that $A \otimes B$ acts on the array by $X \mapsto AXB^T$. Deduce that no pair of rotations $U_1 \otimes U_2$ with $U_1, U_2 \in SU(2)$, one for each particle, can turn a product state into an entangled one.
+  \item Let $A$ have the eigenvalues $\alpha_1, \alpha_2$ and $B$ the eigenvalues $\beta_1, \beta_2$, both with a basis of eigenvectors. Find the eigenvalues of $A \otimes B$ and of $A \otimes I + I \otimes B$. Show that $e^{A \otimes I + I \otimes B} = e^A \otimes e^B$.
+  \item Someone suggests that two spins one-half have the generators $M_i = s_i \otimes s_i$ with $s_i = \sigma_i/2$. Show that $M_x$ and $M_y$ commute, so that these matrices cannot be the generators of rotations. Derive the right generators from the action of a small rotation on both factors, and check that they satisfy $[J_x, J_y] = iJ_z$.
+  \item The representations $V_{1/2} \otimes V_{1/2}$, $V_{1/2} \oplus V_{1/2}$, $V_{3/2}$ and $V_1 \oplus V_0$ of $SU(2)$ all have dimension four. Compute their characters at $\theta = 90^\circ$ and at $\theta = 360^\circ$, and decide which of them are equivalent. (Use $\cos 45^\circ = \frac{1}{\sqrt2}$, $\cos 90^\circ = 0$, $\cos 135^\circ = -\frac{1}{\sqrt2}$, $\cos 180^\circ = \cos 540^\circ = -1$ and $\cos 360^\circ = 1$.)
+\end{enumerate}
+
+\poolproblem{counting}{Counting ladders: the Clebsch--Gordan series}{}
+\begin{enumerate}
+  \item On a representation space $V$ of $SU(2)$ let $d_M$ be the dimension of the eigenspace of $J_z$ with eigenvalue $M$. Show that $V$ contains $V_J$ exactly $d_J - d_{J+1}$ times. A representation has the $J_z$ eigenvalues
+  \[
+    2;\quad 1, 1, 1;\quad 0, 0, 0, 0;\quad -1, -1, -1;\quad -2 .
+  \]
+  Decompose it, find the eigenvalues of $J^2$ with their multiplicities, and find $\dim\ker J_+$. Can $1, \frac12, -\frac12, -1$ be the $J_z$ eigenvalues of a representation?
+  \item Decompose $V_{3/2} \otimes V_1$ by counting product states. Then find $\ket{\frac52, \frac32}$ and $\ket{\frac32, \frac32}$ in the product basis.
+  \item With $q = e^{-i\theta}$ the character of $V_j$ is $\chi_j = \sum_{m=-j}^{j}q^m$. Show that $(q^{1/2} - q^{-1/2})\chi_j = q^{j + 1/2} - q^{-(j + 1/2)}$. Use this to show, for $j_1 \ge j_2$,
+  \[
+    \chi_{j_1}\chi_{j_2} = \sum_{m=-j_2}^{j_2}\chi_{j_1 + m},
+  \]
+  which is the Clebsch--Gordan series.
+  \item When does $V_{j_1} \otimes V_{j_2} \otimes V_{j_3}$ contain a vector that does not change under any rotation? The neutron, the proton and the electron have spin one-half, and orbital motion adds only integer $\ell$. Show that the decay of a neutron into a proton and an electron alone would violate the conservation of angular momentum. (Pauli proposed the neutrino in 1930 to save the conservation of energy and of angular momentum in decays of this kind.) What does the argument say about the spin of the neutrino?
+  \item The deuteron is a proton and a neutron bound together. Its total angular momentum is $J = 1$, from the total spin $S$ of the two particles and the orbital angular momentum $\ell$ of their relative motion. Which pairs $(S, \ell)$ are possible? The state of the deuteron does not change under the inversion $x \mapsto -x$, which multiplies functions with the orbital label $\ell$ by $(-1)^\ell$. Which pairs remain? (The electric quadrupole moment of the deuteron shows that it contains two of them.)
+\end{enumerate}
+
+\poolproblem{hyperfine}{Two spins one-half and the 21-centimetre line of hydrogen}{}
+In the ground state of hydrogen the spins $\bS_1$ of the electron and $\bS_2$ of the proton interact through
+\[
+  H = A\,\bS_1\cdot\bS_2, \qquad A > 0, \qquad \bS_1\cdot\bS_2 = S_{1x}S_{2x} + S_{1y}S_{2y} + S_{1z}S_{2z} .
+\]
+\begin{enumerate}
+  \item Show that $\bS_1\cdot\bS_2 = \frac12\bigl(S^2 - \frac32I\bigr)$ with the total spin $\bS = \bS_1 + \bS_2$. Find the energies and their degeneracies.
+  \item Hydrogen atoms emit radio waves when they go from the upper to the lower level. The frequency is $A/h = 1420$\,MHz. Find the wavelength (the speed of light is $3.00 \times 10^8$\,m/s). Show that every operator on $V_{1/2} \otimes V_{1/2}$ that commutes with all rotations has the form $c_0I + c_1\,\bS_1\cdot\bS_2$. So every interaction of two spins one-half that respects rotation symmetry has at most two levels.
+  \item At $t = 0$ the state is $\pket{\up\dn}$. A state with the energy $E$ is multiplied by $e^{-iEt}$ in the time $t$ (with $\hbar = 1$). Write $\pket{\up\dn}$ in the coupled basis, and show that the probability to find $\pket{\dn\up}$ at the time $t$ is $\sin^2(At/2)$.
+  \item A magnetic field along $\ez$ acts mainly on the electron and adds the term $b\,S_{1z}$, with $b$ proportional to the field. Which of $J_z = S_z$ and $S^2$ still commute with the energy? Find the four energies. (Hint: at $M = 0$ use the basis $\pket{\up\dn}$, $\pket{\dn\up}$.)
+  \item Sketch the four energies as functions of $b \ge 0$. Check that their sum is zero for every $b$, and explain why. Which states do the levels approach for $b \gg A$?
+\end{enumerate}
+
+\poolproblem{spinorbit}{Orbital angular momentum one with spin one-half: the sodium lines}{}
+The outer electron of an excited sodium atom has $\ell = 1$. Its states form $V_1 \otimes V_{1/2}$ with the product basis $\pket{m, \up}$, $\pket{m, \dn}$, $m = 1, 0, -1$. The total angular momentum is $\bJ = \bL + \bS$.
+\begin{enumerate}
+  \item Start from $\ket{\frac32, \frac32} = \pket{1, \up}$ and construct the four states with $J = \frac32$ and the two states with $J = \frac12$, with the phases of the Conventions.
+  \item Write $\pket{0, \up}$ and $\pket{1, \dn}$ in the coupled basis. An electron is in the state $\pket{0, \up}$. With which probability does a measurement of $J^2$ give $J = \frac32$?
+  \item The spin--orbit interaction is $H = \lambda\,\bL\cdot\bS$. Find its eigenvalues and their degeneracies, and check that its trace is zero. In sodium the light from the two levels to the ground state $\ell = 0$ gives the yellow lines at $589.0$ and $589.6$\,nm. The inverse wavelengths, which are proportional to the energies, differ by $17.2$\,cm$^{-1}$. Which line comes from which $J$ (here $\lambda > 0$)? Find $\lambda$ in cm$^{-1}$.
+  \item A weak magnetic field along $\ez$ shifts the energy of the state $\ket{J, M}$ by $\beta\bra{J, M}(L_z + 2S_z)\ket{J, M}$, with $\beta$ proportional to the field. Show with (a) that this equals $g\beta M$, with $g = \frac43$ for $J = \frac32$ and $g = \frac23$ for $J = \frac12$. What is $g$ in the ground state, with $\ell = 0$ and $J = \frac12$?
+  \item Light is emitted from $\ket{J, M'}$ to a ground state $\ket{\frac12, M}$ only if $|M' - M| \le 1$. Assume that every transition allowed by this rule is seen as a line. Into how many lines does the field split each of the two yellow lines? Without spin, one would expect three lines. (This anomalous Zeeman effect puzzled physicists until the spin of the electron was discovered in 1925.)
+\end{enumerate}
+
+\poolproblem{isospin}{Isospin: pions and nucleons}{}
+The strong interaction hardly distinguishes the proton $p$ from the neutron $n$. Heisenberg described them as the two states of a doublet of a group $SU(2)$ that has nothing to do with rotations of space, called isospin, with generators $I_x$, $I_y$, $I_z$. The three pions form a triplet:
+\[
+  p = \ket{\tfrac12, \tfrac12}, \quad n = \ket{\tfrac12, -\tfrac12}, \qquad
+  \pi^+ = \ket{1, 1}, \quad \pi^0 = \ket{1, 0}, \quad \pi^- = \ket{1, -1}.
+\]
+\begin{enumerate}
+  \item Find the relation between the electric charge and $I_z$ for the nucleons and for the pions. List the six states of a pion and a nucleon with their charge and their $I_z$. Which values of the total isospin $I$ occur?
+  \item With the coefficients of \pr{spinorbit}(a), write the states $\pi^+p$, $\pi^-p$ and $\pi^0n$ in the coupled basis $\ket{I, I_z}$.
+  \item The scattering of a pion from a nucleon is described by an operator $\mathcal F$ that commutes with isospin. Show that on the isospin states it is fixed by two complex numbers $f_{3/2}$ and $f_{1/2}$, and that
+  \begin{gather*}
+    \bra{\pi^+p}\mathcal F\ket{\pi^+p} = f_{3/2}, \qquad \bra{\pi^-p}\mathcal F\ket{\pi^-p} = \tfrac13(f_{3/2} + 2f_{1/2}), \\
+    \bra{\pi^0n}\mathcal F\ket{\pi^-p} = \tfrac{\sqrt2}{3}(f_{3/2} - f_{1/2}).
+  \end{gather*}
+  \item At a pion energy of about $190$\,MeV the pion and the nucleon form the short-lived particle $\Delta$, with $I = \frac32$, and $f_{1/2}$ can be neglected. The number of scattered particles is proportional to the square of the absolute value of the amplitude. Find the ratio of the rates of $\pi^+p \to \pi^+p$, $\pi^-p \to \pi^0n$ and $\pi^-p \to \pi^-p$, and the ratio of the total rates for $\pi^+p$ and $\pi^-p$. The measured total cross sections are about $200$ and $70$\,mb.
+  \item How many charge states does the $\Delta$ have, and what are their charges? The $\Delta^+$ decays into $p\,\pi^0$ and $n\,\pi^+$. Find the ratio of the two rates.
+\end{enumerate}
+
+\poolproblem{fluid}{The flow near a point of a fluid}{}
+Near a point, the velocity of a fluid is $v(x) = v_0 + Gx$ with the real $3 \times 3$ matrix $G_{ik} = \partial v_i/\partial x_k$. When the whole flow is turned by $R \in SO(3)$, the velocity field becomes $v'(x) = R\,v(R^{-1}x)$.
+\begin{enumerate}
+  \item Show that $G$ becomes $RGR^T$, the way the coefficient array of a vector in $V_1 \otimes V_1$ transforms. Show that the trace part $\frac13(\tr G)I$, the antisymmetric part $\mathcal A = \frac12(G - G^T)$ and the symmetric traceless part $\mathcal S = \frac12(G + G^T) - \frac13(\tr G)I$ transform among themselves. Which representations $V_J$ do they carry?
+  \item Show that $\tr G = \nabla\cdot v$, and that $\mathcal Ax = \frac12\,w \times x$ with $w = \nabla \times v$. Describe the three parts of the motion of a small ball of fluid. Split the shear flow $v = (\gamma y, 0, 0)^T$ into its three parts.
+  \item Check the decomposition with characters: show that $\chi_1(\theta)^2 = \chi_2(\theta) + \chi_1(\theta) + \chi_0$, and that the symmetric matrices have the character $\frac12\bigl(\chi_1(\theta)^2 + \chi_1(2\theta)\bigr) = \chi_2(\theta) + \chi_0$. (Use $2\cos^2\theta = 1 + \cos 2\theta$.)
+  \item The friction inside the fluid produces a stress, a $3 \times 3$ matrix $\tau$ that depends linearly on $G$. The fluid has no preferred direction, so a turned flow has the turned stress. Use Schur's lemma to show that
+  \[
+    \tau = 2\eta\,\mathcal S + \zeta\,(\tr G)\,I + \xi\,\mathcal A
+  \]
+  with three constants. A fluid that rotates like a rigid body has no internal friction. What follows for $\xi$?
+  \item Water with $\eta = 1.0 \times 10^{-3}$\,Pa\,s fills the gap of $1$\,mm between two plates of area $0.01$\,m$^2$. One plate moves with $0.1$\,m/s parallel to the other, and the flow in between is the shear flow of (b). Find $\tau_{xy}$ and the force that is needed. Why does this experiment not measure $\zeta$?
+\end{enumerate}
+
+\poolproblem{fourspins}{Four spins on a square}{}
+Four spins one-half sit at the corners $1, 2, 3, 4$ of a square and interact with their neighbours,
+\[
+  H = K\,(\bS_1\cdot\bS_2 + \bS_2\cdot\bS_3 + \bS_3\cdot\bS_4 + \bS_4\cdot\bS_1), \qquad K > 0 .
+\]
+\begin{enumerate}
+  \item Decompose $V_{1/2} \otimes V_{1/2} \otimes V_{1/2} \otimes V_{1/2}$ into irreducible representations, by coupling the pairs $(1, 3)$ and $(2, 4)$ first. Check the dimension, and check the result by counting the states with $M = 2, 1, 0$.
+  \item Let $\bS_{13} = \bS_1 + \bS_3$, $\bS_{24} = \bS_2 + \bS_4$ and let $\bS$ be the total spin. Show that
+  \[
+    H = K\,\bS_{13}\cdot\bS_{24} = \tfrac K2\bigl(S^2 - S_{13}^2 - S_{24}^2\bigr).
+  \]
+  \item Find all energies with their total spin and their degeneracies, without writing a $16 \times 16$ matrix. Check that the energies of the 16 states add up to zero.
+  \item Compare the lowest energy with the energy of two separate pairs in the singlet state, $H_0 = K(\bS_1\cdot\bS_2 + \bS_3\cdot\bS_4)$, and with the mean energy $\langle H\rangle$ of the state $\pket{\up\dn\up\dn}$. Find the mean values of $\bS_1\cdot\bS_3$ and of $\bS_1\cdot\bS_2$ in the ground state of $H$. Are the spins 1 and 3 parallel or opposite?
+  \item A magnetic field along $\ez$ adds $-hS_z$ with $h \ge 0$. Find the lowest energy for each total spin $S$, and show that the total spin of the ground state jumps from 0 to 1 and from 1 to 2 as $h$ grows. At which fields?
+\end{enumerate}
+
+\poolproblem{identical}{Identical particles: two kinds of hydrogen, and two electrons in a p shell}{}
+On $V_j \otimes V_j$ let $P(v \otimes w) = w \otimes v$ be the exchange of the two factors.
+\begin{enumerate}
+  \item Show that $P$ commutes with $J_x$, $J_y$ and $J_z$, and deduce that it is $+1$ or $-1$ on each $V_J$ in $V_j \otimes V_j$. Show that it is $+1$ for $J = 2j$. The lectures found $P = (-1)^{2j - J}$. Check this for $j = \frac12$ and $j = 1$ by counting the symmetric and the antisymmetric states.
+  \item The state of two protons must change its sign when the protons are exchanged. In the molecule H$_2$ the exchange turns the direction from one proton to the other into its opposite, so it multiplies a rotational state with the label $\ell$ by $(-1)^\ell$, and it acts as $P$ on the two spins one-half. (The rest of the state does not change.) Which $\ell$ are possible for total proton spin $S = 0$ (parahydrogen) and for $S = 1$ (orthohydrogen)? How many spin states does each kind have?
+  \item At room temperature very many rotational levels are occupied, with even and odd $\ell$ equally often. What is the ratio of ortho- to parahydrogen? At low temperature the molecules should all fall into the level $\ell = 0$, but without a catalyst the proton spins almost never change. The rotational energies are $\varepsilon\,\ell(\ell + 1)$ with $\varepsilon = 0.71$\,kJ per mole. How much heat does one mole of room-temperature hydrogen, cooled and liquefied quickly, set free when the ortho part later turns into parahydrogen? Compare with $0.90$\,kJ, the heat that evaporates one mole of liquid hydrogen.
+  \item Two electrons share the same p shell, so that each has $\ell = 1$ and spin one-half, and their common state must be antisymmetric under the exchange of the electrons. Which pairs $(L, S)$ of the total orbital angular momentum and the total spin are possible? Check that the number of states is $\binom62 = 15$.
+  \item Which total angular momenta $J$ belong to each pair in (d)? Check the number of states again. In the molecule D$_2$ the two nuclei have spin one, and the state must be symmetric under their exchange. Which $\ell$ go with which total nuclear spin $S$, how many spin states belong to even and to odd $\ell$, and what is the ratio of the two kinds of molecules at room temperature?
+\end{enumerate}
+
+\ifdefined\withsolutions\input{GT_final_pool_solutions}\fi
+
+\end{document}
