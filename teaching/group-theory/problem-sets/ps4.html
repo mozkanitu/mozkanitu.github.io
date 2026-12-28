@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Problem Set 4 – Theory of Groups in Physics</title>
+<meta name="description" content="FZT 203E Theory of Groups in Physics, Fall 2026: Problem Set 4, due Friday 8 January 2027.">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css?v=44">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<script src="../../../assets/analytics.js" defer></script>
+<style>
+.ps-links{margin:1.1em 0 0;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--sans);font-size:1rem}
+.ps-links a{color:var(--chalk);text-decoration-color:var(--yellow);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.ps{max-width:46rem}
+.ps .facts{margin-bottom:2.2em}
+.ps h2{margin-top:1.6em}
+.ps h3{font-size:1.3rem;font-weight:600;line-height:1.3;margin:1.9em 0 .5em}
+.ps p{margin:0 0 .9em}
+.ps ul,.ps ol{margin:0 0 1em;padding-left:1.6em}
+.ps li{margin:0 0 .55em}
+.ps ul li::marker{color:var(--muted)}
+.ps ol.parts{list-style:none;counter-reset:part;padding-left:2.4em}
+.ps ol.parts>li{counter-increment:part;position:relative}
+.ps ol.parts>li::before{content:"(" counter(part,lower-alpha) ")";position:absolute;left:-2.4em;font-weight:700}
+.ps ol.items{margin:.5em 0 .6em;padding-left:1.8em}
+.ps ol.items>li{margin-bottom:.3em}
+.ps .note{color:var(--muted)}
+.ps .katex{font-size:1.08em}
+.ps .katex-display{margin:.8em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.ps .eqs{display:flex;flex-wrap:wrap;align-items:center;column-gap:2.5em}
+.ps .eqs .katex-display{margin:.5em 0}
+.ps .eqs>*{min-width:0;max-width:100%}
+.ps .eqs>.katex-display{padding-right:4px}
+@media (max-width:480px){.ps .katex-display>.katex{font-size:1em}}
+.ps-end{margin-top:3em;padding-top:1.4em;border-top:1px solid var(--rule);font-family:var(--sans);font-size:1rem}
+@media (max-width:600px){.ps ol.parts{padding-left:2.1em}.ps ol.parts>li::before{left:-2.1em}}
+.ps .tbl{display:block}
+@media (max-width:480px){.ps .tbl .katex{font-size:.86em}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="board">
+  <div class="head wrap page-head">
+    <a class="crumb" href="../">Theory of Groups in Physics</a>
+    <h1 tabindex="-1">Problem Set 4</h1>
+    <p class="role">FZT 203E, Fall 2026. Due Friday 8 January 2027, on Ninova.</p>
+    <p class="ps-links"><a href="GT_PS4.pdf">Download the PDF</a></p>
+  </div>
+  <div class="tray" aria-hidden="true"></div>
+</header>
+
+<main id="content">
+  <section class="section">
+    <div class="wrap">
+      <article class="ps">
+        <dl class="facts">
+          <dt>Covers</dt><dd>The lecture notes of Weeks 8, 9 and 10. Problem 1 is on $SO(2)$, Problems 2 and 3 are on $SO(3)$, and Problems 4 and 5 are on $SU(2)$ and its spin-$j$ representations. Everything from Problem Sets 1–3 may be used.</dd>
+          <dt>Due</dt><dd>Friday, 8 January 2027, on Ninova</dd>
+          <dt>Reading</dt><dd>Lecture notes for Weeks 8–10, and Zee, chapters I.3 (pp. 70–84), IV.5 (pp. 244–250) and IV.2 (pp. 203–210).</dd>
+        </dl>
+
+        <p>Justify every answer. A correct answer without reasoning earns partial or no credit.</p>
+
+        <h2>Conventions</h2>
+        <p>These are the conventions of the lecture notes and of Problem Sets 1–3.</p>
+        <ul>
+          <li>Products are read right to left, so in $RS$ the rotation $S$ acts first. Vectors are columns, and rotations are active, so the vector moves while the coordinate axes stay fixed. A representation is a homomorphism $D\colon G \to GL(d, \C)$, $D(gh) = D(g)D(h)$, finite dimensional over $\C$ unless stated otherwise.</li>
+          <li>In the plane, the counterclockwise rotation by $\theta$, its generator and the reflection in the $x$-axis are <span class="eqs">\[R(\theta) = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix} = e^{\theta T},\]\[T = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix},\]\[F = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}.\]</span> Since $T^2 = -I$, $e^{\theta T} = \cos\theta\, I + \sin\theta\, T$. The group $O(2)$ consists of the rotations $R(\theta)$ and the reflections $R(\theta)F$.</li>
+          <li>In space, $T(a)$ is the antisymmetric matrix with $T(a)v = a \times v$ for $a \in \R^3$. For a unit vector $n$, $R_n(\theta) = e^{\theta T(n)}$ is the rotation by $\theta$ about $n$, following the right-hand rule, and \[\begin{aligned} R_n(\theta) &amp;= I + \sin\theta\, T(n) \, \\ &amp;\quad + (1 - \cos\theta)\, T(n)^2, \, \end{aligned}\]<span class="eqs">\[\tr R_n(\theta) = 1 + 2\cos\theta,\]\[R_n(\theta) - R_n(\theta)^T = 2\sin\theta\, T(n).\]</span> For $R \in SO(3)$, $R\,T(a)R^{-1} = T(Ra)$.</li>
+          <li>Rotations act on functions of $x = (x, y, z)^T$ by $[D(R)f](x) = f(R^{-1}x)$, with $D(R)D(S) = D(RS)$. The Week 8 notes write $U(R)$ for this operator. Here $U$ always stands for an element of $SU(2)$. The generators are $L = -i\, x \times \nabla$, so $L_z = -i(x\partial_y - y\partial_x)$ and cyclically, and $L_\pm = L_x \pm iL_y$. On a finite-dimensional space of functions that every $D(R)$ maps into itself, $D(R_n(\theta)) = e^{-i\theta\, n\cdot L}$, and a subspace is invariant under all rotations exactly when $L_x$, $L_y$ and $L_z$ map it into itself.</li>
+          <li>With the Pauli matrices $\sigma_x$, $\sigma_y$, $\sigma_z$ and $a \cdot \bs = a_x\sigma_x + a_y\sigma_y + a_z\sigma_z$, <span class="eqs">\[(a\cdot\bs)(b\cdot\bs) = (a\cdot b)\,I + i\,(a \times b)\cdot\bs,\]</span>\[\begin{aligned} U_n(\theta) &amp;= e^{-i\theta\, n\cdot\bs/2} \\ &amp;= \cos\tfrac\theta2\, I - i\sin\tfrac\theta2\; n\cdot\bs . \end{aligned}\] The map $\Phi\colon SU(2) \to SO(3)$ is defined by $U(a\cdot\bs)U^\dagger = (\Phi(U)a)\cdot\bs$. It is a homomorphism onto $SO(3)$ with kernel $\{I, -I\}$, and $\Phi(U_n(\theta)) = R_n(\theta)$. The two elements $U$ and $-U$ are the lifts of the rotation $\Phi(U)$. If $\psi \in \C^2$ and $r_i = \psi^\dagger\sigma_i\psi$, then $\psi \mapsto U\psi$ gives $r \mapsto \Phi(U)r$.</li>
+          <li>The spin-$j$ representation $V_j$ of $SU(2)$, $j = 0, \frac12, 1, \frac32, \dots$, has the orthonormal basis $\ket{m}$ with $m = j, j - 1, \dots, -j$, and <span class="eqs">\[J_z\ket{m} = m\ket{m},\]\[J_\pm\ket{m} = \sqrt{(j \mp m)(j \pm m + 1)}\;\ket{m \pm 1},\]\[J_\pm = J_x \pm iJ_y .\]</span> Its matrices are $D^{(j)}(U_n(\theta)) = e^{-i\theta\, n\cdot\bJ}$, with $D^{(j)}(-I) = (-1)^{2j}I$ and \[\begin{aligned} &amp;D^{(j)}(U)\,(v\cdot\bJ)\,D^{(j)}(U)^{-1} \\ &amp;\qquad = (\Phi(U)v)\cdot\bJ \end{aligned}\] for $v \in \R^3$. Its character depends only on the angle $\theta$, \[\begin{aligned} \chi_j(\theta) &amp;= \sum_{m=-j}^{j} e^{-im\theta} \\ &amp;= \frac{\sin\bigl((2j + 1)\theta/2\bigr)}{\sin(\theta/2)} . \end{aligned}\]</li>
+          <li>The 24 rotations of a cube with vertices $(\pm1, \pm1, \pm1)$ form the group $O \cong S_4$ (Problem Set 2, Problem 5). Its classes are the identity $e$, the 6 quarter-turns $C_4$ about the three face axes, the 3 half-turns $C_2$ about the face axes, the 8 turns $C_3$ by $\pm 120^\circ$ about the four body diagonals, and the 6 half-turns $C_2'$ about the axes through midpoints of opposite edges. Its character table is <span class="tbl">\[\begin{array}{c|ccccc} &amp; e &amp; 6\,C_4 &amp; 3\,C_2 &amp; 8\,C_3 &amp; 6\,C_2' \\ \hline A_1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 \\ A_2 &amp; 1 &amp; -1 &amp; 1 &amp; 1 &amp; -1 \\ E &amp; 2 &amp; 0 &amp; 2 &amp; -1 &amp; 0 \\ T_1 &amp; 3 &amp; 1 &amp; -1 &amp; 0 &amp; -1 \\ T_2 &amp; 3 &amp; -1 &amp; -1 &amp; 0 &amp; 1 \end{array}\]</span> For a finite group with $N$ elements, the multiplicity of the irreducible representation with character $\chi_\alpha$ in a representation with character $\chi$ is $\frac{1}{N}\sum_{g} \chi_\alpha(g)^* \chi(g)$.</li>
+          <li>You may use the results of the lectures and of the earlier problem sets, among them Schur's lemma, the orthonormality of irreducible characters and the classification of the representations $V_j$.</li>
+        </ul>
+
+        <h2>Problems</h2>
+
+        <h3>1. Rotations of the plane and the Hall effect</h3>
+        <ol class="parts">
+          <li>Let $\chi$ be a one-dimensional representation of $SO(2)$ that depends smoothly on the angle, and write $f(\theta) = \chi(R(\theta))$. Show that $f(\theta + \varphi) = f(\theta)f(\varphi)$ and $f(0) = 1$, and that $f'(\theta) = \kappa f(\theta)$ with $\kappa = f'(0)$. Deduce that $f(\theta) = e^{\kappa\theta}$, and use $R(2\pi) = I$ to show that $\kappa = im$ with $m \in \Z$. Thus the one-dimensional representations of $SO(2)$ are $\chi_m(R(\theta)) = e^{im\theta}$, labelled by the integers. Show that $U_z(\theta) \mapsto e^{-i\theta/2}$ is a representation of the group of all matrices $U_z(\theta) \in SU(2)$. Why is $R(\theta) \mapsto e^{-i\theta/2}$ not a representation of $SO(2)$?</li>
+          <li>Show that a real $2 \times 2$ matrix $M$ commutes with every $R(\theta)$ exactly when $MT = TM$, and that this holds exactly when $M = aI + bT$ with real $a$ and $b$. Find $(aI + bT)^{-1}$ for $a^2 + b^2 \ne 0$. Show that $FTF^{-1} = -T$, and deduce that only the multiples of $I$ commute with every element of $O(2)$. No real line is invariant under all the rotations $R(\theta)$, yet the matrices $aI + bT$ with $b \ne 0$ commute with all of them. Explain why this does not contradict Schur's lemma. (Hint: find how $R(\theta)$ and $aI + bT$ act on the complex vectors $(1, -i)^T$ and $(1, i)^T$. Which $\chi_m$ appear?)</li>
+          <li>In the Drude model of a metal, a conduction electron of charge $q$ and mass $m$ is pushed by the electric and magnetic fields and slowed down by collisions, which act like a friction force $-mv/\tau$, where $\tau$ is the mean time between collisions: \[m\frac{dv}{dt} = q(E + v \times B) - \frac{m}{\tau}v.\] Take a thin metal film in the $xy$-plane, a magnetic field $B\ez$ perpendicular to it, and in-plane $E$ and $v$. Show that the in-plane velocity obeys <span class="eqs">\[\frac{dv}{dt} = \frac{q}{m}E - \Bigl(\frac{1}{\tau}I + \omega_c T\Bigr)v,\]\[\omega_c = \frac{qB}{m},\]</span> where $v$ and $E$ now stand for $(v_x, v_y)^T$ and $(E_x, E_y)^T$. For $E = 0$, show that $v(t) = e^{-t/\tau}R(-\omega_c t)\,v(0)$, and describe the motion. Seen from the positive $z$-axis, in which sense does an electron ($q = -e$) circle when $B &gt; 0$?</li>
+          <li>A constant $E$ drives a steady current with the current density $J = Nqv$, where $N$ is the number of conduction electrons per unit volume. Show that $E = \rho J$ with the resistivity matrix \[\rho = \frac{m}{Nq^2}\Bigl(\frac{1}{\tau}I + \omega_c T\Bigr),\] whose off-diagonal entries are $\pm B/(Nq)$, independent of $\tau$. This is the Hall effect, which measures the density and the sign of the charge carriers in a metal or a semiconductor. Use (b) to invert $\rho$, and find the angle between $J$ and $E$. Write $\rho(B)$ for the resistivity in the field $B$. Show that $F\rho(B)F^{-1} = \rho(-B)$, and use (b) to explain why the term proportional to $T$ must vanish when $B = 0$. (The mirror image of a circular orbit runs the other way.)</li>
+        </ol>
+
+        <h3>2. Half-turns, crystal axes and the classes of $SO(3)$</h3>
+        <ol class="parts">
+          <li>Use Rodrigues' formula to show that the half-turn about the unit vector $a$ is $R_a(\pi) = 2aa^T - I$, and that $R_{-a}(\pi) = R_a(\pi)$. Let $b$ be a second unit vector at the angle $\alpha$ to $a$, with $0 &lt; \alpha &lt; \pi/2$, and let $n = a \times b/|a \times b|$. Show that $R_b(\pi)R_a(\pi)$ fixes $n$, that its trace is $1 + 2\cos 2\alpha$, and that \[\begin{aligned} &amp;R_b(\pi)R_a(\pi) - \bigl(R_b(\pi)R_a(\pi)\bigr)^T \\ &amp;\qquad = 2\sin 2\alpha\; T(n). \end{aligned}\] (Hint: check that $ba^T - ab^T = T(a \times b)$.) Conclude that $R_b(\pi)R_a(\pi) = R_n(2\alpha)$. Two half-turns about axes at the angle $\alpha$ make a rotation by $2\alpha$ about the axis perpendicular to both, just as two reflections in lines at the angle $\alpha$ make a rotation of the plane by $2\alpha$.</li>
+          <li>The flat molecule BF$_3$ has its boron atom at the origin and its three fluorine atoms in the $xy$-plane at $120^\circ$ from each other, the first on the positive $x$-axis. It is symmetric under the half-turns about the three B–F bonds. Why can (a) be used although the bonds are at $120^\circ$? Find the product of the half-turns about bonds 1 and 2, in both orders, and conclude that the molecule is symmetric under $R_z(\pm 2\pi/3)$. More generally, explain why a molecule with half-turn axes along $\ex$ and along $(\cos\frac{\pi}{n}, \sin\frac{\pi}{n}, 0)^T$, $n \ge 3$, also has an $n$-fold axis along $\ez$.</li>
+          <li>Show that $S e^A S^{-1} = e^{SAS^{-1}}$ for every square matrix $A$ and invertible $S$. Use $R\,T(n)R^{-1} = T(Rn)$ to deduce that $R\,R_n(\theta)R^{-1} = R_{Rn}(\theta)$ for $R \in SO(3)$. Conjugation carries the axis along and keeps the angle. Show that $R_n(\theta) = R_{-n}(2\pi - \theta)$, and that for any two unit vectors $n$ and $n'$ some half-turn maps $n$ to $n'$. Conclude that two rotations are conjugate in $SO(3)$ exactly when their angles, taken in $[0, \pi]$, are equal. So the classes of $SO(3)$ are labelled by an angle $\theta \in [0, \pi]$. In the cube group $O$, the half-turns about face axes and those about edge axes form two different classes. Explain why they are conjugate in $SO(3)$ but not in $O$.</li>
+          <li>In a crystal the atoms repeat on a lattice, the set of points $n_1a_1 + n_2a_2 + n_3a_3$ with $n_1, n_2, n_3 \in \Z$, where $a_1$, $a_2$, $a_3$ are linearly independent. Suppose that a rotation $R$ maps the lattice to itself. Show that the matrix of $R$ in the basis $(a_1, a_2, a_3)$ has integer entries, and deduce that $1 + 2\cos\theta$ is an integer. Conclude that the angle $\theta \in [0, \pi]$ of $R$ is $0$, $60^\circ$, $90^\circ$, $120^\circ$ or $180^\circ$, so a crystal can only have 2-, 3-, 4- and 6-fold axes. In 1982 Dan Shechtman found an aluminium–manganese alloy with the symmetry of an icosahedron, including 5-fold axes. Explain why its atoms cannot sit on a lattice. (Such quasicrystals are ordered without being periodic, and their discovery was recognized by the 2011 Nobel Prize in Chemistry.)</li>
+        </ol>
+
+        <h3>3. Quadrupoles and the d orbitals in a cubic crystal</h3>
+        <p>Let $V$ be the six-dimensional space of quadratic functions of $x = (x, y, z)^T$, with basis $x^2$, $y^2$, $z^2$, $xy$, $yz$, $zx$. Rotations act on it by $[D(R)f](x) = f(R^{-1}x)$. This is the three-dimensional version of Midterm pool, Problem 23.</p>
+        <ol class="parts">
+          <li>Show that every $D(R)$, $R \in SO(3)$, maps $V$ into $V$. Show that $\nabla^2[D(R)f] = D(R)[\nabla^2 f]$ for every smooth $f$. (Hint: write $g(x) = f(Mx)$ with $M = R^{-1}$, use the chain rule and $MM^T = I$.) Deduce that the space $\HH$ of functions $f \in V$ with $\nabla^2 f = 0$ is invariant under all rotations. Show that $\dim\HH = 5$, and that $V = \C r^2 \oplus \HH$ with $r^2 = x^2 + y^2 + z^2$. (Far from a charge distribution, the quadrupole part of its electrostatic potential is $f(x)/r^5$ with $f \in \HH$. This is why a quadrupole has five independent components, not six.)</li>
+          <li>The operators $L_z$ and $L_\pm$ obey the product rule, for example $L_-(fg) = (L_-f)g + f(L_-g)$, since they are first-order differential operators. With $u_\pm = x \pm iy$, they act on the coordinates by <span class="tbl">\[\begin{array}{lll} L_z u_+ = u_+, &amp; L_z z = 0, &amp; L_z u_- = -u_-, \\[2pt] L_+ u_+ = 0, &amp; L_+ z = -u_+, &amp; L_+ u_- = 2z, \\[2pt] L_- u_+ = -2z, &amp; L_- z = u_-, &amp; L_- u_- = 0. \end{array}\]</span> Check the last line. Show that $f_2 = (x + iy)^2$ lies in $\HH$, with $L_z f_2 = 2f_2$ and $L_+f_2 = 0$. Apply $L_-$ repeatedly to $f_2$, and show that up to nonzero factors you find <span class="eqs">\[(x + iy)^2,\]\[z(x + iy),\]\[2z^2 - x^2 - y^2,\]\[z(x - iy),\]\[(x - iy)^2\]</span> and then zero. Show that $L_+$ takes each of these functions back to a nonzero multiple of the one before it. Conclude, as in Week 10, that $\HH$ is an irreducible representation of $SO(3)$, equivalent to $V_2$.</li>
+          <li>In many crystals a transition-metal ion sits at the centre of an octahedron of six identical neighbours at $(\pm d, 0, 0)$, $(0, \pm d, 0)$ and $(0, 0, \pm d)$, whose rotation group is the cube group $O$. The five d orbitals of the ion have the angular shapes of the functions in $\HH$. Show that the character of $\HH$ on $R_z(\theta)$ is $1 + 2\cos\theta + 2\cos 2\theta$, and use Problem 2(c) to explain why it has this value on every rotation by $\theta$. Find the character on the five classes of $O$, and decompose $\HH$ into irreducible representations of $O$. Show that $\HH_T = \spn(xy, yz, zx)$ and $\HH_E = \spn(x^2 - y^2,\, 2z^2 - x^2 - y^2)$ are invariant under $O$, and identify the irreducible representation on each. (Hint: every rotation of the cube sends each of $x$, $y$, $z$ to plus or minus one of $x$, $y$, $z$. For the quarter-turn about the $z$-axis, $R^{-1}(x, y, z)^T = (y, -x, z)^T$.)</li>
+          <li>Leave the spin of the electrons aside. The energies of the five d orbitals are the eigenvalues of a linear operator $K$ on $\HH$. For a free ion, $K$ commutes with $D(R)$ for every $R \in SO(3)$. In the crystal it commutes with $D(R)$ only for $R \in O$. Use Schur's lemma to show that the five d orbitals of a free ion share one energy, and that in the crystal $K$ is a multiple of the identity on $\HH_E$ and on $\HH_T$, so the level can split into a pair and a triplet but no further. Show that every function in $\HH_T$ vanishes at the positions of the six neighbours, while those in $\HH_E$ do not all vanish there. If the neighbours are negatively charged, which of the two levels lies higher? (The energy difference between them sets the colour of many transition-metal compounds.)</li>
+        </ol>
+
+        <h3>4. Spin one-half in a magnetic field</h3>
+        <ol class="parts">
+          <li>Show that the two lifts of the half-turn $R_a(\pi)$ are $-i\,a\cdot\bs$ and $+i\,a\cdot\bs$. With $a$, $b$, $n$ and $\alpha$ as in Problem 2(a), show that \[U_b(\pi)U_a(\pi) = -U_n(2\alpha),\] and use $\Phi$ to obtain the result of Problem 2(a) without multiplying $3 \times 3$ matrices. What happened to the minus sign? Now let $a$ and $b$ be perpendicular. Show that the half-turns $R_a(\pi)$ and $R_b(\pi)$ commute, while their lifts anticommute, $U_a(\pi)U_b(\pi) = -U_b(\pi)U_a(\pi)$.</li>
+          <li>The state of a particle of spin one-half is a spinor $\psi(t) \in \C^2$ with $\psi^\dagger\psi = 1$. In a constant magnetic field $B$ it obeys the Schrödinger equation, which you may take as given, \[\frac{d\psi}{dt} = \frac{i\gamma}{2}\,(B\cdot\bs)\,\psi,\] where $\gamma$ is the gyromagnetic ratio of the particle. Show that $\psi(t) = U_{\hat b}(-\gamma|B|t)\,\psi(0)$ with $\hat b = B/|B|$. The direction of the spin is the unit vector $r$ with $r_i = \psi^\dagger\sigma_i\psi$. Show that $r(t) = R_{\hat b}(-\gamma|B|t)\,r(0)$ and that \[\frac{dr}{dt} = \gamma\, r \times B,\] which is the equation of motion of a classical magnetic moment. Describe the motion for $\gamma &gt; 0$. For protons, $\gamma/2\pi = 42.58$ MHz/T. Find the frequency $\gamma|B|/2\pi$ of this precession in a $1.5$ T MRI scanner and in the magnetic field of the Earth, about $50\,\mu$T.</li>
+          <li>In a neutron interferometer, a beam of neutrons with spinor $\psi$ is split into two halves that travel along different paths and are then recombined. On one path the neutrons cross a magnetic field that turns their spin by the angle $\theta$ about an axis $n$, so the recombined state is $\frac12\bigl(\psi + U_n(\theta)\psi\bigr)$. The detector counts the fraction $I(\theta) = \bigl|\frac12(\psi + U_n(\theta)\psi)\bigr|^2$ of the neutrons, where $|\phi|^2 = \phi^\dagger\phi$. Show that \[I(\theta) = \cos^2\frac{\theta}{4}\] for every $\psi$ and $n$. What is the period of $I(\theta)$? Show that at $\theta = 2\pi$ no neutrons are counted, although the spins on the two paths then point in the same direction $r$. Which property of $SU(2)$ does this experiment measure? For neutrons $|\gamma|/2\pi = 29.16$ MHz/T. Find the field $B$ that gives $\theta = 4\pi$ for neutrons with the speed $2200$ m/s if the field region is $1.0$ cm long. (Two groups performed this experiment in 1975 and found the period you have calculated.)</li>
+          <li>Show that $U_x(\pi)U_z(\varphi)U_x(\pi)^{-1} = U_z(-\varphi)$, and compare it with the relation $srs^{-1} = r^{-1}$ in $D_n$. Deduce that \[U_z(\varphi)\,U_x(\pi)\,U_z(\varphi) = U_x(\pi)\] for every $\varphi$. In an MRI scanner the spins of many protons start with $r = \ey$ in a field along $\ez$ whose strength differs slightly from place to place. After a time $t$ they have turned by different angles $\varphi$ and no longer point in the same direction, so the radio signal they emit together fades away. At the time $t$ a short pulse turns every spin by $\pi$ about $\ex$. Show that at the time $2t$ all the spins point in the same direction again, and find this direction. (This is the spin echo, discovered by Erwin Hahn in 1950.)</li>
+        </ol>
+
+        <h3>5. Why the levels of a half-integer spin in a crystal come in pairs</h3>
+        <p>An ion of spin $j$ sits in a crystal, and its surroundings do not change under the half-turns about the $x$-, $y$- and $z$-axes. Its energies are the eigenvalues of a Hermitian matrix $H$ on $V_j$ that commutes with <span class="eqs">\[X = D^{(j)}\bigl(U_x(\pi)\bigr)\]<span>and</span>\[Y = D^{(j)}\bigl(U_y(\pi)\bigr).\]</span> You may take this as the definition of $H$.</p>
+        <ol class="parts">
+          <li>Use Problem 4(a) to show that $XY = (-1)^{2j}\,YX$. Let $W \subseteq V_j$ be the space of all eigenvectors of $H$ with a given energy, together with the zero vector. Show that $X$ and $Y$ map $W$ into itself. For half-integer $j$, take the determinant of $XY = -YX$ on $W$ to show that $\dim W$ is even. Thus every energy level of a half-integer spin is at least twofold degenerate, however complicated $H$ is.</li>
+          <li>Let $H = aJ_z^2 + b(J_x^2 - J_y^2)$ with real $a$ and $b$. Show that $H$ commutes with $X$ and $Y$. (Hint: use the formula for $D^{(j)}(U)\,(v\cdot\bJ)\,D^{(j)}(U)^{-1}$ in the Conventions to find $XJ_iX^{-1}$ and $YJ_iY^{-1}$.) Show that $J_x^2 - J_y^2 = \frac12(J_+^2 + J_-^2)$. For $j = 1$, write $H$ as a matrix in the basis $\ket{1}$, $\ket{0}$, $\ket{-1}$, and find its three energies. When are they all different, and why does this not contradict (a)? The nitrogen-vacancy centre in diamond is a system with $j = 1$. In a perfect crystal it has $b = 0$, and it absorbs microwaves of the frequency $a/h = 2.87$ GHz, where $h$ is Planck's constant. Strain in the crystal makes $b \ne 0$. What happens to the absorption line? (This is how such centres are used as tiny sensors.)</li>
+          <li>The Cr$^{3+}$ ions that give ruby its colour have $j = \frac32$. For the same $H$, write the $4 \times 4$ matrix in the basis $\ket{\frac32}$, $\ket{\frac12}$, $\ket{-\frac12}$, $\ket{-\frac32}$, show that it splits into two $2 \times 2$ blocks, and find the energies \[\tfrac54 a \pm \sqrt{a^2 + 3b^2},\] each twofold degenerate, as (a) requires. A magnetic field along $\ez$ adds a term $-\beta J_z$ to $H$, with $\beta$ proportional to the field. Show that this term does not commute with $X$, so the argument of (a) no longer applies. Find the four energies for $b = 0$, and conclude that the field splits the pairs.</li>
+          <li>The lifts of the identity and of the three half-turns form the quaternion group \[Q = \{\pm I, \pm U_x(\pi), \pm U_y(\pi), \pm U_z(\pi)\}\] of Midterm pool, Problem 32. Its five classes are $\{I\}$, $\{-I\}$, $\{\pm U_x(\pi)\}$, $\{\pm U_y(\pi)\}$ and $\{\pm U_z(\pi)\}$, and it has five irreducible representations. Four are one-dimensional, with $-I \mapsto 1$, and the fifth is the defining one, with the character $(2, -2, 0, 0, 0)$. Use $\chi_j(\theta)$ to find the character of $V_j$ on these classes. Show that for half-integer $j$, $V_j$ is the sum of $j + \frac12$ copies of the two-dimensional representation, and explain (a) again with this result. Show that for integer $j$ only one-dimensional representations appear, and that the trivial one appears $\frac14\bigl(2j + 1 + 3(-1)^j\bigr)$ times. For $j = 2$, which functions in $\HH$ of Problem 3 are these?</li>
+        </ol>
+
+        <p class="ps-end"><a href="../">Back to the course page</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="../../../assets/katex/katex.min.js" defer></script>
+<script src="../../../assets/katex/auto-render.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  renderMathInElement(document.body,{
+    delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}],
+    macros:{'\\Z':'\\mathbb{Z}','\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\gen':'\\langle #1\\rangle',
+      '\\ord':'\\operatorname{ord}','\\sgn':'\\operatorname{sgn}','\\Cl':'\\operatorname{Cl}','\\lcm':'\\operatorname{lcm}',
+      '\\tr':'\\operatorname{tr}','\\diag':'\\operatorname{diag}','\\spn':'\\operatorname{span}','\\ket':'\\lvert #1\\rangle',
+      '\\HH':'\\mathcal{H}','\\ex':'e_x','\\ey':'e_y','\\ez':'e_z',
+      '\\bs':'\\boldsymbol{\\sigma}','\\bJ':'\\mathbf{J}'},
+    throwOnError:false
+  });
+});
+</script>
+</body>
+</html>
