@@ -133,7 +133,7 @@
       }
       h+=wkRow(w,weekStart(w.n));
     });
-    h+='<article class="wk"><div><span class="wk-n">Final exam</span><span class="wk-d">2–17 Jan 2027</span></div><div><h3>Whole course, weighted toward Weeks 8–13</h3><p class="lec">The exact date is set by the Registrar\u2019s Office.</p></div></article>';
+    h+='<article class="wk"><div><span class="wk-n">Final exam</span><span class="wk-d">12 Jan 2027</span></div><div><h3>Whole course, weighted toward Weeks 8–13</h3><p class="lec">The final exam is on Tuesday 12 January, 09:00–11:00.</p></div></article>';
     gtEl.innerHTML=h;
   }
   var gtJump=document.getElementById('gt-jump');

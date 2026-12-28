@@ -59,7 +59,7 @@ The repo is public, so quiz questions are committed only encrypted; a time check
 - Do not add an Apps section or mention any apps until the owner asks.
 - On the Projects & Honors page, never say which papers belong to which funded project.
 - Describe ongoing research only at the level the owner states; do not add unpublished details.
-- Group theory course: no tutorials; both weekly sessions (Monday 14:30–16:30, Wednesday 13:30–15:30) are lectures. The midterm is on Saturday 5 December 2026, 10:00–13:00 (moved on 25 November from Saturday 28 November at the students' request); it is on the course page in the Midterm line of the facts list and in the fall-break row of the schedule (`assets/site.js`).
+- Group theory course: no tutorials; both weekly sessions (Monday 14:30–16:30, Wednesday 13:30–15:30) are lectures. The midterm is on Saturday 5 December 2026, 10:00–13:00 (moved on 25 November from Saturday 28 November at the students' request); it is on the course page in the Midterm line of the facts list and in the fall-break row of the schedule (`assets/site.js`). The final exam is on Tuesday 12 January 2027, 09:00–11:00 (date given by the owner on 28 December), in the Final exam line of the facts list and the last row of the schedule.
 - Quiz solutions are posted only after the quiz has been given.
 - In any problem (pool, exam, quiz) that gives a specific angle, state the sine, cosine or tangent values students need (e.g. "Use $\cos 60^\circ = \tfrac12$ and $\sin 60^\circ = \tfrac{\sqrt3}{2}$"), in every exam version too; students are not expected to memorize them.
 - Group theory schedule: list a problem set or quiz only once the owner gives it; no "soon" placeholders for future ones.
