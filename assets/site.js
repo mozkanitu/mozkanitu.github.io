@@ -1,6 +1,7 @@
 (function(){
   /* ---------- papers (single source for home, research and publications) ---------- */
   var PAPERS=[
+    {"y": 2026, "t": "A Flat Limit of N=2 de Sitter Supergravity and its Asymptotic Symmetries", "a": "M. Ozkan and M. S. Zog", "j": "", "x": "2612.42056", "k": "carroll", "s": 1},
     {"y": 2026, "t": "Spectra and Central Charges of Gauged Curvature Squared Supergravities in Five Dimensions", "a": "E. Aksoy, C. Okyay, M. Ozkan and C. B. Senisik", "j": "", "x": "2611.15444", "k": "sugra", "s": 1},
     {"y": 2026, "t": "A Common Type II Origin of Galilean and Carroll Superstrings", "a": "M. Ozkan and U. Zorba", "j": "", "x": "2610.41582", "k": "carroll", "s": 1},
     {"y": 2026, "t": "A Twisted Origin for Magnetic Carroll Supersymmetry", "a": "I. Bulunur, O. Ergec, O. Kasikci, M. Ozkan and M. S. Zog", "j": "", "x": "2603.28269", "k": "carroll", "s": 1},
