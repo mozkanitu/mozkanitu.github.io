@@ -11,15 +11,19 @@
    localStorage, so a reload resumes the same attempt instead of starting a
    new one. All times follow the server's clock (the Date header of the key
    requests), not the device's. This only shapes what the page shows: the key
-   itself stays public after the release. */
+   itself stays public after the release.
+
+   After a timed quiz has been given, data-review on #quiz turns the timer and
+   the Start step off: the page then shows the questions to everyone, as an
+   untimed quiz does. */
 (function(){
   var box=document.getElementById('quiz'),id=box.getAttribute('data-id'),opens=Date.parse(box.getAttribute('data-opens'));
   var name=box.getAttribute('data-name'),at=box.getAttribute('data-opens-label');
   var wait=document.getElementById('wait'),count=document.getElementById('count'),out=document.getElementById('questions');
   var form=document.getElementById('pw'),input=document.getElementById('pwin'),msg=document.getElementById('pwmsg'),btn=form.querySelector('button');
   var offset=0,data=null,done=false,keyText=null,busy=false;
-  // Timed quizzes only (data-minutes set).
-  var mins=parseFloat(box.getAttribute('data-minutes'))||0,timed=mins>0;
+  // Timed quizzes only (data-minutes set, and not yet opened for review).
+  var review=box.hasAttribute('data-review'),mins=parseFloat(box.getAttribute('data-minutes'))||0,timed=mins>0&&!review;
   var until=Date.parse(box.getAttribute('data-start-until')||''),untilAt=box.getAttribute('data-start-until-label');
   var closes=Date.parse(box.getAttribute('data-closes')||''),closeAt=box.getAttribute('data-closes-label');
   var clock=false,html=null,pass=null,att=null,view='',SAVE='gt-quiz:'+id;
@@ -135,6 +139,8 @@
     att=load();
     if(att&&att.pass) decrypt(att.pass).then(function(h){show(h,att.pass);},function(){});
   }
+
+  if(review&&$('rules')) $('rules').hidden=true;
 
   if(!window.crypto||!crypto.subtle){msg.className='pwmsg bad';msg.textContent='This browser cannot open the quiz. Please use an up-to-date browser.';}
   wait.querySelector('.opens').textContent=name+' opens at '+at;
