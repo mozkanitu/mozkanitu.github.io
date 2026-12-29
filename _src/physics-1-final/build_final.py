@@ -17,6 +17,8 @@ Output, in DIR
 Data: a Python file that defines EXAM, a dict with
   groups      list of group names, e.g. ["A", "B"]
   rules       optional: the list of rules printed on the cover (LaTeX; @@N@@ is the number of questions)
+  newpage_before  optional: numbers of the questions that start a new page in the papers, e.g. [3, 6, 9]
+              (the free space of each page is shared out between its questions, as room to work)
   questions   list of questions, each a dict with
     id        short name
     topic     topic number on the course page
@@ -261,6 +263,8 @@ def paper_tex(exam, g, date='', duration=''):
     body.append(COVER.replace('@@RULES@@', rules).replace('@@SUB@@', ' \\textperiodcentered\\ '.join(sub))
                 .replace('@@G@@', g).replace('@@N@@', str(len(qs))))
     for n, q in enumerate(qs, 1):
+        if n in exam.get('newpage_before', []):
+            body.append('\\clearpage')
         body.append('%% ---- question %d (%s), group %s ----' % (n, q['id'], g))
         body.append('\\begin{problem}\n%s\n\\end{problem}' % question_tex(q, g))
         body.append('\\par\\vspace{0pt plus 1fill}')   # the free space of a page is shared out as room to work
