@@ -494,75 +494,425 @@ its field is
   \vec{g} = -\frac{GM}{r^2}\,\uvec{r} ,
 \end{equation}
 pointing toward $M$ everywhere, with a magnitude that falls off as $1/r^2$
-(Figure~\ref{fig:field}a). The field of several bodies is the vector sum of their fields,
+(Figure~\ref{fig:field}). The field of several bodies is the vector sum of their fields,
 $\vec{g} = \vec{g}_1 + \vec{g}_2 + \cdots$, since the forces add \eqref{eq:superposition}.
 
 \begin{figure}[ht]
 \centering
+\begin{minipage}[c]{0.40\textwidth}
+\centering
 \begin{tikzpicture}[>=Stealth,font=\small]
-  % (a) the field of a point mass
+  \shade[ball color=fzgray!60] (0,0) circle (0.25);
+  \node at (22.5:0.72) {$M$};
+  \foreach \a in {0,45,...,315} {
+    \draw[field] (\a:1.1) -- (\a:0.45);
+    \draw[field] (\a:1.8) -- (\a:1.557);
+    \draw[field] (\a+22.5:2.45) -- (\a+22.5:2.319);
+  }
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\caption{The gravitational field of a particle or a sphere of mass $M$: it points toward $M$
+everywhere, and its magnitude falls off as $1/r^2$ (the arrows show the field at three distances,
+in proportion).}\label{fig:field}
+\end{minipage}
+\end{figure}
+
+%......................................................................
+\subsubsection*{The field above the middle of a body}
+
+For a body that is neither a particle nor a sphere we again use the fact that fields add as
+vectors: we cut the body into small pieces, each of which pulls like a particle, and add up their
+fields. In general this is hard work, but not at a point on an axis of symmetry of the body. We now
+do it for six bodies, each time at a point $P$ at the height $z > 0$ above the middle point $O$ of
+the body, on a line through $O$ perpendicular to the body (Figure~\ref{fig:middle}). Two
+observations make all six calculations possible.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % (a) two particles of mass m, a distance d apart; P at the height z above the middle point O
   \begin{scope}
-    \shade[ball color=fzgray!60] (0,0) circle (0.25);
-    \node at (22.5:0.72) {$M$};
-    \foreach \a in {0,45,...,315} {
-      \draw[field] (\a:1.1) -- (\a:0.45);
-      \draw[field] (\a:1.8) -- (\a:1.557);
-      \draw[field] (\a+22.5:2.45) -- (\a+22.5:2.319);
-    }
-    \node at (0,-2.75) {(a)};
-  \end{scope}
-  % (b) two equal masses at (0, +-a)
-  \begin{scope}[xshift=5.6cm]
-    \coordinate (A) at (0,1);
-    \coordinate (B) at (0,-1);
-    \coordinate (P) at (2,0);
-    \draw[->,fzgray] (-0.6,0) -- (3.3,0) node[below]{$x$};
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-1.6,0);
+    \coordinate (B) at (1.6,0);
+    \coordinate (P) at (0,2.5);
+    \draw[->,fzgray] (-2.2,0) -- (2.4,0) node[below]{$x$};
+    \draw[->,fzgray] (0,0) -- (0,3.3) node[left]{$z$};
     \draw[densely dotted,fzgray] (A) -- (P) -- (B);
     \shade[ball color=fzgray!60] (A) circle (0.2);
     \shade[ball color=fzgray!60] (B) circle (0.2);
-    \node[left=5pt] at (A) {$M$};
-    \node[left=5pt] at (B) {$M$};
-    \draw[dim] (-0.75,0) -- node[left]{$a$} (-0.75,1);
-    \draw[dim] (-0.75,-1) -- node[left]{$a$} (-0.75,0);
-    \draw[field] (P) -- ($(P)!0.358!(A)$) coordinate (G1) node[above]{$\vec{g}_1$};
-    \draw[field] (P) -- ($(P)!0.358!(B)$) coordinate (G2) node[below]{$\vec{g}_2$};
+    \node[above left=1pt] at (A) {$m$};
+    \node[above right=1pt] at (B) {$m$};
+    \draw[field] (P) -- ($(P)!0.35!(A)$) coordinate (G1) node[left]{$\vec{g}_1$};
+    \draw[field] (P) -- ($(P)!0.35!(B)$) coordinate (G2) node[right]{$\vec{g}_2$};
     \draw[densely dashed,fzaux!60] (G1) -- ($(G1)+(G2)-(P)$) -- (G2);
-    \draw[->,very thick,fzboard] (P) -- ($(G1)+(G2)-(P)$) node[below left=-1pt]{$\vec{g}$};
-    \fill (P) circle (1.6pt) node[right=2pt]{$P$};
-    \draw[dim] (0,-1.55) -- node[below]{$x$} (2,-1.55);
-    \draw[densely dotted,fzgray] (2,-0.1) -- (2,-1.65);
-    \node at (1.2,-2.75) {(b)};
+    \draw[->,very thick,fzboard] (P) -- ($(G1)+(G2)-(P)$) node[below right=-1pt]{$\vec{g}$};
+    \fill (P) circle (1.6pt) node[above right]{$P$};
+    \fill (O) circle (1.2pt) node[below left]{$O$};
+    \draw[dim] (-1.6,-0.6) -- node[below]{$d/2$} (0,-0.6);
+    \draw[dim] (0,-0.6) -- node[below]{$d/2$} (1.6,-0.6);
+    \draw[densely dotted,fzgray] (-1.6,-0.25) -- (-1.6,-0.7);
+    \draw[densely dotted,fzgray] (1.6,-0.25) -- (1.6,-0.7);
+    \draw[densely dotted,fzgray] (P) -- (2.95,2.5);
+    \draw[densely dotted,fzgray] (2.5,0) -- (2.95,0);
+    \draw[dim] (2.8,0) -- node[right]{$z$} (2.8,2.5);
+    \node at (0,-1.6) {(a)};
+  \end{scope}
+  % (b) a uniform rod of length L along the same segment; a piece dx at x and its partner at -x
+  \begin{scope}[xshift=7.4cm]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (0,2.5);
+    \coordinate (Q) at (1.25,0);
+    \coordinate (Q2) at (-1.25,0);
+    \draw[->,fzgray] (-2.2,0) -- (2.4,0) node[below]{$x$};
+    \draw[->,fzgray] (0,0) -- (0,3.3) node[left]{$z$};
+    \fill[fzgray!35,draw=fzgray!90!black] (-1.6,-0.07) rectangle (1.6,0.07);
+    \fill[fzcomp] (1.17,-0.07) rectangle (1.33,0.07);
+    \fill[fzcomp!40] (-1.33,-0.07) rectangle (-1.17,0.07);
+    \draw[densely dotted,fzgray] (Q) -- (P) -- (Q2);
+    \node[right=1pt] at ($(P)!0.72!(Q)$) {$s$};
+    \draw[field] (P) -- ($(P)!0.3!(Q)$) coordinate (G1) node[right=1pt]{$\dd\vec{g}$};
+    \draw[field,densely dashed] (P) -- ($(P)!0.3!(Q2)$) coordinate (G2);
+    \draw[densely dashed,fzaux!60] (G1) -- ($(G1)+(G2)-(P)$) -- (G2);
+    \draw[->,very thick,fzboard] (P) -- ($(G1)+(G2)-(P)$);
+    \draw (0,1.5) arc[start angle=-90,end angle=-63.43,radius=1.0];
+    \node at ($(P)+(-77:1.25)$) {$\theta$};
+    \node[above right=0pt] at (1.25,0.05) {$\dd x$};
+    \fill (P) circle (1.6pt) node[above right]{$P$};
+    \fill (O) circle (1.2pt) node[below left]{$O$};
+    \draw[dim] (0,-0.5) -- node[below]{$x$} (1.25,-0.5);
+    \draw[densely dotted,fzgray] (1.25,-0.1) -- (1.25,-0.6);
+    \draw[dim] (-1.6,-1.1) -- node[below]{$L$} (1.6,-1.1);
+    \draw[densely dotted,fzgray] (-1.6,-0.1) -- (-1.6,-1.2);
+    \draw[densely dotted,fzgray] (1.6,-0.1) -- (1.6,-1.2);
+    \draw[densely dotted,fzgray] (P) -- (2.95,2.5);
+    \draw[densely dotted,fzgray] (2.5,0) -- (2.95,0);
+    \draw[dim] (2.8,0) -- node[right]{$z$} (2.8,2.5);
+    \node at (0,-1.95) {(b)};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) The gravitational field of a particle or a sphere of mass $M$: it points toward $M$
-everywhere, and its magnitude falls off as $1/r^2$ (the arrows show the field at three distances,
-in proportion). (b) The field of two equal masses at a point $P$ on the perpendicular bisector of the
-segment that joins them: the two contributions have equal magnitudes, their components along the line joining the masses
-cancel, and the total field points toward the midpoint between the masses.}\label{fig:field}
+\caption{The field at the height $z$ above the middle point $O$ of a body. (a) Two particles of mass
+$m$, a distance $d$ apart (Example~\ref{ex:twomasses}): the two fields have equal magnitudes, their
+components along the line that joins the particles cancel, and the total field $\vec{g}$ points toward
+$O$. (b) A uniform rod of length $L$ along the same segment. The piece of length $\dd x$ at the
+position $x$, at the distance $s$ from $P$, gives the field $\dd\vec{g}$; the piece at $-x$ gives its
+mirror image (dashed), and their sum (thick arrow) points toward $O$.}\label{fig:middle}
 \end{figure}
+\begin{itemize}
+\item The pieces of the body come in pairs of equal mass (the bodies are uniform), placed
+  symmetrically on either side of the line $OP$, at the same distance $s$ from $P$. The fields of the
+  two pieces of a pair have the same magnitude;
+  their components perpendicular to $OP$ are equal and opposite and cancel, and their components
+  along $PO$ add. So the total field points from $P$ toward $O$, and we need to add up only the
+  components along $PO$.
+\item A piece of mass $\dd m$ at the distance $s$ from $P$ has the field $G\,\dd m/s^2$, pointing from
+  $P$ toward the piece \eqref{eq:fieldpoint}. The body lies on a line or in a plane perpendicular to
+  $OP$, so the piece, $O$ and $P$ form a right triangle, with the right angle at $O$, the side $OP = z$
+  and the hypotenuse $s$. The cosine of the angle at $P$, between the field of the piece and the
+  direction from $P$ to $O$, is therefore $z/s$, and the component of the field toward $O$ is
+  \begin{equation}\label{eq:dgz}
+    \dd g = \frac{G\,\dd m}{s^2}\,\frac{z}{s} = \frac{Gz\,\dd m}{s^3} .
+  \end{equation}
+\end{itemize}
+Adding up \eqref{eq:dgz} over the whole body gives the magnitude $g$ of the field at $P$. We start
+with two particles (Example~\ref{ex:twomasses}), and then spread their mass along the segment that
+joins them, along an infinite line, around a ring, over a disk and over an infinite plane.
 
 \needspace{8\baselineskip}
 \begin{example}[The field of two equal masses]\exlabel{ex:twomasses}
 \setlength{\parskip}{0.5em plus 0.1em}%
-Two particles of mass $M$ are at the points $(0, a)$ and $(0, -a)$ (Figure~\ref{fig:field}b). Find the
-gravitational field at a point $P = (x, 0)$ on the $x$ axis, with $x > 0$.
+Two particles of mass $m$ are a distance $d$ apart, at the distance $d/2$ on either side of their
+middle point $O$ (Figure~\ref{fig:middle}a). Find the gravitational field at the point $P$ at the
+height $z$ above $O$, on the line through $O$ perpendicular to the line that joins the particles.
 
-Each mass is at the distance $\sqrt{x^2 + a^2}$ from $P$, so by \eqref{eq:fieldpoint} each field has
-the magnitude $GM/(x^2 + a^2)$ and points from $P$ toward its mass. Their $y$ components are equal
-and opposite and cancel. Their $x$ components are both negative, each equal to the magnitude times
-the cosine of the angle between the field and the $-x$ direction, $x/\sqrt{x^2 + a^2}$. So
-\[
-  g_x = -\frac{2GMx}{(x^2 + a^2)^{3/2}} , \qquad g_y = 0 .
-\]
-Let us check this result. At $x = 0$, halfway between the masses, the two pulls cancel and the field
-is zero. Far away, $x \gg a$, we can neglect $a^2$ next to $x^2$, and $g_x \approx -G(2M)/x^2$: from
-far away the pair pulls like a single body of mass $2M$, as it should. In between, the magnitude of
-the field first grows from zero and then falls off. The derivative of $x(x^2 + a^2)^{-3/2}$ is
-$(x^2 + a^2)^{-3/2} - 3x^2(x^2 + a^2)^{-5/2} = \bigl[(x^2 + a^2) - 3x^2\bigr](x^2 + a^2)^{-5/2}$, so
-setting $\dd g_x/\dd x = 0$ gives $x^2 = a^2/2$: the field is strongest at $x = a/\sqrt2$, where its
-magnitude is
-$4\sqrt3\,GM/9a^2 \approx 0.77\,GM/a^2$.
+Take the $x$ axis along the line of the particles and the $z$ axis along $OP$. Each particle is at the
+distance $s = \sqrt{z^2 + d^2/4}$ from $P$, so by \eqref{eq:fieldpoint} each field has the magnitude
+$Gm/s^2$ and points from $P$ toward its particle. Their $x$ components are equal and opposite and
+cancel, so $g_x = 0$. Their $z$ components are both negative, each equal to $-Gmz/s^3$ by
+\eqref{eq:dgz}, so $g_z = -2Gmz/s^3$: the field points from $P$ toward $O$, and its magnitude is
+\begin{equation}\label{eq:twomasses}
+  g = \frac{2Gmz}{(z^2 + d^2/4)^{3/2}} .
+\end{equation}
+Let us check this result. The factor $z/(z^2 + d^2/4)^{3/2}$ has the unit \unit{m^{-2}}, so $g$ has
+the units of $Gm/z^2$, which are those of a field, \unit{N/kg}. At $z = 0$, halfway between the
+particles, the two pulls cancel and the field is zero. Far away, $z \gg d$, we can neglect $d^2/4$
+next to $z^2$, and $g \approx G(2m)/z^2$: from far away the pair pulls like a single body of mass
+$2m$, as it should. In between, the field first grows from zero and then falls off.
+The derivative of $z(z^2 + d^2/4)^{-3/2}$ is $(z^2 + d^2/4)^{-3/2} - 3z^2(z^2 + d^2/4)^{-5/2} =
+\bigl[(z^2 + d^2/4) - 3z^2\bigr](z^2 + d^2/4)^{-5/2}$, so setting $\dd g/\dd z = 0$ gives
+$z^2 = d^2/8$: the field is strongest at $z = d/(2\sqrt2) \approx 0.35\,d$, where its magnitude is
+$16\sqrt3\,Gm/9d^2 \approx 3.1\,Gm/d^2$.
 \end{example}
+
+\paragraph{A line segment.} Now spread the mass along the segment that joined the two particles: a
+thin uniform rod of mass $M$ and length $L$ (so $L = d$), with the linear density (mass per unit
+length) $\lambda = M/L$ (Figure~\ref{fig:middle}b). Put the $x$ axis along the rod, with $x = 0$ at
+its middle $O$, so that the rod runs from $x = -L/2$ to $x = L/2$. As in Section~10.6 of the Week~8
+notes, we cut it into short pieces: the piece of length $\dd x$ at the position $x$ has the mass
+$\dd m = \lambda\,\dd x$, and it is at the distance $s = \sqrt{z^2 + x^2}$ from $P$. Its partner at
+$-x$ is at the same distance, so the components of their fields along the rod cancel, and only the
+components toward $O$ remain. By \eqref{eq:dgz} the piece at $x$ contributes
+$\dd g = Gz\lambda\,\dd x/(z^2 + x^2)^{3/2}$ toward $O$, and adding up all the pieces,
+\begin{equation}\label{eq:segint}
+  g = G\lambda z\int_{-L/2}^{L/2}\frac{\dd x}{(z^2 + x^2)^{3/2}} .
+\end{equation}
+Notice that we add the components toward $O$, not the magnitudes $G\,\dd m/s^2$: the fields of
+different pieces point in different directions. The variable of integration is $x$; the height $z$
+is a constant, the same for every piece. The integral needs the antiderivative
+\begin{equation}\label{eq:antider}
+  \int\frac{\dd x}{(z^2 + x^2)^{3/2}} = \frac{x}{z^2\sqrt{z^2 + x^2}} + C ,
+\end{equation}
+which we can check by differentiating it with the product rule:
+\[
+  \dv{}{x}\,\frac{x}{z^2\sqrt{z^2 + x^2}}
+  = \frac{1}{z^2}\Bigl[\frac{1}{(z^2 + x^2)^{1/2}} - \frac{x^2}{(z^2 + x^2)^{3/2}}\Bigr]
+  = \frac{1}{z^2}\,\frac{(z^2 + x^2) - x^2}{(z^2 + x^2)^{3/2}} = \frac{1}{(z^2 + x^2)^{3/2}} .
+\]
+(To find the antiderivative rather than check it, use as the variable the angle $\theta$ between
+$PO$ and the line from $P$ to the piece (Figure~\ref{fig:middle}b), so that $x = z\tan\theta$. Then
+$\dd x = z\,\dd\theta/\cos^2\theta$ (the derivative of $\tan\theta$ is $1/\cos^2\theta$) and
+$z^2 + x^2 = z^2(1 + \tan^2\theta) = z^2/\cos^2\theta$, so $(z^2 + x^2)^{3/2} = z^3/\cos^3\theta$ and
+the integrand becomes $(z\,\dd\theta/\cos^2\theta)(\cos^3\theta/z^3) = (\cos\theta/z^2)\,\dd\theta$.
+Its antiderivative is $\sin\theta/z^2 = x/(z^2 s)$, since $\sin\theta = x/s$ in the right triangle
+formed by the piece, $O$ and $P$.) The antiderivative changes sign when $x$ does, so its
+value at the lower limit $-L/2$ is minus its value at the upper limit $L/2$, and the integral is twice
+the value at $L/2$:
+\[
+  g = G\lambda z\Bigl[\frac{x}{z^2\sqrt{z^2 + x^2}}\Bigr]_{-L/2}^{L/2}
+  = G\lambda z\cdot 2\,\frac{L/2}{z^2\sqrt{z^2 + L^2/4}} = \frac{G\lambda L}{z\sqrt{z^2 + L^2/4}} .
+\]
+With $\lambda L = M$, the field of the rod at the height $z$ above its middle is
+\begin{equation}\label{eq:segment}
+  g = \frac{GM}{z\sqrt{z^2 + L^2/4}} ,
+\end{equation}
+pointing toward $O$. The checks: $z\sqrt{z^2 + L^2/4}$ is a length squared, so $g$ has the units of
+$GM/z^2$. Far away, $z \gg L$, the square root is nearly $z$, and $g \approx GM/z^2$: from far away the
+rod pulls like a particle of mass $M$.
+
+Now compare the rod with the same mass $M$ put into two particles of mass $M/2$ at its ends. By
+\eqref{eq:twomasses} with $m = M/2$ and $d = L$, the two particles give the field
+$GMz/(z^2 + L^2/4)^{3/2}$, and the ratio of the two fields is
+\[
+  \frac{g\sub{rod}}{g\sub{particles}} = \frac{GM}{z\sqrt{z^2 + L^2/4}}\,\frac{(z^2 + L^2/4)^{3/2}}{GMz}
+  = \frac{z^2 + L^2/4}{z^2} = 1 + \frac{L^2}{4z^2} .
+\]
+Far away, $z \gg L$, the ratio is 1: both fields are $GM/z^2$, since from far away only the total mass
+counts. Nearby they are very different: at $z = L/2$ the rod pulls twice as strongly, and as $z \to 0$
+the field of the two particles goes to zero (their pulls are nearly sideways and cancel), while the
+field of the rod grows without limit (the pieces just below $P$ pull straight toward $O$ from very
+close). The rod pulls more strongly at every height, for two reasons: every piece of the rod is closer
+to $P$ than the ends are, and its pull points more nearly toward $O$, so less of it is lost when the
+components along the rod cancel.
+
+\paragraph{An infinite line.} Let the rod grow longer at both ends, keeping its linear density
+$\lambda$ the same, so that its mass $M = \lambda L$ grows with it. Writing $\lambda L$ for $M$ in
+\eqref{eq:segment} and dividing the numerator and the denominator by $L$,
+\[
+  g = \frac{G\lambda L}{z\sqrt{z^2 + L^2/4}} = \frac{G\lambda}{z\sqrt{z^2/L^2 + 1/4}} .
+\]
+As $L \to \infty$, $z^2/L^2 \to 0$ and the square root becomes $1/2$, so the field of an infinite line
+of linear density $\lambda$ is
+\begin{equation}\label{eq:line}
+  g = \frac{2G\lambda}{z} ,
+\end{equation}
+pointing perpendicularly toward the line. (The same follows from \eqref{eq:segint} with the limits
+$\pm\infty$: the antiderivative \eqref{eq:antider} tends to $\pm 1/z^2$ there, and the integral is
+$2/z^2$.) Every point of an infinite line is a middle point, so \eqref{eq:line} gives the field at
+every point at the distance $z$ from the line. The units are right: $\lambda/z$ has the units
+\unit{kg/m^2} of $M/z^2$. There is no far-away limit, since however far away $P$ is, the line is still
+infinitely longer than $z$, and the field falls off as $1/z$, more slowly than the $1/z^2$ of a
+particle. The reason is that as $P$ moves away, each piece pulls more weakly, but more of the line
+pulls nearly straight toward $O$. The part of the line within \ang{45} of $PO$, for example, has the
+length $2z$: its mass grows in proportion to $z$ while its pulls weaken as $1/z^2$, so its
+contribution falls off only as $1/z$. A real rod is finite, but close to its middle, $z \ll L$,
+\eqref{eq:segment} gives the same $2G\lambda/z$ (the square root is then nearly $L/2$): from close by,
+a long rod pulls like an infinite line.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % (a) a thin ring of radius R (drawn in perspective) and the point P on its axis
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (0,3.0);
+    \coordinate (Q) at ({2.0*cos(-50)},{0.6*sin(-50)});
+    \coordinate (Q2) at ({2.0*cos(130)},{0.6*sin(130)});
+    \draw[densely dashed,fzgray] (0,-0.95) -- (0,3.6);
+    \draw[very thick,fzvec] (O) ellipse (2.0 and 0.6);
+    \draw[fzcomp,line width=3.4pt] plot[domain=-56:-44,samples=8] ({2.0*cos(\x)},{0.6*sin(\x)});
+    \draw[fzcomp!40,line width=3.4pt] plot[domain=124:136,samples=8] ({2.0*cos(\x)},{0.6*sin(\x)});
+    \draw[thick] (O) -- node[pos=0.5,below left=-2pt]{$R$} (Q);
+    \draw[densely dotted,fzgray] (Q) -- (P) -- (Q2);
+    \node[right=1pt] at ($(P)!0.45!(Q)$) {$s$};
+    \node[below right=-1pt] at (Q) {$\dd m$};
+    \draw[field] (P) -- ($(P)!0.3!(Q)$) coordinate (G1) node[right=1pt]{$\dd\vec{g}$};
+    \draw[field,densely dashed] (P) -- ($(P)!0.3!(Q2)$) coordinate (G2);
+    \draw[densely dashed,fzaux!60] (G1) -- ($(G1)+(G2)-(P)$) -- (G2);
+    \draw[->,very thick,fzboard] (P) -- ($(G1)+(G2)-(P)$);
+    \fill (P) circle (1.6pt) node[above right]{$P$};
+    \fill (O) circle (1.2pt) node[above left=-1pt]{$O$};
+    \draw[densely dotted,fzgray] (P) -- (2.75,3.0);
+    \draw[densely dotted,fzgray] (2.05,0) -- (2.75,0);
+    \draw[dim] (2.6,0) -- node[right]{$z$} (2.6,3.0);
+    \node at (0,-1.55) {(a)};
+  \end{scope}
+  % (b) a thin disk of radius R cut into rings; the ring of radius r and width dr
+  \begin{scope}[xshift=7.6cm]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (0,3.0);
+    \fill[fzgray!15,draw=fzgray!90!black,thick] (O) ellipse (2.3 and 0.69);
+    \fill[fzyellow!75,even odd rule] (O) ellipse (1.6 and 0.48) (O) ellipse (1.3 and 0.39);
+    \draw[fzcomp] (O) ellipse (1.6 and 0.48);
+    \draw[fzcomp] (O) ellipse (1.3 and 0.39);
+    \draw[densely dashed,fzgray] (0,-0.95) -- (0,3.6);
+    \draw[thick] (O) -- node[above=-1pt]{$r$} (1.3,0);
+    \draw[thick] (O) -- node[pos=0.78,above=-1pt]{$R$} (-2.3,0);
+    \draw[densely dotted,fzgray] (1.45,0) -- (P);
+    \node[right=1pt] at ($(P)!0.45!(1.45,0)$) {$s$};
+    \draw[densely dotted,fzgray] (P) -- (-2.3,0);
+    \draw (0,2.3) arc[start angle=-90,end angle=-127.48,radius=0.7];
+    \node at ($(P)+(-108:1.0)$) {$\alpha$};
+    \draw[fzgray!90!black] ({1.45*cos(-40)},{0.435*sin(-40)}) -- (1.95,-1.0) node[below right=-2pt,black]{$\dd r$};
+    \draw[field] (P) -- ++(0,-1.1) node[right=1pt]{$\dd\vec{g}$};
+    \fill (P) circle (1.6pt) node[above right]{$P$};
+    \fill (O) circle (1.2pt);
+    \node[below left=-1pt] at (O) {$O$};
+    \draw[densely dotted,fzgray] (P) -- (3.05,3.0);
+    \draw[densely dotted,fzgray] (2.35,0) -- (3.05,0);
+    \draw[dim] (2.9,0) -- node[right]{$z$} (2.9,3.0);
+    \node at (0,-1.55) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) A thin ring of radius $R$, drawn in perspective, and the point $P$ on its axis (dashed).
+Every piece $\dd m$ of the ring is at the same distance $s$ from $P$; the fields of two opposite pieces
+(solid and dashed) add up to a field along the axis, toward the center $O$. (b) A thin disk of radius
+$R$ cut into rings. The ring of radius $r$ and width $\dd r$ (yellow) gives the field $\dd\vec{g}$
+along the axis, toward $O$, and the fields of all the rings add. From $P$ the rim of the disk is seen
+at the angle $\alpha$ from the axis.}\label{fig:ringdisk}
+\end{figure}
+
+\paragraph{A ring.} Next bend the mass into a circle: a thin uniform ring of mass $M$ and radius $R$,
+with $P$ on its axis, the line through its center $O$ perpendicular to its plane, at the height $z$
+(Figure~\ref{fig:ringdisk}a). Cut the ring into small pieces of mass $\dd m$. Every piece is at the
+same distance $s = \sqrt{z^2 + R^2}$ from $P$, and the line from $P$ to every piece makes the same
+angle with $PO$. The pieces at the two ends of a diameter form a symmetric pair, so the components of
+their fields perpendicular to the axis cancel. By \eqref{eq:dgz} each piece contributes
+$Gz\,\dd m/s^3$ toward $O$, and the factor $Gz/s^3$ is the same for every piece; adding up the pieces
+only adds up their masses, $\int\dd m = M$. (No real integral is needed, just as for the moment of
+inertia of a ring in Section~10.6 of the Week~8 notes, where all the mass was at the same distance from the axis.)
+So the field of the ring on its axis is
+\begin{equation}\label{eq:ringfield}
+  g = \frac{GMz}{(z^2 + R^2)^{3/2}} ,
+\end{equation}
+pointing toward $O$. The checks: the units are those of $GM/z^2$, as in \eqref{eq:twomasses}. Far
+away, $z \gg R$, we can neglect $R^2$ next to $z^2$, and $g \approx GM/z^2$. At the center, $z = 0$,
+the field is zero: there the pulls of all the pieces lie in the plane of the ring and cancel in
+pairs. In fact \eqref{eq:ringfield} is \eqref{eq:twomasses} with $m = M/2$ and $d = 2R$: on its axis,
+the ring has the same field as two particles of mass $M/2$ at the ends of a diameter. This is no
+surprise, since the ring is made of such pairs of opposite pieces, all at the same distance $s$ from
+$P$. So, by Example~\ref{ex:twomasses}, the field of the ring grows from zero at the center to its
+largest value at $z = d/(2\sqrt2) = R/\sqrt2$, and then falls off.
+
+\paragraph{A disk.} Now fill the circle: a thin uniform disk of radius $R$ with the surface density
+(mass per unit area) $\sigma$, so that its mass is $M = \sigma\pi R^2$, and $P$ on its axis at the
+height $z$ (Figure~\ref{fig:ringdisk}b). A disk is a set of rings, one inside another, so we cut it into
+thin rings centered on $O$. The ring between the radii $r$ and $r + \dd r$ has the area
+$2\pi r\,\dd r$ (its circumference times its width, as in Section~10.6 of the Week~8 notes) and the
+mass $\dd M = \sigma\,2\pi r\,\dd r$. By \eqref{eq:ringfield}, with $r$ in place of $R$ and $\dd M$ in
+place of $M$, this ring gives at $P$ the field
+\[
+  \dd g = \frac{Gz\,\sigma\,2\pi r\,\dd r}{(z^2 + r^2)^{3/2}} ,
+\]
+along the axis, toward $O$. The fields of all the rings point the same way, so here we may simply add
+their magnitudes, from $r = 0$ to $r = R$:
+\begin{equation}\label{eq:diskint}
+  g = 2\pi G\sigma z\int_0^R\frac{r\,\dd r}{(z^2 + r^2)^{3/2}} .
+\end{equation}
+This integral is done with the substitution $u = z^2 + r^2$, the square of the distance from $P$ to
+the ring. Then $\dd u = 2r\,\dd r$, so $r\,\dd r = \frac12\dd u$, and $u$ runs from $z^2$ (at $r = 0$)
+to $z^2 + R^2$ (at $r = R$):
+\[
+  \int_0^R\frac{r\,\dd r}{(z^2 + r^2)^{3/2}} = \frac12\int_{z^2}^{z^2 + R^2} u^{-3/2}\,\dd u
+  = \frac12\Bigl[-2u^{-1/2}\Bigr]_{z^2}^{z^2 + R^2} = \frac1z - \frac{1}{\sqrt{z^2 + R^2}} .
+\]
+Multiplying by $2\pi G\sigma z$, the field of the disk on its axis is
+\begin{equation}\label{eq:disk}
+  g = 2\pi G\sigma\Bigl(1 - \frac{z}{\sqrt{z^2 + R^2}}\Bigr) ,
+\end{equation}
+pointing toward $O$. The checks: $G\sigma$ has the units
+(\unit{N.m^2/kg^2})(\unit{kg/m^2}) = \unit{N/kg}, and the bracket is a pure number. Far away,
+$z \gg R$, write $z/\sqrt{z^2 + R^2} = (1 + R^2/z^2)^{-1/2} \approx 1 - R^2/2z^2$, by the binomial
+approximation with $n = -\frac12$; then $g \approx 2\pi G\sigma\,R^2/2z^2 = G(\sigma\pi R^2)/z^2 =
+GM/z^2$, as it should be. Close to the disk, $z \to 0$, the fraction $z/\sqrt{z^2 + R^2}$ goes to zero
+and $g \to 2\pi G\sigma$. Unlike the field of the ring, this is not zero: the ring has no mass near
+its center, but the disk has mass right under $P$, which pulls nearly straight toward $O$. We will see
+in a moment that $2\pi G\sigma$ is the field of an infinite sheet: from very close, the disk looks like
+an infinite plane. (At $O$ itself, in the plane of the disk, the pulls cancel by symmetry; just below
+the disk the field again has the magnitude $2\pi G\sigma$, but points up, toward the disk. So the field
+reverses its direction as $P$ passes through the disk.)
+
+\paragraph{An infinite sheet.} Finally let the disk grow without limit, keeping its surface density
+$\sigma$ the same, until it becomes an infinite flat sheet. As $R \to \infty$, the fraction
+$z/\sqrt{z^2 + R^2}$ in \eqref{eq:disk} goes to zero, and the field of the sheet is
+\begin{equation}\label{eq:sheet}
+  g = 2\pi G\sigma ,
+\end{equation}
+perpendicular to the sheet and pointing toward it, on both sides. It does not depend on $z$ at all:
+the field is the same at every height, and, since every point of the sheet is a middle point, at
+every point on either side. As for the line, there is no far-away limit.
+
+This may look like a paradox: as $P$ moves away from the sheet, every piece of the sheet is farther
+away and pulls more weakly, so how can the field stay the same? Look again at \eqref{eq:disk}. Let
+$\alpha$ be the angle between $PO$ and the line from $P$ to the rim of the disk
+(Figure~\ref{fig:ringdisk}b), so that
+$\cos\alpha = z/\sqrt{z^2 + R^2}$; then $g = 2\pi G\sigma(1 - \cos\alpha)$. The field of a disk depends
+only on the angle under which $P$ sees it: a disk twice as wide, seen from twice as far, has four
+times the mass at twice the distance, and pulls just as hard, in the same directions. As $P$ moves
+away from an infinite sheet, the distance to every piece grows, but more of the sheet comes to pull
+nearly straight toward $O$. The part of the sheet within \ang{45} of $PO$, for example, is a disk of
+radius $z$, whose mass grows as $z^2$ while its pulls weaken as $1/z^2$: it contributes
+$2\pi G\sigma(1 - 1/\sqrt2) \approx 0.29\times2\pi G\sigma$ at every height. From every height the
+sheet fills the whole lower half of what $P$ sees ($\alpha = \ang{90}$), so its field is always the
+same.
+
+No real body is infinite, but near the middle of a wide flat body the field is nearly
+\eqref{eq:sheet}: by \eqref{eq:disk}, for $z \ll R$ it is $2\pi G\sigma(1 - z/R)$ approximately, within
+1\% of $2\pi G\sigma$ when $z < R/100$. A thick flat layer is a stack of thin sheets, and since the
+field of each sheet does not depend on the distance, a layer of thickness $t$ and density $\rho$,
+which has $\sigma = \rho t$, gives the field $2\pi G\rho t$ anywhere above it, away from its edges. A
+layer of rock \qty{1}{km} thick, of density \qty{2700}{kg/m^3}, adds \qty{1.1e-3}{m/s^2} to $g$, about
+0.01\%; geologists correct their measurements of $g$ for such layers. In Physics~II you will meet these six
+calculations again, for the electric field of charged bodies, with Coulomb's law in place of
+Newton's.
+
+\begin{table}[ht]
+\centering
+\caption{The gravitational field at the height $z$ above the middle point of six bodies; it points
+toward the middle point in every case. The last column gives the field far away, when $z$ is much
+larger than the size of the body.}\label{tab:middle}
+\def\T{\rule[-2.4ex]{0pt}{6.2ex}}%
+\begin{tabular}{@{}lccc@{}}
+  \toprule
+  Body & Field above the middle & & Far away \\
+  \midrule
+  Two particles of mass $m$, distance $d$ apart & $\dfrac{2Gmz}{(z^2 + d^2/4)^{3/2}}$
+    & \eqref{eq:twomasses} & $\dfrac{G(2m)}{z^2}$\T \\
+  Segment of mass $M$, length $L$ & $\dfrac{GM}{z\sqrt{z^2 + L^2/4}}$
+    & \eqref{eq:segment} & $\dfrac{GM}{z^2}$\T \\
+  Infinite line, linear density $\lambda$ & $\dfrac{2G\lambda}{z}$ & \eqref{eq:line} & none\T \\
+  Ring of mass $M$, radius $R$ & $\dfrac{GMz}{(z^2 + R^2)^{3/2}}$
+    & \eqref{eq:ringfield} & $\dfrac{GM}{z^2}$\T \\
+  Disk of mass $M = \sigma\pi R^2$, radius $R$ & $2\pi G\sigma\Bigl(1 - \dfrac{z}{\sqrt{z^2 + R^2}}\Bigr)$
+    & \eqref{eq:disk} & $\dfrac{GM}{z^2}$\T \\
+  Infinite sheet, surface density $\sigma$ & $2\pi G\sigma$ & \eqref{eq:sheet} & none\T \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:middle} collects the six results. Its last column shows what the checks kept
+finding: far from a finite body, its field is that of a particle with the same total mass, however
+the mass is arranged. Close to the body the arrangement matters, as the rod and the two particles
+showed. Only the infinite line and sheet, which never look small, have no such limit.
 
 \begin{example}[Where the pulls of the Earth and the Moon cancel]
 \setlength{\parskip}{0.5em plus 0.1em}%
@@ -1403,7 +1753,12 @@ at the same distance $s$ from $P$, and by the law of cosines in the triangle $OP
 \begin{equation}\label{eq:cosines}
   s^2 = R^2 + r^2 - 2Rr\cos\theta .
 \end{equation}
-So the whole ring contributes the potential energy $\dd U = -Gm\,\dd M/s$. Now comes the trick: we use
+So the whole ring contributes the potential energy $\dd U = -Gm\,\dd M/s$. (This ring is the ring of
+Section~\ref{sec:weight}, of radius $R\sin\theta$, with $P$ on its axis at the distance
+$|r - R\cos\theta|$ from its center; by \eqref{eq:ringfield} its field at $P$ has the magnitude
+$G\,\dd M\,|r - R\cos\theta|/s^3$, along the line $OP$. We could add up these fields directly, but that
+integral is longer: inside the shell, the rings on the two sides of $P$ pull in opposite directions.)
+Now comes the trick: we use
 $s$ instead of $\theta$ as the variable. Differentiating \eqref{eq:cosines} with $R$ and $r$ fixed,
 $2s\,\dd s = 2Rr\sin\theta\,\dd\theta$, so $\sin\theta\,\dd\theta = s\,\dd s/Rr$, and
 \[
