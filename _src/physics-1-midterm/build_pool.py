@@ -103,7 +103,7 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 
 INTRO = r"""\pooltitle{Midterm problem pool}{Topics 1--6 \textperiodcentered\ Mehmet \"Ozkan, Istanbul Technical University}
 
-The midterm on Tuesday 24 November, during the usual class time, has 10 multiple-choice questions,
+The midterm on Tuesday 24 November, during the usual class time, has 20 multiple-choice questions,
 all taken from this pool of %(n)d problems. On the exam a question may have different numbers from
 the ones here, and its choices may be in a different order, so learn how to solve each problem
 instead of memorizing its answer. The answers are at the end.
