@@ -80,7 +80,6 @@
     var ic='<svg viewBox="0 0 16 16" aria-hidden="true">'+(ICON[c.t]||'')+'</svg>';
     var cls='chip'+(c.t==='exam'?' event':'')+(c.main?' main':'');
     if(c.url) return '<a class="'+cls+'" data-t="'+c.t+'" href="'+c.url+'"'+(c.ext?' target="_blank" rel="noopener"':'')+'>'+ic+esc(c.label)+'</a>';
-    if(c.soon) return '<span class="'+cls+' soon" data-t="'+c.t+'" title="Not posted yet">'+ic+esc(c.label)+' <span class="soon-t">soon</span></span>';
     return '<span class="'+cls+'" data-t="'+c.t+'">'+ic+esc(c.label)+'</span>';
   }
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -106,33 +105,49 @@
     {n:12,title:"Lie algebras and SU(3)",quiz:5,quizUrl:"quizzes/quiz5.html",quizWhen:"Wednesday 23 Dec, 13:30",lec:"Structure constants, the Jacobi identity, Cartan generators, weights. SU(3): Gell-Mann matrices, T₃ and T₈, weight diagrams of 3, 3̄ and 8. The Eightfold Way as a picture.",read:"Zee V.2, selected VI.1, lecture notes"},
     {n:13,title:"Noether and the Lorentz algebra",lec:"Rotations and angular momentum, translations and momentum. The Lorentz algebra: [J, J], [J, K], [K, K]; A = (J + iK)/2 and B = (J − iK)/2 give su(2) ⊕ su(2). Synthesis.",read:"Zee III.3, selected VII.2, lecture notes"}
   ];
+  // a label ends with its source, "Title (Source)", or starts with it, "PhET: Title"
+  function mediaItem(label,href){
+    var m=label.match(/^(.*) \(([^()]*)\)$/), n=label.match(/^(PhET|oPhysics): (.*)$/);
+    var title=m?m[1]:n?n[2]:label, src=m?m[2]:n?n[1]:'';
+    return '<li><a href="'+href+'" target="_blank" rel="noopener">'+esc(title)+'</a>'+(src?' <span class="src">'+esc(src)+'</span>':'')+'</li>';
+  }
+  function mediaList(t,name,items){
+    return items.length?'<div class="media-list" data-t="'+t+'"><h4>'+name+'</h4><ul>'+items.join('')+'</ul></div>':'';
+  }
+  function count(n,one){return n?n+' '+one+(n>1?'s':''):'';}
+  // One row of a course page: title, description, reading, buttons (notes, problem sets, quizzes, posted solutions),
+  // and one line that opens the videos and simulations. o.side is the left column.
+  function row(o){
+    var sum=[count(o.vids.length,'video'),count(o.sims.length,'simulation')].filter(Boolean).join(', ');
+    return '<article class="wk res'+(o.current?' current':'')+'"'+(o.current?' id="this-week"':'')+'><div>'+o.side+'</div><div>'+
+      '<h3>'+esc(o.title)+'</h3>'+(o.lec?'<p class="lec">'+esc(o.lec)+'</p>':'')+'<p class="reading" data-t="reading">'+esc(o.read)+'</p>'+
+      (o.btns.length?'<div class="chips">'+o.btns.map(chip).join('')+'</div>':'')+
+      ((o.later||[]).length?'<p class="later" data-t="quiz">'+o.later.map(esc).join('<br>')+'</p>':'')+
+      (sum?'<details class="media"><summary>'+sum+'</summary><div class="media-cols">'+mediaList('video','Videos',o.vids)+mediaList('simulation','Simulations',o.sims)+'</div></details>':'')+
+      '</div></article>';
+  }
+  function notesBtn(u){return {t:'notes',label:'Lecture notes (PDF)',url:u,ext:1,main:1};}
   var hwN=0;
-  GT.forEach(function(w){
-    var r=[w.notes?{t:'notes',label:'Lecture notes (PDF)',url:w.notes,ext:1}:{t:'notes',label:'Lecture notes',soon:1},{t:'reading',label:w.read}];
-    (w.sims||[]).forEach(function(x){r.push({t:'simulation',label:x[0],url:x[1],ext:1});});
-    if(w.hw){hwN++; r.push({t:'homework',label:'Problem set '+hwN+(w.hwDue?', '+w.hwDue:''),url:w.hw,ext:1});}
-    if(w.quiz) r.push(w.quizUrl?{t:'quiz',label:'Quiz '+w.quiz+(w.quizWhen?', '+w.quizWhen:''),url:w.quizUrl}:{t:'quiz',label:'Quiz '+w.quiz+(w.quizWhen?', '+w.quizWhen:''),soon:1});
-    if(w.hw||w.quiz) r.push(w.solUrl?{t:'solutions',label:'Solutions',url:w.solUrl}:{t:'solutions',label:'Solutions',soon:1});
-    w.res=r;
-  });
-  function wkRow(w,start){
-    var cur=start&&isNow(start);
-    return '<article class="wk'+(cur?' current':'')+'"'+(cur?' id="this-week"':'')+'><div><span class="wk-n">'+w.label+'</span>'+
-      (start?'<span class="wk-d">'+fmt(start,addDays(start,4))+'</span>':'')+(cur?'<span class="now-tag">This week</span>':'')+'</div>'+
-      '<div><h3>'+esc(w.title)+'</h3>'+(w.lec?'<p class="lec">'+esc(w.lec)+'</p>':'')+
-      '<div class="chips">'+w.res.map(chip).join('')+'</div></div></article>';
+  function weekRow(w){
+    var start=weekStart(w.n), cur=isNow(start), b=w.notes?[notesBtn(w.notes)]:[], sol=[];
+    if(w.hw){hwN++; b.push({t:'homework',label:'Problem set '+hwN+(w.hwDue?', '+w.hwDue:''),url:w.hw,ext:1}); sol.push('Problem set '+hwN);}
+    if(w.quiz){b.push({t:'quiz',label:'Quiz '+w.quiz+(w.quizWhen?', '+w.quizWhen:''),url:w.quizUrl}); sol.push('Quiz '+w.quiz);}
+    // solutions appear once posted; in a week with both, the address says which they belong to
+    if(w.solUrl) b.push({t:'solutions',label:(sol.length>1?sol[/quiz/.test(w.solUrl)?1:0]:sol[0])+' solutions',url:w.solUrl});
+    return row({title:w.title,lec:w.lec,read:'Reading: '+w.read,btns:b,vids:[],current:cur,
+      sims:(w.sims||[]).map(function(x){return mediaItem(x[0],x[1]);}),
+      side:'<span class="wk-n">Week '+w.n+'</span><span class="wk-d">'+fmt(start,addDays(start,4))+'</span>'+(cur?'<span class="now-tag">This week</span>':'')});
   }
   var gtEl=document.getElementById('gt-sched');
   if(gtEl){
     var h='<p class="part-h">Part I. Finite groups and their representations</p>';
     GT.forEach(function(w){
-      w.label='Week '+w.n;
       if(w.n===8){
         var bs=addDays(TERM_START,49), cur=isNow(bs);
         h+='<div class="brk'+(cur?' current':'')+'"'+(cur?' id="this-week"':'')+'><div><span class="wk-n">Fall break</span><span class="wk-d">'+fmt(bs,addDays(bs,4))+'</span></div><p class="lec">No classes. The midterm is on Saturday 5 December, 10:00–13:00.</p></div>';
         h+='<p class="part-h">Part II. Continuous groups</p>';
       }
-      h+=wkRow(w,weekStart(w.n));
+      h+=weekRow(w);
     });
     h+='<article class="wk"><div><span class="wk-n">Final exam</span><span class="wk-d">2–17 Jan 2027</span></div><div><h3>Whole course, weighted toward Weeks 8–13</h3><p class="lec">The exact date is set by the Registrar\u2019s Office.</p></div></article>';
     gtEl.innerHTML=h;
@@ -141,7 +156,11 @@
   if(gtJump){
     var jw=null; GT.forEach(function(w){ if(isNow(weekStart(w.n))) jw='Week '+w.n+', '+w.title; });
     if(!jw && isNow(addDays(TERM_START,49))) jw='Fall break';
-    if(jw){ gtJump.querySelector('a').textContent='Go to this week: '+jw; gtJump.hidden=false; }
+    if(jw){
+      gtJump.querySelector('a').textContent='Go to this week: '+jw; gtJump.hidden=false;
+      // a filter may be hiding this week's row: show everything first
+      gtJump.querySelector('a').addEventListener('click',function(){ var all=document.querySelector('.filters[data-for="gt-sched"] button'); if(all) all.click(); });
+    }
   }
   var gtNow=document.getElementById('gt-now');
   if(gtNow){
@@ -172,19 +191,8 @@
       videos:[["Newtonian gravity (Crash Course Physics #8)","https://www.youtube.com/watch?v=7gf6YpdvtE0"],["Universal law of gravitation (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/5-1-universal-law-of-gravitation/"],["The Cavendish experiment (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/cavendish-experiment"],["Where the pulls of two planets cancel (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/5-2-worked-example-gravity-superposition/"],["Potential energy of gravitation (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/23-4/"],["Orbital circular motion (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/ps-3-1-worked-example-orbital-circular-motion/"],["Kepler's laws (Yale lecture, optional)","https://oyc.yale.edu/physics/phys-200/lecture-7"],["Stars orbiting the black hole at the center of the Milky Way (ESO)","https://www.eso.org/public/videos/eso1825e/"],["The first image of a black hole (ESO, Event Horizon Telescope)","https://www.eso.org/public/videos/eso1907b/"]],sims:[["PhET: Gravity Force Lab","gravity-force-lab"],["PhET: Gravity and Orbits","gravity-and-orbits"],["PhET: Kepler's Laws","keplers-laws"]]}
   ];
   var phEl=document.getElementById('phys-sched');
-  // a label ends with its source, "Title (Source)", or starts with it, "PhET: Title"
-  function mediaItem(label,href){
-    var m=label.match(/^(.*) \(([^()]*)\)$/), n=label.match(/^(PhET|oPhysics): (.*)$/);
-    var title=m?m[1]:n?n[2]:label, src=m?m[2]:n?n[1]:'';
-    return '<li><a href="'+href+'" target="_blank" rel="noopener">'+esc(title)+'</a>'+(src?' <span class="src">'+esc(src)+'</span>':'')+'</li>';
-  }
-  function mediaList(t,name,items){
-    return items.length?'<div class="media-list" data-t="'+t+'"><h4>'+name+'</h4><ul>'+items.join('')+'</ul></div>':'';
-  }
-  function count(n,one){return n?n+' '+one+(n>1?'s':''):'';}
-  // Physics topic: title, chapter, buttons for the notes and quizzes, and one line that opens the videos and simulations
   function topicRow(p,i){
-    var r=p.notes?[{t:'notes',label:'Lecture notes (PDF)',url:p.notes,ext:1,main:1}]:[], later=[];
+    var r=p.notes?[notesBtn(p.notes)]:[], later=[];
     // other documents for the topic: [label, url]
     (p.docs||[]).forEach(function(d){r.push({t:'notes',label:d[0],url:d[1],ext:1});});
     // quiz entry: [name, when, page url (once it exists), solutions url (once posted)]
@@ -192,16 +200,10 @@
       if(q[2]) r.push({t:'quiz',label:q[0]+', '+q[1],url:q[2]}); else later.push(q[0]+', '+q[1]);
       if(q[3]) r.push({t:'solutions',label:q[0]+' solutions',url:q[3]});
     });
-    var vids=p.videos.map(function(v){return mediaItem(v[0],v[1]);});
-    // a simulation is [label, PhET slug] or [label, full URL] for one from another site
-    var sims=p.sims.map(function(v){return mediaItem(v[0],/^https?:/.test(v[1])?v[1]:PHET+v[1]);});
-    var sum=[count(vids.length,'video'),count(sims.length,'simulation')].filter(Boolean).join(', ');
-    return '<article class="wk topic"><div><span class="wk-n">Topic '+(i+1)+'</span></div><div>'+
-      '<h3>'+esc(p.title)+'</h3><p class="chapter" data-t="reading">'+esc(p.read)+'</p>'+
-      (r.length?'<div class="chips">'+r.map(chip).join('')+'</div>':'')+
-      (later.length?'<p class="later" data-t="quiz">'+later.map(esc).join('<br>')+'</p>':'')+
-      (sum?'<details class="media"><summary>'+sum+'</summary><div class="media-cols">'+mediaList('video','Videos',vids)+mediaList('simulation','Simulations',sims)+'</div></details>':'')+
-      '</div></article>';
+    return row({side:'<span class="wk-n">Topic '+(i+1)+'</span>',title:p.title,read:p.read,btns:r,later:later,
+      vids:p.videos.map(function(v){return mediaItem(v[0],v[1]);}),
+      // a simulation is [label, PhET slug] or [label, full URL] for one from another site
+      sims:p.sims.map(function(v){return mediaItem(v[0],/^https?:/.test(v[1])?v[1]:PHET+v[1]);})});
   }
   if(phEl) phEl.innerHTML=PHYS.map(topicRow).join('');
 

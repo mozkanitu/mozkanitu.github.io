@@ -293,17 +293,12 @@ h2{font-weight:500;font-size:clamp(1.9rem,1.4rem + 1.5vw,2.6rem);line-height:1.1
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);font:500 .9rem/1.1 var(--sans);text-decoration:none;transition:opacity .2s}
 a.chip:hover{border-color:var(--link);color:var(--link)}
 .chip svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.chip.soon{border-style:dashed;color:var(--muted)}
-.chip .soon-t{font-size:.76rem;opacity:.85}
 .chip.event{background:var(--board);border-color:var(--board);color:var(--chalk)}
-.sched[data-show] .chip{opacity:.25}
-.sched[data-show] .chip.match{opacity:1}
-.sched[data-show] .wk.nomatch{opacity:.5}
 .chip.main{background:var(--board);border-color:var(--board);color:var(--chalk)}
 a.chip.main:hover{color:var(--chalk);border-color:var(--link)}
-/* Physics I topics */
-.topic .chapter,.topic .later{margin:.3em 0 0;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
-.topic .later{margin-top:12px}
+/* rows of the course pages */
+.res .reading,.res .later{margin:.3em 0 0;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
+.res .later{margin-top:12px}
 .media{margin-top:16px;font-family:var(--sans)}
 .media summary{display:inline-flex;align-items:center;gap:9px;padding:4px 0;font-size:.95rem;font-weight:500;color:var(--link);cursor:pointer;list-style:none}
 .media summary::-webkit-details-marker{display:none}
@@ -318,7 +313,7 @@ a.chip.main:hover{color:var(--chalk);border-color:var(--link)}
 .media-list a{text-decoration:none}
 .media-list a:hover{text-decoration:underline}
 .media-list .src{margin-left:.35em;font-size:.86rem;color:var(--muted)}
-.sched[data-show] .topic.nomatch,.sched[data-show] .topic [data-t]:not(.match),.sched[data-show] .topic .media:not([open]),.sched[data-show] .media summary,.sched[data-show] .media h4{display:none}
+.sched[data-show] .part-h,.sched[data-show] .brk,.sched[data-show] .lec,.sched[data-show] .wk.nomatch,.sched[data-show] [data-t]:not(.match),.sched[data-show] .media:not([open]),.sched[data-show] .media summary,.sched[data-show] .media h4{display:none}
 .sched[data-show] .media-list{grid-column:1/-1}
 .sched[data-show] .media{margin-top:0}
 .brk{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:10px 32px;padding:18px 0 18px 18px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem;color:var(--muted);position:relative}
