@@ -78,7 +78,7 @@
   };
   function chip(c){
     var ic='<svg viewBox="0 0 16 16" aria-hidden="true">'+(ICON[c.t]||'')+'</svg>';
-    var cls='chip'+(c.t==='exam'?' event':'');
+    var cls='chip'+(c.t==='exam'?' event':'')+(c.main?' main':'');
     if(c.url) return '<a class="'+cls+'" data-t="'+c.t+'" href="'+c.url+'"'+(c.ext?' target="_blank" rel="noopener"':'')+'>'+ic+esc(c.label)+'</a>';
     if(c.soon) return '<span class="'+cls+' soon" data-t="'+c.t+'" title="Not posted yet">'+ic+esc(c.label)+' <span class="soon-t">soon</span></span>';
     return '<span class="'+cls+'" data-t="'+c.t+'">'+ic+esc(c.label)+'</span>';
@@ -166,31 +166,44 @@
       videos:[["Worked example: bouncing ball (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-3-worked-example-bouncing-ball/"],["Velocity and acceleration of the center of mass (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/17-6-velocity-and-acceleration-of-the-center-of-mass/"],["Multiple-body systems and conservation of momentum (Yale lecture, optional)","https://oyc.yale.edu/physics/phys-200/lecture-8"],["Collisions (Crash Course Physics #10)","https://www.youtube.com/watch?v=Y-QOfc2XqOk"],["1D elastic collision in the center-of-mass frame (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/dd-2-4-worked-example-1d-elastic-collision-in-cm/"],["Bouncing collision (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/bouncing-collision"],["Special bouncing collisions (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/special-bouncing-collisions"],["Rocket equation with no external forces (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/19-6-rocket-problem-6-solution-for-no-external-forces/"]],sims:[["PhET: Collision Lab","collision-lab"]]},
     {title:"Rotation of rigid bodies",read:"Young & Freedman, Ch. 9",notes:"notes/FIZ101_W8.pdf",docs:[["Worked examples: integrals for mass and moment of inertia (PDF)","practice/FIZ101_integrals.pdf"]],quizzes:[["Quiz 4","Tuesday 15 Dec, 14:30","quizzes/quiz4.html"]],
       videos:[["Rotations, part I: dynamics of rigid bodies (Yale lecture, optional)","https://oyc.yale.edu/physics/phys-200/lecture-9"],["Rotational motion (Crash Course Physics #11)","https://www.youtube.com/watch?v=fmXFWi-WfyU"],["Kinetic energy of rotation (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/29/"],["Moment of inertia: wands (UT Austin demo)","https://lecturedemos.ph.utexas.edu/demo/68"],["Moment of inertia of a disc (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-3-moment-of-inertia-of-a-disc/"],["Derivation of the parallel axis theorem (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-6-derivation-of-the-parallel-axis-theorem"]],sims:[["oPhysics: Rotational Inertia and Torque","https://ophysics.com/r4.html"]]},
-    {title:"Dynamics of rotational motion",read:"Young & Freedman, Ch. 10",notes:"notes/FIZ101_W9.pdf",quizzes:[["Quiz 5","14–18 Dec"],["Quiz 6","21–25 Dec"]],
+    {title:"Dynamics of rotational motion",read:"Young & Freedman, Ch. 10",notes:"notes/FIZ101_W9.pdf",
       videos:[["Angular momentum of a point particle (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/32/"],["Torque (Yale lecture, optional)","https://oyc.yale.edu/physics/phys-200/lecture-11"],["Falling faster than g (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/falling-faster-g"],["Rotations, part II: parallel axis theorem (Yale lecture, optional)","https://oyc.yale.edu/physics/phys-200/lecture-10"],["Wheel rolling without slipping down an inclined plane (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/36-1/"],["Wheel rolling down an inclined plane, with energy (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/37-1/"],["Rolling down an incline (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/rolling-down-incline"],["Torque (Crash Course Physics #12)","https://www.youtube.com/watch?v=b-HZ1SZPaQw"],["Moment of inertia on the Space Station (NASA)","https://plus.nasa.gov/video/stemonstrations-moment-of-inertia/"]],sims:[["PhET: Kepler's Laws","keplers-laws"],["PhET: Balancing Act","balancing-act"]]},
-    {title:"Gravitation",read:"Young & Freedman, Ch. 13",notes:"notes/FIZ101_W10.pdf",quizzes:[["Make-up quiz","28 Dec–1 Jan"]],
+    {title:"Gravitation",read:"Young & Freedman, Ch. 13",notes:"notes/FIZ101_W10.pdf",
       videos:[["Newtonian gravity (Crash Course Physics #8)","https://www.youtube.com/watch?v=7gf6YpdvtE0"],["Universal law of gravitation (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/5-1-universal-law-of-gravitation/"],["The Cavendish experiment (Harvard demo)","https://sciencedemonstrations.fas.harvard.edu/presentations/cavendish-experiment"],["Where the pulls of two planets cancel (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/5-2-worked-example-gravity-superposition/"],["Potential energy of gravitation (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/23-4/"],["Orbital circular motion (MIT OpenCourseWare)","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/ps-3-1-worked-example-orbital-circular-motion/"],["Kepler's laws (Yale lecture, optional)","https://oyc.yale.edu/physics/phys-200/lecture-7"],["Stars orbiting the black hole at the center of the Milky Way (ESO)","https://www.eso.org/public/videos/eso1825e/"],["The first image of a black hole (ESO, Event Horizon Telescope)","https://www.eso.org/public/videos/eso1907b/"]],sims:[["PhET: Gravity Force Lab","gravity-force-lab"],["PhET: Gravity and Orbits","gravity-and-orbits"],["PhET: Kepler's Laws","keplers-laws"]]}
   ];
   var phEl=document.getElementById('phys-sched');
-  if(phEl){
-    phEl.innerHTML=PHYS.map(function(p,i){
-      p.label='Topic '+(i+1);
-      var r=p.notes?[{t:'notes',label:'Lecture notes (PDF)',url:p.notes,ext:1}]:[];
-      // other documents for the topic: [label, url]
-      (p.docs||[]).forEach(function(d){r.push({t:'notes',label:d[0],url:d[1],ext:1});});
-      r.push({t:'reading',label:p.read});
-      p.videos.forEach(function(v){r.push({t:'video',label:v[0],url:v[1],ext:1});});
-      // a simulation is [label, PhET slug] or [label, full URL] for one from another site
-      p.sims.forEach(function(v){r.push({t:'simulation',label:v[0],url:/^https?:/.test(v[1])?v[1]:PHET+v[1],ext:1});});
-      // quiz entry: [name, when, page url (once it exists), solutions url (once posted)]
-      if(p.quizzes){ p.quizzes.forEach(function(q){
-        r.push(q[2]?{t:'quiz',label:q[0]+', '+q[1],url:q[2]}:{t:'quiz',label:q[0]+', '+q[1],soon:1});
-        r.push(q[3]?{t:'solutions',label:q[0]+' solutions',url:q[3]}:{t:'solutions',label:q[0]+' solutions',soon:1});
-      }); }
-      p.res=r;
-      return wkRow(p,null);
-    }).join('');
+  // a label ends with its source, "Title (Source)", or starts with it, "PhET: Title"
+  function mediaItem(label,href){
+    var m=label.match(/^(.*) \(([^()]*)\)$/), n=label.match(/^(PhET|oPhysics): (.*)$/);
+    var title=m?m[1]:n?n[2]:label, src=m?m[2]:n?n[1]:'';
+    return '<li><a href="'+href+'" target="_blank" rel="noopener">'+esc(title)+'</a>'+(src?' <span class="src">'+esc(src)+'</span>':'')+'</li>';
   }
+  function mediaList(t,name,items){
+    return items.length?'<div class="media-list" data-t="'+t+'"><h4>'+name+'</h4><ul>'+items.join('')+'</ul></div>':'';
+  }
+  function count(n,one){return n?n+' '+one+(n>1?'s':''):'';}
+  // Physics topic: title, chapter, buttons for the notes and quizzes, and one line that opens the videos and simulations
+  function topicRow(p,i){
+    var r=p.notes?[{t:'notes',label:'Lecture notes (PDF)',url:p.notes,ext:1,main:1}]:[], later=[];
+    // other documents for the topic: [label, url]
+    (p.docs||[]).forEach(function(d){r.push({t:'notes',label:d[0],url:d[1],ext:1});});
+    // quiz entry: [name, when, page url (once it exists), solutions url (once posted)]
+    (p.quizzes||[]).forEach(function(q){
+      if(q[2]) r.push({t:'quiz',label:q[0]+', '+q[1],url:q[2]}); else later.push(q[0]+', '+q[1]);
+      if(q[3]) r.push({t:'solutions',label:q[0]+' solutions',url:q[3]});
+    });
+    var vids=p.videos.map(function(v){return mediaItem(v[0],v[1]);});
+    // a simulation is [label, PhET slug] or [label, full URL] for one from another site
+    var sims=p.sims.map(function(v){return mediaItem(v[0],/^https?:/.test(v[1])?v[1]:PHET+v[1]);});
+    var sum=[count(vids.length,'video'),count(sims.length,'simulation')].filter(Boolean).join(', ');
+    return '<article class="wk topic"><div><span class="wk-n">Topic '+(i+1)+'</span></div><div>'+
+      '<h3>'+esc(p.title)+'</h3><p class="chapter" data-t="reading">'+esc(p.read)+'</p>'+
+      (r.length?'<div class="chips">'+r.map(chip).join('')+'</div>':'')+
+      (later.length?'<p class="later" data-t="quiz">'+later.map(esc).join('<br>')+'</p>':'')+
+      (sum?'<details class="media"><summary>'+sum+'</summary><div class="media-cols">'+mediaList('video','Videos',vids)+mediaList('simulation','Simulations',sims)+'</div></details>':'')+
+      '</div></article>';
+  }
+  if(phEl) phEl.innerHTML=PHYS.map(topicRow).join('');
 
   var FILTERS={'gt-sched':[['','All'],['notes','Lecture notes'],['reading','Readings'],['simulation','Simulations'],['homework','Problem sets'],['quiz','Quizzes'],['solutions','Solutions']],
                'phys-sched':[['','All'],['notes','Lecture notes'],['reading','Readings'],['video','Videos'],['simulation','Simulations'],['quiz','Quizzes'],['solutions','Solutions']]};
@@ -202,8 +215,10 @@
       var f=btn.getAttribute('data-f');
       [].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b===btn));});
       if(f) sched.setAttribute('data-show',f); else sched.removeAttribute('data-show');
-      [].forEach.call(sched.querySelectorAll('.chip'),function(c){c.classList.toggle('match',c.getAttribute('data-t')===f);});
-      [].forEach.call(sched.querySelectorAll('.wk'),function(w){w.classList.toggle('nomatch',!!f && !w.querySelector('.chip[data-t="'+f+'"]'));});
+      [].forEach.call(sched.querySelectorAll('[data-t]'),function(c){c.classList.toggle('match',c.getAttribute('data-t')===f);});
+      [].forEach.call(sched.querySelectorAll('.wk'),function(w){w.classList.toggle('nomatch',!!f && !w.querySelector('[data-t="'+f+'"]'));});
+      // choosing Videos or Simulations opens the lists; the next choice closes them again
+      [].forEach.call(sched.querySelectorAll('.media'),function(d){d.open=!!d.querySelector('.match');});
     });
   });
 
