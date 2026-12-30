@@ -299,12 +299,34 @@ a.chip:hover{border-color:var(--link);color:var(--link)}
 .sched[data-show] .chip{opacity:.25}
 .sched[data-show] .chip.match{opacity:1}
 .sched[data-show] .wk.nomatch{opacity:.5}
+.chip.main{background:var(--board);border-color:var(--board);color:var(--chalk)}
+a.chip.main:hover{color:var(--chalk);border-color:var(--link)}
+/* Physics I topics */
+.topic .chapter,.topic .later{margin:.3em 0 0;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
+.topic .later{margin-top:12px}
+.media{margin-top:16px;font-family:var(--sans)}
+.media summary{display:inline-flex;align-items:center;gap:9px;padding:4px 0;font-size:.95rem;font-weight:500;color:var(--link);cursor:pointer;list-style:none}
+.media summary::-webkit-details-marker{display:none}
+.media summary::before{content:"";width:6px;height:6px;margin:0 2px 0 1px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.media[open] summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+.media summary:hover{text-decoration:underline;text-underline-offset:4px}
+.media-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:18px 40px;margin-top:10px}
+.media-list:only-child{grid-column:1/-1}
+.media-list h4{margin:0 0 4px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.media-list ul{margin:0;padding:0;list-style:none}
+.media-list li{padding:6px 0;font-size:.95rem;line-height:1.4}
+.media-list a{text-decoration:none}
+.media-list a:hover{text-decoration:underline}
+.media-list .src{margin-left:.35em;font-size:.86rem;color:var(--muted)}
+.sched[data-show] .topic.nomatch,.sched[data-show] .topic [data-t]:not(.match),.sched[data-show] .topic .media:not([open]),.sched[data-show] .media summary,.sched[data-show] .media h4{display:none}
+.sched[data-show] .media-list{grid-column:1/-1}
+.sched[data-show] .media{margin-top:0}
 .brk{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:10px 32px;padding:18px 0 18px 18px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem;color:var(--muted);position:relative}
 .brk.current::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--yellow)}
 .sched > :last-child{border-bottom:1px solid var(--rule)}
 @media (max-width:860px){.course-intro{grid-template-columns:1fr}}
 @media (max-width:760px){.courses{grid-template-columns:1fr}}
-@media (max-width:600px){.wk,.brk{grid-template-columns:1fr;padding-left:14px}.facts{grid-template-columns:1fr;gap:4px}.facts dd{margin-bottom:10px}}
+@media (max-width:600px){.wk,.brk{grid-template-columns:1fr;padding-left:14px}.media-cols{grid-template-columns:1fr}.facts{grid-template-columns:1fr;gap:4px}.facts dd{margin-bottom:10px}}
 
 /* teaching dropdown */
 .nav{overflow:visible;flex-wrap:wrap}
